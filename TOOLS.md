@@ -15,3 +15,14 @@
 ## Software Stack
 
 > TODO: заполнить
+
+## Browser Automation
+
+| Инструмент | Статус | Заметки |
+|------------|--------|---------|
+| Playwright | ✅ Готов | `pip install playwright && playwright install chromium` |
+| Browser use | ✅ Готов | AI-ориентированный слой поверх Playwright |
+| Selenium | ⚙️ Настройка | Резервный вариант |
+
+### Быстрый старт
+
