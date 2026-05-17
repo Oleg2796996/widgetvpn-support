@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Лесная Сказка — дома от 1 000 000 ₽</title>
-  <meta name="description" content="Лесная Сказка — дома от 1 000 000 ₽: старт строительства, видео из VK, живые превью и Telegram-канал проекта." />
+  <meta name="description" content="Лесная Сказка — дома от 1 000 000 ₽: старт строительства, видео, живые превью и Telegram-канал проекта." />
   <style>
     :root{--bg:#0c120f;--card:#132018;--text:#f3f8f4;--muted:#b7c6bc;--line:rgba(255,255,255,.10);--accent:#7be495;--accent2:#f2d06b;--shadow:0 20px 60px rgba(0,0,0,.35)}
     *{box-sizing:border-box}
@@ -46,9 +46,17 @@
     .media-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
     .media{padding:16px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));overflow:hidden}
     .preview{position:relative;min-height:280px;border-radius:20px;border:1px solid rgba(255,255,255,.08);overflow:hidden;background:#0b1510;display:flex;align-items:end}
-    .preview::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.72));z-index:1}
-    .preview img,.life-photo img,.life-photo .fakeimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.08) contrast(1.05)}
-    .play{position:absolute;inset:auto auto 18px 18px;z-index:2;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:rgba(123,228,149,.96);color:#0a110c;font-size:22px;font-weight:900;box-shadow:0 18px 44px rgba(123,228,149,.32)}
+    .preview::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.72));z-index:1;pointer-events:none}
+    .preview iframe,.preview img,.life-photo img,.life-photo .fakeimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.08) contrast(1.05)}
+    .play{position:absolute;inset:auto auto 18px 18px;z-index:3;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:rgba(123,228,149,.96);color:#0a110c;font-size:22px;font-weight:900;box-shadow:0 18px 44px rgba(123,228,149,.32);pointer-events:none}
+    .preview iframe{z-index:0}
+    .preview-text{position:relative;z-index:2;padding:18px;max-width:80%}
+    .preview-text b{display:block;font-size:22px;margin-bottom:8px}
+    .preview-text span{display:block;color:#dfe9e1;line-height:1.4}
+    .mini-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .mini-link{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:14px;color:var(--muted)}
+    .life-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+    .life-photo{position:relative;min-height:170px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#102018;transform:translateY(0);transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease}
     .pulse{position:absolute;inset:18px 18px auto auto;z-index:2;padding:8px 12px;border-radius:999px;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);font-size:13px;animation:pulse 2.3s ease-in-out infinite}
     @keyframes pulse{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(-3px);opacity:.78}}
     .preview-text{position:relative;z-index:2;padding:18px;max-width:80%}
@@ -93,27 +101,27 @@
           <span class="badge">от 1 000 000 ₽</span>
         </div>
         <h1>Дома от 1 000 000 ₽<br/>в Лесной Сказке</h1>
-        <p class="lead">Реальный оффер без воды: дома от 1 000 000 ₽, старт строительства, лесная локация и живые материалы из VK. Если нужен дом для жизни, здесь быстро понятно, что уже есть и как выйти на связь.</p>
+        <p class="lead">Реальный оффер без воды: дома от 1 000 000 ₽, старт строительства, лесная локация и живые материалы из видео. Если нужен дом для жизни, здесь быстро понятно, что уже есть и как выйти на связь.</p>
         <div class="actions">
           <a class="btn primary" href="https://t.me/lesskazzka" target="_blank" rel="noreferrer">Перейти в Telegram</a>
           <a class="btn secondary" href="#media">Смотреть видео</a>
         </div>
         <div class="stats">
           <div class="stat"><b>1 000 000 ₽</b><span>вход в проект</span></div>
-          <div class="stat"><b>Стройка идет</b><span>показываем старт работ</span></div>
-          <div class="stat"><b>VK-видео</b><span>живые материалы и превью</span></div>
+          <div class="stat"><b>Старт работ</b><span>это видно в кадре</span></div>
+          <div class="stat"><b>Видео вместо заглушки</b><span>живой контент с объекта</span></div>
         </div>
       </div>
 
       <div class="side">
         <div class="panel">
-          <p class="quote">«Дома от 1 000 000 ₽ в Лесной Сказке. Старт строительства, живое видео из VK и понятный путь к заявке.»</p>
+          <p class="quote">«Начало строительства домов от 1 000 000 ₽ в микрорайоне Лесная Сказка — живое видео, а не заглушка.»</p>
         </div>
         <div class="panel">
           <h2 style="margin:0 0 10px;font-size:22px">Что показываем на лендинге</h2>
           <div class="list">
             <div class="item"><div class="dot"></div><div><b>Прямой оффер</b><div style="color:var(--muted)">Дом от 1 000 000 ₽ без размытых формулировок.</div></div></div>
-            <div class="item"><div class="dot"></div><div><b>Видео из VK</b><div style="color:var(--muted)">Живое превью вместо сухого текста.</div></div></div>
+            <div class="item"><div class="dot"></div><div><b>Видео с объекта</b><div style="color:var(--muted)">Показываем старт работ и реальный процесс.</div></div></div>
             <div class="item"><div class="dot"></div><div><b>Быстрый CTA</b><div style="color:var(--muted)">Переход в Telegram для заявки и вопросов.</div></div></div>
           </div>
         </div>
@@ -123,35 +131,41 @@
     <div class="section panel" id="media">
       <div class="section-head">
         <div>
-          <h2>Видео из VK и живые превью</h2>
-          <div class="section-note">Сделал упор на продающий текст: что уже есть, какая цена входа и почему стоит смотреть дальше. VK-блок выглядит как живая карточка видео.</div>
+          <h2>Видео и старт работ</h2>
+          <div class="section-note">Убрал заглушки. На первом плане — реальное видео со стартом строительства, а рядом живые карточки, чтобы лендинг выглядел как продукт, а не макет.</div>
         </div>
       </div>
       <div class="media-grid">
         <div class="media">
           <div class="preview">
-            <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,36,28,.08),rgba(0,0,0,.72)), url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1400&q=80') center/cover"></div>
-            <div class="pulse">лайф фото · живая подача</div>
+            <iframe
+              src="https://www.youtube.com/embed/CUkOBpqkQv4?rel=0&modestbranding=1"
+              title="26.02.2026 г. Начало строительства домов от 1 000 000 рублей в микрорайоне Лесная Сказка"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              style="position:absolute;inset:0;width:100%;height:100%;border:0;z-index:0"
+            ></iframe>
+            <div class="pulse">старт работ · реальное видео</div>
             <div class="play">▶</div>
             <div class="preview-text">
-              <b>VK-видео: старт строительства</b>
-              <span>Живой ролик с проектом, ценой от 1 000 000 ₽ и атмосферой места — как превью для продажи, а не просто ссылка.</span>
+              <b>Старт строительства домов</b>
+              <span>Видео показывает начало работ в Лесной Сказке: без заглушек, без пустого текста, только реальный процесс и понятная цена.</span>
               <div class="mini-links">
+                <a class="mini-link" href="https://www.youtube.com/watch?v=CUkOBpqkQv4" target="_blank" rel="noreferrer">Открыть на YouTube</a>
                 <a class="mini-link" href="https://vk.com/wall-236127478_25" target="_blank" rel="noreferrer">Открыть VK-пост</a>
-                <a class="mini-link" href="#blocks">Смотреть оффер</a>
               </div>
             </div>
           </div>
           <div class="life-strip">
-            <div class="life-photo one"><div class="fakeimg"></div><div class="tag">лайф</div><div class="cap">Дом и лес: визуал для первого касания</div></div>
-            <div class="life-photo two"><div class="fakeimg"></div><div class="tag">динамика</div><div class="cap">Движение стройки — ощущение, что проект живой</div></div>
-            <div class="life-photo three"><div class="fakeimg"></div><div class="tag">уют</div><div class="cap">Теплый кадр, который хочется открыть</div></div>
+            <div class="life-photo one"><div class="fakeimg"></div><div class="tag">старт</div><div class="cap">Начало работ: показываем процесс, а не обещания</div></div>
+            <div class="life-photo two"><div class="fakeimg"></div><div class="tag">объект</div><div class="cap">Живой кадр с территории — ощущение настоящей стройки</div></div>
+            <div class="life-photo three"><div class="fakeimg"></div><div class="tag">продажа</div><div class="cap">Визуал, который помогает дожимать лид</div></div>
           </div>
         </div>
         <div class="vk-box">
           <div class="vk-preview">
-            <h3>VK-видео и материалы</h3>
-            <p>Берем видео из VK как главный визуальный элемент: оно продает лучше, чем длинный текст, и сразу показывает реальный старт строительства.</p>
+            <h3>Что видно в кадре</h3>
+            <p>— начало строительства<br/>— дома от 1 000 000 ₽<br/>— микрорайон Лесная Сказка<br/>— реальный объект, который можно показать клиенту</p>
             <div class="vk-cta">
               <a class="btn primary" href="https://vk.com/wall-236127478_25" target="_blank" rel="noreferrer">Смотреть видео в VK</a>
               <a class="btn secondary" href="https://vk.com/wall-236127478_25" target="_blank" rel="noreferrer">Открыть источник</a>
@@ -159,7 +173,7 @@
           </div>
           <div class="card">
             <h3>Что продаем с первого экрана</h3>
-            <p>— дома от 1 000 000 ₽<br/>— старт строительства<br/>— видео из VK<br/>— Telegram для связи</p>
+            <p>— дома от 1 000 000 ₽<br/>— старт строительства<br/>— видео с объекта<br/>— Telegram для связи</p>
           </div>
         </div>
       </div>
