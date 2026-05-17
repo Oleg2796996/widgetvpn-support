@@ -14,3 +14,4 @@
 
 ## Software Stack
 
+> TODO: заполнить
