@@ -1,40 +1,16 @@
-# TOOLS.md - Local Notes
+# TOOLS.md — Workspace Notes
 
-Skills define _how_ tools work. This file is for _your_ specifics — the stuff that's unique to your setup.
+## Hardware
 
-## What Goes Here
+| Роль | Устройство | ОС |
+|------|------------|-----|
+| Клиент | MacBook | macOS |
+| Сервер | HP machine | Windows + WSL |
 
-Things like:
+## Network
 
-- Camera names and locations
-- SSH hosts and aliases
-- Preferred voices for TTS
-- Speaker/room names
-- Device nicknames
-- Anything environment-specific
+- SSH с MacBook → HP (key auth, не пароль)
+- Рабочая сессия в tmux на HP
 
-## Examples
+## Software Stack
 
-```markdown
-### Cameras
-
-- living-room → Main area, 180° wide angle
-- front-door → Entrance, motion-triggered
-
-### SSH
-
-- home-server → 192.168.1.100, user: admin
-
-### TTS
-
-- Preferred voice: "Nova" (warm, slightly British)
-- Default speaker: Kitchen HomePod
-```
-
-## Why Separate?
-
-Skills are shared. Your setup is yours. Keeping them apart means you can update skills without losing your notes, and share skills without leaking your infrastructure.
-
----
-
-Add whatever helps you do your job. This is your cheat sheet.

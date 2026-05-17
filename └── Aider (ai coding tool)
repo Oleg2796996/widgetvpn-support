@@ -1,0 +1,17 @@
+
+## Aider
+
+- Работает в WSL на HP
+- Запускать из workspace или git repo
+- Предпочитаемая модель: `wormsoft/code/medium`
+
+## API
+
+- Wormsoft OpenAI-compatible endpoint
+- Переменная: `OPENAI_BASE_URL=https://ai.wormsoft.ru/api/gpt`
+- Конфиг в `secrets.env` (НЕ в этой памяти)
+
+## Secrets
+
+- Хранить в `secrets.env` локально
+- Никаких ключей, токенов, паролей в памяти
