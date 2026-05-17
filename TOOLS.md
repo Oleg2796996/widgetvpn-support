@@ -32,3 +32,4 @@ Chrome запускается с флагом: `--remote-debugging-port=18800`
 
 После запуска Chrome с `--remote-debugging-port=18800`, подключение через Playwright/CDP:
 
+**⚠️ Важно:** `curl http://127.0.0.1:18800/json/version` отвечает, но browser attach пока нестабилен. Нужна рабочая CDP/Playwright-интеграция для avito.ru.
