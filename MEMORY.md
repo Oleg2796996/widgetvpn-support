@@ -1,11 +1,31 @@
-# MEMORY.md
+# MEMORY.md — OpenClaw Workspace
 
-- Human: Олег (@o_konovalov), timezone Europe/Moscow.
-- Main setup: Telegram is connected and approved; current direct-chat channel works.
-- Windows/HP machine is reachable over SSH from Mac using key auth.
-- HP has WSL/Ubuntu; `tmux` is installed and usable.
-- Aider is installed in WSL on HP and should be run from the workspace or a git repo.
-- Wormsoft OpenAI-compatible endpoint is used via `OPENAI_BASE_URL=https://ai.wormsoft.ru/api/gpt`.
-- Use Wormsoft aliases, not raw model names. Prefer `wormsoft/code/medium` for coding tasks.
-- Keep secrets out of memory files; store them in `secrets.env`.
-- Prefer concise, direct help and practical step-by-step instructions.
+## Human
+- **Имя:** Олег (@o_konovalov)
+- **Язык:** русский
+- **Часовой пояс:** Europe/Moscow
+- **Обращение:** Олег (он)
+
+## Setup (HP Machine)
+
+| Компонент | Детали |
+|-----------|--------|
+| Клиент | MacBook |
+| Сервер | HP/Windows, SSH с key auth |
+| Оболочка | WSL/Ubuntu на HP |
+| Terminal | tmux |
+
+## Инструменты
+
+| Инструмент | Где | Заметки |
+|------------|-----|---------|
+| Aider | WSL на HP | Запускать из workspace или git repo |
+| Telegram | MacBook | Работает; канал прямого чата активен |
+| Wormsoft API | — | `OPENAI_BASE_URL=https://ai.wormsoft.ru/api/gpt` |
+| Модель | wormsoft/code/medium | Предпочитать для кода |
+
+## Правила
+
+- **Секреты** → в `secrets.env`, НЕ в память
+- Предпочитать короткие, прямые инструкции
+- Шаг за шагом, без лишней болтовни
