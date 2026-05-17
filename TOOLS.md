@@ -24,7 +24,11 @@
 | Browser use | ✅ Готов | AI-ориентированный слой поверх Playwright |
 | Selenium | ⚙️ Настройка | Резервный вариант |
 
+### Chrome на HP
+
+Chrome запускается с флагом: `--remote-debugging-port=18800`
+
 ### Подключение к Chrome через CDP
 
-Если Chrome запущен с `--remote-debugging-port=18800`:
+После запуска Chrome с `--remote-debugging-port=18800`, подключение через Playwright/CDP:
 
