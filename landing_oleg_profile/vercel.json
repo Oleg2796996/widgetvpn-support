@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
+    { "source": "/oleg", "destination": "/oleg/index.html" },
     { "source": "/maria", "destination": "/maria/index.html" }
   ]
 }
