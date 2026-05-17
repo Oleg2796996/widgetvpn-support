@@ -6,45 +6,45 @@
   <title>Олег Коновалов — distressed assets, collections & digital transformation</title>
   <meta name="description" content="Личный сайт Олега Коновалова: проблемные активы, взыскание, цифровизация, product management и банковские проекты." />
   <style>
-    :root{--bg:#08110d;--card:#101c16;--text:#eef5ef;--muted:#afc0b6;--line:rgba(255,255,255,.10);--accent:#7be495;--accent2:#77b9ff;--shadow:0 18px 50px rgba(0,0,0,.38)}
+    :root{--bg:#f5f7f4;--card:#ffffff;--text:#0f1713;--muted:#5f6f68;--line:rgba(16,24,20,.10);--accent:#1f9d63;--accent2:#2563eb;--shadow:0 16px 40px rgba(13,22,18,.08)}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at top left, rgba(123,228,149,.16), transparent 30%),radial-gradient(circle at top right, rgba(119,185,255,.14), transparent 25%),linear-gradient(180deg,#050b08,var(--bg));color:var(--text)}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at top left, rgba(31,157,99,.12), transparent 30%),radial-gradient(circle at top right, rgba(37,99,235,.10), transparent 25%),linear-gradient(180deg,#ffffff,var(--bg));color:var(--text)}
     a{color:inherit;text-decoration:none}
     .wrap{max-width:1180px;margin:0 auto;padding:28px 18px 56px}
     .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px;flex-wrap:wrap}
     .brand{display:flex;align-items:center;gap:10px;font-weight:800}
     .avatar-mini{width:36px;height:36px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0d1712}
     .avatar-mini img{width:100%;height:100%;object-fit:cover}
-    .pill{padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);color:var(--muted)}
+    .pill{padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.75);color:var(--muted)}
     .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:stretch}
-    .panel{background:rgba(16,28,22,.88);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:var(--shadow)}
+    .panel{background:rgba(255,255,255,.82);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:var(--shadow)}
     h1{font-size:clamp(40px,6vw,76px);line-height:.95;margin:0 0 12px}
     .lead{font-size:clamp(18px,2vw,22px);line-height:1.55;color:var(--muted);max-width:44rem}
     .badges{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-    .badge{padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:14px;color:#eaf3ed}
+    .badge{padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;color:#1f2b25}
     .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
     .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 18px;border-radius:16px;font-weight:700}
     .btn.primary{background:linear-gradient(90deg,var(--accent),#a6efb5);color:#08110d}
-    .btn.secondary{border:1px solid var(--line);background:rgba(255,255,255,.03)}
+    .btn.secondary{border:1px solid var(--line);background:#fff}
     .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
-    .stat{padding:16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+    .stat{padding:16px;border-radius:18px;border:1px solid var(--line);background:#fff}
     .stat b{display:block;font-size:22px;margin-bottom:4px}
     .stat span{color:var(--muted);font-size:14px;line-height:1.4}
-    .photo{position:relative;min-height:100%;overflow:hidden;border-radius:28px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
+    .photo{position:relative;min-height:100%;overflow:hidden;border-radius:28px;border:1px solid var(--line);background:#fff}
     .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
     .photo:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.42));pointer-events:none}
-    .photo-card{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;padding:16px 18px;border-radius:18px;background:rgba(8,16,12,.58);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px)}
+    .photo-card{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.90);border:1px solid var(--line);backdrop-filter:blur(10px)}
     .photo-card b{display:block;font-size:18px;margin-bottom:4px}
-    .photo-card span{color:#dfe9e2;font-size:14px;line-height:1.45}
+    .photo-card span{color:var(--muted);font-size:14px;line-height:1.45}
     .section{margin-top:18px}
     .section h2{margin:0 0 12px;font-size:24px}
     .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-    .card{padding:18px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+    .card{padding:18px;border-radius:20px;border:1px solid var(--line);background:#fff}
     .card h3{margin:0 0 8px;font-size:18px}
     .card p{margin:0;color:var(--muted);line-height:1.55}
     .timeline{display:grid;gap:12px}
-    .step{display:grid;grid-template-columns:18px 1fr;gap:12px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03)}
+    .step{display:grid;grid-template-columns:18px 1fr;gap:12px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:18px;background:#fff}
     .dot{width:10px;height:10px;border-radius:50%;margin-top:7px;background:linear-gradient(90deg,var(--accent2),var(--accent))}
     .step b{display:block;margin-bottom:4px}
     .step span{color:var(--muted);line-height:1.5}
@@ -83,8 +83,8 @@
       <div class="photo">
         <img src="assets/profile.jpg" alt="Олег Коновалов" />
         <div class="photo-card">
-          <b>Связаться</b>
-          <span>Партнерам, работодателям и командам, которым нужен лидер с цифрами, процессами и реальным внедрением.</span>
+          <b>Контакты</b>
+          <span>Телефон, WhatsApp, Telegram и почта — всё в одном месте.</span>
         </div>
       </div>
     </div>
