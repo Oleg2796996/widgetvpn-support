@@ -17,8 +17,15 @@ struct DiaryView: View {
                             Text(entry.type.title)
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
+                            if let details = entry.details, !details.isEmpty {
+                                Text(details)
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
+                        .padding(.vertical, 6)
                     }
+                    .listStyle(.plain)
                 }
             }
             .navigationTitle("Дневник")

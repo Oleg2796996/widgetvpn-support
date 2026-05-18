@@ -13,19 +13,8 @@ struct HomeView: View {
                     VStack(alignment: .leading, spacing: 16) {
                         CatCard(
                             name: currentCat?.name ?? "Кот",
-                            subtitle: "Дневник здоровья и привычек"
+                            subtitle: "Милый дневник на каждый день"
                         )
-
-                        VStack(alignment: .leading, spacing: 12) {
-                            Text("Сегодня")
-                                .font(.headline)
-                            HStack(spacing: 10) {
-                                StatusChip(title: "Ел", isDone: true)
-                                StatusChip(title: "Пил", isDone: true)
-                                StatusChip(title: "Туалет", isDone: false)
-                                StatusChip(title: "Лекарство", isDone: false)
-                            }
-                        }
 
                         VStack(alignment: .leading, spacing: 12) {
                             Text("Быстрые действия")
@@ -41,7 +30,7 @@ struct HomeView: View {
                         VStack(alignment: .leading, spacing: 12) {
                             Text("Последние записи")
                                 .font(.headline)
-                            EmptyStateView(title: "Пока записей нет", message: "Добавьте первую запись, чтобы начать дневник.")
+                            EmptyStateView(title: "Пока записей нет", message: "Добавьте первую запись, и тут появится история кота.")
                         }
                     }
                     .padding()
