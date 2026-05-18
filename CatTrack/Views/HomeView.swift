@@ -59,6 +59,8 @@ struct HomeView: View {
                         NavigationStack {
                             AddEntryView(catId: currentCat.id)
                         }
+                    } else {
+                        EmptyStateView(title: "Кота нет", message: "Сначала создайте профиль.")
                     }
                 }
                 .task {

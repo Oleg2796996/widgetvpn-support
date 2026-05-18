@@ -33,6 +33,11 @@ struct AddEntryView: View {
                 .fontWeight(.semibold)
             }
         }
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Button("Отмена") { dismiss() }
+            }
+        }
         .navigationTitle("Новая запись")
     }
 }
