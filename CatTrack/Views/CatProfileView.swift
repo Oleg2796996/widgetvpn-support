@@ -33,41 +33,36 @@ private struct CatProfileEditor: View {
         Form {
             Section("Профиль") {
                 TextField("Имя", text: $cat.name)
-                TextField("Порода", text: binding(for: \.
-breed))
-                DatePicker("Дата рождения", selection: binding(for: \.birthDate, default: .now), displayedComponents: .date)
-                if let weight = cat.weight {
-                    TextField("Вес", value: binding(for: \.weight, default: weight), format: .number)
-                } else {
-                    TextField("Вес", value: binding(for: \.weight, default: 0), format: .number)
-                }
+                TextField("Порода", text: stringBinding(for: \.breed))
+                DatePicker("Дата рождения", selection: dateBinding(for: \.birthDate), displayedComponents: .date)
+                TextField("Вес", value: doubleBinding(for: \.weight), format: .number)
             }
 
             Section("Здоровье") {
-                TextField("Аллергии", text: binding(for: \.allergies))
-                TextField("Ветеринар", text: binding(for: \.vetName))
-                TextField("Заметки", text: binding(for: \.notes), axis: .vertical)
+                TextField("Аллергии", text: stringBinding(for: \.allergies), axis: .vertical)
+                TextField("Ветеринар", text: stringBinding(for: \.vetName))
+                TextField("Заметки", text: stringBinding(for: \.notes), axis: .vertical)
             }
         }
     }
 
-    private func binding(for keyPath: ReferenceWritableKeyPath<Cat, String?>) -> Binding<String> {
+    private func stringBinding(for keyPath: ReferenceWritableKeyPath<Cat, String?>) -> Binding<String> {
         Binding(
             get: { cat[keyPath: keyPath] ?? "" },
             set: { cat[keyPath: keyPath] = $0.isEmpty ? nil : $0 }
         )
     }
 
-    private func binding(for keyPath: ReferenceWritableKeyPath<Cat, Double?>, default defaultValue: Double) -> Binding<Double> {
+    private func doubleBinding(for keyPath: ReferenceWritableKeyPath<Cat, Double?>) -> Binding<Double> {
         Binding(
-            get: { cat[keyPath: keyPath] ?? defaultValue },
-            set: { cat[keyPath: keyPath] = $0 }
+            get: { cat[keyPath: keyPath] ?? 0 },
+            set: { cat[keyPath: keyPath] = $0 == 0 ? nil : $0 }
         )
     }
 
-    private func binding(for keyPath: ReferenceWritableKeyPath<Cat, Date?>, default defaultValue: Date) -> Binding<Date> {
+    private func dateBinding(for keyPath: ReferenceWritableKeyPath<Cat, Date?>) -> Binding<Date> {
         Binding(
-            get: { cat[keyPath: keyPath] ?? defaultValue },
+            get: { cat[keyPath: keyPath] ?? .now },
             set: { cat[keyPath: keyPath] = $0 }
         )
     }

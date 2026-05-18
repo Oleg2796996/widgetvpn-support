@@ -4,6 +4,7 @@ import SwiftData
 struct HomeView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var cats: [Cat]
+    @Query(sort: [SortDescriptor(\DiaryEntry.date, order: .reverse)]) private var entries: [DiaryEntry]
     @State private var showAddEntry = false
 
     var body: some View {
@@ -20,17 +21,42 @@ struct HomeView: View {
                             Text("Быстрые действия")
                                 .font(.headline)
                             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
-                                QuickActionButton(title: "Ел", systemImage: "fork.knife")
-                                QuickActionButton(title: "Пил", systemImage: "drop")
-                                QuickActionButton(title: "Туалет", systemImage: "trash")
-                                QuickActionButton(title: "Фото", systemImage: "camera")
+                                QuickActionButton(title: "Ел", systemImage: "fork.knife") {
+                                    addQuickEntry(type: .food)
+                                }
+                                QuickActionButton(title: "Пил", systemImage: "drop") {
+                                    addQuickEntry(type: .water)
+                                }
+                                QuickActionButton(title: "Туалет", systemImage: "trash") {
+                                    addQuickEntry(type: .litter)
+                                }
+                                QuickActionButton(title: "Фото", systemImage: "camera") {
+                                    addQuickEntry(type: .photo)
+                                }
                             }
                         }
 
                         VStack(alignment: .leading, spacing: 12) {
                             Text("Последние записи")
                                 .font(.headline)
-                            EmptyStateView(title: "Пока записей нет", message: "Добавьте первую запись, и тут появится история кота.")
+                            if entries.isEmpty {
+                                EmptyStateView(title: "Пока записей нет", message: "Добавьте первую запись, и тут появится история кота.")
+                            } else {
+                                VStack(spacing: 10) {
+                                    ForEach(entries.prefix(3)) { entry in
+                                        VStack(alignment: .leading, spacing: 4) {
+                                            Text(entry.title)
+                                                .font(.headline)
+                                            Text(entry.type.title)
+                                                .font(.subheadline)
+                                                .foregroundStyle(.secondary)
+                                        }
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .padding()
+                                        .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                                    }
+                                }
+                            }
                         }
                     }
                     .padding()
@@ -79,5 +105,10 @@ struct HomeView: View {
     private func seedCatIfNeeded() {
         guard cats.isEmpty else { return }
         modelContext.insert(Cat(name: "Кот"))
+    }
+
+    private func addQuickEntry(type: EntryType) {
+        guard let cat = currentCat else { return }
+        modelContext.insert(DiaryEntry(catId: cat.id, type: type, title: type.title))
     }
 }
