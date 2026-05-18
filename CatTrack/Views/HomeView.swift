@@ -1,12 +1,20 @@
 import SwiftUI
+import SwiftData
 
 struct HomeView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Query private var cats: [Cat]
+    @State private var showAddEntry = false
+
     var body: some View {
         TabView {
             NavigationStack {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
-                        CatCard(name: "Кот", subtitle: "Дневник здоровья и привычек")
+                        CatCard(
+                            name: currentCat?.name ?? "Кот",
+                            subtitle: "Дневник здоровья и привычек"
+                        )
 
                         VStack(alignment: .leading, spacing: 12) {
                             Text("Сегодня")
@@ -39,6 +47,23 @@ struct HomeView: View {
                     .padding()
                 }
                 .navigationTitle("CatTrack")
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("Записать") {
+                            showAddEntry = true
+                        }
+                    }
+                }
+                .sheet(isPresented: $showAddEntry) {
+                    if let currentCat {
+                        NavigationStack {
+                            AddEntryView(catId: currentCat.id)
+                        }
+                    }
+                }
+                .task {
+                    seedCatIfNeeded()
+                }
             }
             .tabItem { Label("Главная", systemImage: "house") }
 
@@ -54,5 +79,14 @@ struct HomeView: View {
             ReportsView()
                 .tabItem { Label("Отчеты", systemImage: "chart.line.uptrend.xyaxis") }
         }
+    }
+
+    private var currentCat: Cat? {
+        cats.first
+    }
+
+    private func seedCatIfNeeded() {
+        guard cats.isEmpty else { return }
+        modelContext.insert(Cat(name: "Кот"))
     }
 }
