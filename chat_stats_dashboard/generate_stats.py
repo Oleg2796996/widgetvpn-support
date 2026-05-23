@@ -9,8 +9,10 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path('/home/oleg/.openclaw')
-SESSIONS_JSON = ROOT / 'agents/main/sessions/sessions.json'
+SESSIONS_DIR = ROOT / 'agents/main/sessions'
+SESSIONS_JSON = SESSIONS_DIR / 'sessions.json'
 OUT = Path('/home/oleg/.openclaw/workspace/chat_stats_dashboard/stats.json')
+SUBSCRIBERS = Path('/home/oleg/.openclaw/workspace/chat_stats_dashboard/subscribers.json')
 
 RENAMES = {
     'D J': 'Руслан Мифтахов',
@@ -59,51 +61,73 @@ def extract_sender_from_text(text: str) -> str | None:
     return None
 
 
-def main():
-    sessions = json.loads(SESSIONS_JSON.read_text(encoding='utf-8'))
-    session = sessions.get('agent:main:main')
-    transcript = Path(session['sessionFile']) if session and session.get('sessionFile') else Path('/home/oleg/.openclaw/agents/main/sessions/73fa12d7-6b10-4f4c-abd5-1359a8e81072.jsonl')
+def iter_transcript_paths():
+    paths = sorted(p for p in SESSIONS_DIR.glob('*.jsonl') if p.name != 'sessions.jsonl')
+    if not paths:
+        session = json.loads(SESSIONS_JSON.read_text(encoding='utf-8')).get('agent:main:main')
+        if session and session.get('sessionFile'):
+            paths = [Path(session['sessionFile'])]
+    return paths
 
+
+def load_subscribers():
+    if not SUBSCRIBERS.exists():
+        return []
+    try:
+        data = json.loads(SUBSCRIBERS.read_text(encoding='utf-8'))
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def main():
+    subscribers = load_subscribers()
     counts = defaultdict(int)
     last_seen = {}
     by_day = defaultdict(lambda: defaultdict(int))
     latest_dt = None
 
-    for line in transcript.read_text(encoding='utf-8').splitlines():
-        if not line.strip():
+    for transcript in iter_transcript_paths():
+        if not transcript.exists():
             continue
-        obj = json.loads(line)
-        if obj.get('type') != 'message':
-            continue
-        msg = obj.get('message', {})
-        if msg.get('role') != 'user':
-            continue
-        content = msg.get('content') or []
-        text_block = content[0].get('text', '') if content else ''
-        sender = norm_sender(extract_sender_from_text(text_block) or msg.get('senderLabel') or msg.get('sender') or '')
-        if not sender:
-            continue
-        dt = parse_dt(obj.get('timestamp'))
-        if dt is not None:
-            day = dt.astimezone(MOSCOW).date().isoformat()
-            by_day[day][sender] += 1
-            if latest_dt is None or dt > latest_dt:
-                latest_dt = dt
-        counts[sender] += 1
-        last_seen[sender] = dt or last_seen.get(sender)
+        for line in transcript.read_text(encoding='utf-8').splitlines():
+            if not line.strip():
+                continue
+            obj = json.loads(line)
+            if obj.get('type') != 'message':
+                continue
+            msg = obj.get('message', {})
+            if msg.get('role') != 'user':
+                continue
+            content = msg.get('content') or []
+            text_block = content[0].get('text', '') if content else ''
+            sender = norm_sender(extract_sender_from_text(text_block) or msg.get('senderLabel') or msg.get('sender') or '')
+            if not sender:
+                continue
+            dt = parse_dt(obj.get('timestamp'))
+            if dt is not None:
+                day = dt.astimezone(MOSCOW).date().isoformat()
+                by_day[day][sender] += 1
+                if latest_dt is None or dt > latest_dt:
+                    latest_dt = dt
+            counts[sender] += 1
+            if dt is not None and (sender not in last_seen or dt > last_seen[sender]):
+                last_seen[sender] = dt
 
     participants = []
     seen = set()
-    for name in ORDER:
-        if name in counts:
-            seen.add(name)
-            participants.append({
-                'name': name,
-                'color': COLORS.get(name, '#9ca3af'),
-                'count': counts[name],
-                'last': (last_seen[name].astimezone(MOSCOW).strftime('%Y-%m-%d %H:%M') if last_seen.get(name) else '—'),
-                'status': 'high' if counts[name] > 10 else 'medium' if counts[name] > 3 else 'low',
-            })
+    for sub in subscribers:
+        name = sub.get('name')
+        if not name:
+            continue
+        seen.add(name)
+        participants.append({
+            'name': name,
+            'color': sub.get('color') or COLORS.get(name, '#9ca3af'),
+            'count': counts.get(name, 0),
+            'last': (last_seen[name].astimezone(MOSCOW).strftime('%Y-%m-%d %H:%M') if last_seen.get(name) else '—'),
+            'status': 'high' if counts.get(name, 0) > 10 else 'medium' if counts.get(name, 0) > 3 else 'low',
+        })
 
     for name, count in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])):
         if name in seen:

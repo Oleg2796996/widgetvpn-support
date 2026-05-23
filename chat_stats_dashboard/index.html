@@ -132,7 +132,7 @@
         <button id="saveJson">Сохранить в stats.json</button>
         <button id="clearStorage">Обновить из stats.json</button>
       </div>
-      <div class="note">Формат поддерживает поля: <code>participants</code>, <code>days</code>, <code>updatedAt</code>. Данные берутся из общего файла <code>stats.json</code>.</div>
+      <div class="note">Формат поддерживает поля: <code>participants</code>, <code>days</code>, <code>updatedAt</code>. Данные берутся из общего файла <code>stats.json</code>. Если есть <code>subscribers.json</code>, дашборд показывает их даже когда в чате нет свежих сообщений.</div>
     </section>
 
     <section class="grid kpis" id="kpis2"></section>
@@ -173,7 +173,7 @@
     </section>
 
     <div class="footer">
-      Это стартовая версия. Следующий шаг — подключить экспорт из Telegram и сделать автообновление по локальному JSON-файлу.
+      Это стартовая версия. Сейчас дашборд умеет брать активность из истории чата и держать фиксированный список подписчиков через <code>subscribers.json</code>.
     </div>
   </div>
 

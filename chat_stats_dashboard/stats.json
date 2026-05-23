@@ -1,73 +1,73 @@
 {
-  "updatedAt": "2026-05-23 17:31",
-  "updatedAtLabel": "23.05.2026 17:31",
+  "updatedAt": "2026-05-23 18:25",
+  "updatedAtLabel": "23.05.2026 18:25",
   "participants": [
     {
       "name": "Олег",
       "color": "#4f8cff",
-      "count": 135,
-      "last": "2026-05-23 17:31",
+      "count": 13,
+      "last": "2026-05-23 18:25",
       "status": "high"
-    },
-    {
-      "name": "Christophe Madelon",
-      "color": "#2ecc71",
-      "count": 9,
-      "last": "2026-05-22 23:21",
-      "status": "medium"
-    },
-    {
-      "name": "Ирина Коновалова",
-      "color": "#a855f7",
-      "count": 4,
-      "last": "2026-05-23 10:18",
-      "status": "medium"
     },
     {
       "name": "Руслан Мифтахов",
       "color": "#f59e0b",
-      "count": 4,
-      "last": "2026-05-23 00:09",
-      "status": "medium"
+      "count": 1,
+      "last": "2026-05-23 17:55",
+      "status": "low"
+    },
+    {
+      "name": "Ирина Коновалова",
+      "color": "#a855f7",
+      "count": 0,
+      "last": "—",
+      "status": "low"
+    },
+    {
+      "name": "Christophe Madelon",
+      "color": "#2ecc71",
+      "count": 0,
+      "last": "—",
+      "status": "low"
     },
     {
       "name": "Tatiana",
-      "color": "#9ca3af",
-      "count": 21,
-      "last": "2026-05-23 16:24",
-      "status": "high"
+      "color": "#14b8a6",
+      "count": 0,
+      "last": "—",
+      "status": "low"
     },
     {
       "name": "kamashk",
-      "color": "#9ca3af",
-      "count": 1,
-      "last": "2026-05-23 14:00",
+      "color": "#f97316",
+      "count": 0,
+      "last": "—",
       "status": "low"
     }
   ],
   "days": [
     {
       "label": "2026-05-22",
-      "total": 17,
+      "total": 1,
       "stacks": [
-        6,
-        9,
+        1,
         0,
-        2,
+        0,
+        0,
         0,
         0
       ]
     },
     {
       "label": "2026-05-23",
-      "total": 157,
+      "total": 13,
       "stacks": [
-        129,
+        12,
+        1,
         0,
-        4,
-        2,
-        21,
-        1
+        0,
+        0,
+        0
       ]
     }
   ],
