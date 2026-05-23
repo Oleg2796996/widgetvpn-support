@@ -376,6 +376,10 @@
     // Always prefer the shared stats.json so the dashboard stays in sync.
     // Local storage is only used as an offline fallback when stats.json is unavailable.
     loadRemote();
+    setInterval(loadRemote, 15000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') loadRemote();
+    });
   </script>
 </body>
 </html>
