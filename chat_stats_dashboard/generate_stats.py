@@ -132,29 +132,42 @@ def main():
                     'sender': sender,
                 })
 
-    counts = defaultdict(int)
-    last_seen = {}
-    by_day = defaultdict(lambda: defaultdict(int))
-    latest_dt = cutoff
+    counts_30d = defaultdict(int)
+    last_seen_30d = {}
+    by_day_30d = defaultdict(lambda: defaultdict(int))
+    latest_30d = cutoff
+
+    counts_all = defaultdict(int)
+    last_seen_all = {}
+    latest_all = None
 
     for row in rows:
         sender = norm_sender(row.get('sender') or extract_sender_from_text(row.get('text', '')) or '')
         if not sender:
             continue
         if not row.get('timestamp') and row.get('source', '').endswith('.md'):
-            # memory markdown rows are not timed in a way we can reliably aggregate here
             dt = None
         else:
             dt = parse_dt(row.get('timestamp'))
-        if dt is None or dt < cutoff:
+        if dt is None:
             continue
+
+        counts_all[sender] += 1
+        if sender not in last_seen_all or dt > last_seen_all[sender]:
+            last_seen_all[sender] = dt
+        if latest_all is None or dt > latest_all:
+            latest_all = dt
+
+        if dt < cutoff:
+            continue
+
         day = dt.astimezone(MOSCOW).date().isoformat()
-        by_day[day][sender] += 1
-        if latest_dt is None or dt > latest_dt:
-            latest_dt = dt
-        counts[sender] += 1
-        if sender not in last_seen or dt > last_seen[sender]:
-            last_seen[sender] = dt
+        by_day_30d[day][sender] += 1
+        if latest_30d is None or dt > latest_30d:
+            latest_30d = dt
+        counts_30d[sender] += 1
+        if sender not in last_seen_30d or dt > last_seen_30d[sender]:
+            last_seen_30d[sender] = dt
 
     participants = []
     seen = set()
@@ -166,35 +179,39 @@ def main():
         participants.append({
             'name': name,
             'color': sub.get('color') or COLORS.get(name, '#9ca3af'),
-            'count': counts.get(name, 0),
-            'last': (last_seen[name].astimezone(MOSCOW).strftime('%Y-%m-%d %H:%M') if last_seen.get(name) else '—'),
-            'status': 'high' if counts.get(name, 0) > 10 else 'medium' if counts.get(name, 0) > 3 else 'low',
+            'count': counts_30d.get(name, 0),
+            'last': (last_seen_30d[name].astimezone(MOSCOW).strftime('%Y-%m-%d %H:%M') if last_seen_30d.get(name) else '—'),
+            'status': 'high' if counts_30d.get(name, 0) > 10 else 'medium' if counts_30d.get(name, 0) > 3 else 'low',
         })
 
-    for name, count in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])):
+    for name, count in sorted(counts_30d.items(), key=lambda kv: (-kv[1], kv[0])):
         if name in seen:
             continue
         participants.append({
             'name': name,
             'color': COLORS.get(name, '#9ca3af'),
             'count': count,
-            'last': (last_seen[name].astimezone(MOSCOW).strftime('%Y-%m-%d %H:%M') if last_seen.get(name) else '—'),
+            'last': (last_seen_30d[name].astimezone(MOSCOW).strftime('%Y-%m-%d %H:%M') if last_seen_30d.get(name) else '—'),
             'status': 'high' if count > 10 else 'medium' if count > 3 else 'low',
         })
 
-    # keep only the last 14 days with activity
-    days_sorted = sorted(by_day.items())[-14:]
+    # keep only the last 14 days with activity in the 30-day window
+    days_sorted = sorted(by_day_30d.items())[-14:]
     days = []
     for day, per_user in days_sorted:
         stacks = [per_user.get(p['name'], 0) for p in participants]
         days.append({'label': day, 'total': sum(per_user.values()), 'stacks': stacks})
 
-    updated = (latest_dt or datetime.now(timezone.utc)).astimezone(MOSCOW)
+    updated = (latest_30d or datetime.now(timezone.utc)).astimezone(MOSCOW)
     out = {
         'updatedAt': updated.strftime('%Y-%m-%d %H:%M'),
         'updatedAtLabel': updated.strftime('%d.%m.%Y %H:%M'),
         'periodDays': 30,
         'participants': participants,
+        'allTime': {
+            'updatedAt': (latest_all or updated).astimezone(MOSCOW).strftime('%Y-%m-%d %H:%M') if (latest_all or updated) else updated.strftime('%Y-%m-%d %H:%M'),
+            'counts': dict(sorted(counts_all.items(), key=lambda kv: (-kv[1], kv[0]))),
+        },
         'days': days,
         'note': 'Показатели берутся за последние 30 дней из истории сообщений Telegram-чата OpenClaw.',
     }
