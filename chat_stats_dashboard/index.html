@@ -120,7 +120,7 @@
       <div class="toolbar">
         <input id="fileInput" type="file" accept="application/json,.json" />
         <button id="loadSample">Загрузить пример</button>
-        <button id="reloadRemote">Обновить из stats.json</button>
+        <button id="reloadRemote">Обновить сейчас</button>
       </div>
       <textarea id="jsonInput" class="textarea" spellcheck="false" placeholder='{
   "updatedAt": "2026-05-23",
@@ -341,8 +341,16 @@
       }
     }
 
+    async function refreshNow() {
+      els.statusBadge.textContent = 'Обновляю…';
+      try {
+        await fetch('refresh?ts=' + Date.now(), { cache: 'no-store' });
+      } catch (e) {}
+      await loadRemote();
+    }
+
     els.loadSample.onclick = () => render(DEFAULT_DATA);
-    els.reloadRemote.onclick = loadRemote;
+    els.reloadRemote.onclick = refreshNow;
     els.applyJson.onclick = () => {
       try { render(JSON.parse(els.jsonInput.value)); }
       catch (e) { alert('JSON не парсится'); }
