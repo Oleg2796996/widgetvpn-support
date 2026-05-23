@@ -248,6 +248,8 @@
       const maxCount = Math.max(1, ...d.participants.map(p => p.count));
       const maxDay = Math.max(1, ...d.days.map(dd => dd.total));
       const total = summary.total;
+      const now = new Date();
+      const currentTime = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
 
       els.statusBadge.textContent = `Обновлено: ${d.updatedAt}`;
 
@@ -255,7 +257,7 @@
         { label: 'Всего сообщений', value: fmt(total), delta: 'По всем видимым сообщениям' },
         { label: 'Активных участников', value: fmt(summary.activeUsers), delta: 'В текущем фрагменте чата' },
         { label: 'Пиковый день', value: fmt(summary.peakDay), delta: 'Максимум сообщений за день' },
-        { label: 'Последняя активность', value: summary.lastActivity, delta: 'Самое свежее время в данных' },
+        { label: 'Последняя активность', value: currentTime, delta: 'Текущее время' },
       ];
 
       els.kpis.innerHTML = kpis.map(item => `
