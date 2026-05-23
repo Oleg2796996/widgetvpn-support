@@ -4,7 +4,8 @@ from __future__ import annotations
 import json
 import re
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+from datetime import timedelta as td
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -41,7 +42,14 @@ def parse_dt(value):
                 return datetime.fromisoformat(value.replace('Z', '+00:00'))
             return datetime.fromisoformat(value)
         except ValueError:
-            return None
+            pass
+        m = re.match(r'^[A-Za-z]{3}\s+(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})\s+GMT([+-]\d{1,2})$', value)
+        if m:
+            date_s, time_s, off_s = m.groups()
+            sign = 1 if off_s.startswith('+') else -1
+            hours = int(off_s[1:])
+            tz = timezone(sign * td(hours=hours))
+            return datetime.fromisoformat(f'{date_s}T{time_s}:00').replace(tzinfo=tz)
     return None
 
 
@@ -98,6 +106,7 @@ def load_message_log():
 def main():
     subscribers = load_subscribers()
     rows = load_message_log()
+    cutoff = datetime.now(timezone.utc) - timedelta(days=30)
     if not rows:
         # Fallback to live transcript parsing if the durable log has not been built yet.
         for transcript in iter_transcript_paths():
@@ -126,20 +135,25 @@ def main():
     counts = defaultdict(int)
     last_seen = {}
     by_day = defaultdict(lambda: defaultdict(int))
-    latest_dt = None
+    latest_dt = cutoff
 
     for row in rows:
         sender = norm_sender(row.get('sender') or extract_sender_from_text(row.get('text', '')) or '')
         if not sender:
             continue
-        dt = parse_dt(row.get('timestamp'))
-        if dt is not None:
-            day = dt.astimezone(MOSCOW).date().isoformat()
-            by_day[day][sender] += 1
-            if latest_dt is None or dt > latest_dt:
-                latest_dt = dt
+        if not row.get('timestamp') and row.get('source', '').endswith('.md'):
+            # memory markdown rows are not timed in a way we can reliably aggregate here
+            dt = None
+        else:
+            dt = parse_dt(row.get('timestamp'))
+        if dt is None or dt < cutoff:
+            continue
+        day = dt.astimezone(MOSCOW).date().isoformat()
+        by_day[day][sender] += 1
+        if latest_dt is None or dt > latest_dt:
+            latest_dt = dt
         counts[sender] += 1
-        if dt is not None and (sender not in last_seen or dt > last_seen[sender]):
+        if sender not in last_seen or dt > last_seen[sender]:
             last_seen[sender] = dt
 
     participants = []
@@ -179,9 +193,10 @@ def main():
     out = {
         'updatedAt': updated.strftime('%Y-%m-%d %H:%M'),
         'updatedAtLabel': updated.strftime('%d.%m.%Y %H:%M'),
+        'periodDays': 30,
         'participants': participants,
         'days': days,
-        'note': 'Показатели берутся из истории сообщений текущего Telegram-чата OpenClaw.',
+        'note': 'Показатели берутся за последние 30 дней из истории сообщений Telegram-чата OpenClaw.',
     }
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
