@@ -13,6 +13,7 @@ SESSIONS_DIR = ROOT / 'agents/main/sessions'
 SESSIONS_JSON = SESSIONS_DIR / 'sessions.json'
 OUT = Path('/home/oleg/.openclaw/workspace/chat_stats_dashboard/stats.json')
 SUBSCRIBERS = Path('/home/oleg/.openclaw/workspace/chat_stats_dashboard/subscribers.json')
+MESSAGE_LOG = Path('/home/oleg/.openclaw/workspace/chat_stats_dashboard/message_log.jsonl')
 
 RENAMES = {
     'D J': 'Руслан Мифтахов',
@@ -80,39 +81,66 @@ def load_subscribers():
         return []
 
 
+def load_message_log():
+    if not MESSAGE_LOG.exists():
+        return []
+    rows = []
+    for line in MESSAGE_LOG.read_text(encoding='utf-8').splitlines():
+        if not line.strip():
+            continue
+        try:
+            rows.append(json.loads(line))
+        except Exception:
+            continue
+    return rows
+
+
 def main():
     subscribers = load_subscribers()
+    rows = load_message_log()
+    if not rows:
+        # Fallback to live transcript parsing if the durable log has not been built yet.
+        for transcript in iter_transcript_paths():
+            if not transcript.exists():
+                continue
+            for line in transcript.read_text(encoding='utf-8').splitlines():
+                if not line.strip():
+                    continue
+                obj = json.loads(line)
+                if obj.get('type') != 'message':
+                    continue
+                msg = obj.get('message', {})
+                if msg.get('role') != 'user':
+                    continue
+                content = msg.get('content') or []
+                text_block = content[0].get('text', '') if content else ''
+                sender = norm_sender(extract_sender_from_text(text_block) or msg.get('senderLabel') or msg.get('sender') or '')
+                if not sender:
+                    continue
+                rows.append({
+                    'timestamp': obj.get('timestamp'),
+                    'text': text_block,
+                    'sender': sender,
+                })
+
     counts = defaultdict(int)
     last_seen = {}
     by_day = defaultdict(lambda: defaultdict(int))
     latest_dt = None
 
-    for transcript in iter_transcript_paths():
-        if not transcript.exists():
+    for row in rows:
+        sender = norm_sender(row.get('sender') or extract_sender_from_text(row.get('text', '')) or '')
+        if not sender:
             continue
-        for line in transcript.read_text(encoding='utf-8').splitlines():
-            if not line.strip():
-                continue
-            obj = json.loads(line)
-            if obj.get('type') != 'message':
-                continue
-            msg = obj.get('message', {})
-            if msg.get('role') != 'user':
-                continue
-            content = msg.get('content') or []
-            text_block = content[0].get('text', '') if content else ''
-            sender = norm_sender(extract_sender_from_text(text_block) or msg.get('senderLabel') or msg.get('sender') or '')
-            if not sender:
-                continue
-            dt = parse_dt(obj.get('timestamp'))
-            if dt is not None:
-                day = dt.astimezone(MOSCOW).date().isoformat()
-                by_day[day][sender] += 1
-                if latest_dt is None or dt > latest_dt:
-                    latest_dt = dt
-            counts[sender] += 1
-            if dt is not None and (sender not in last_seen or dt > last_seen[sender]):
-                last_seen[sender] = dt
+        dt = parse_dt(row.get('timestamp'))
+        if dt is not None:
+            day = dt.astimezone(MOSCOW).date().isoformat()
+            by_day[day][sender] += 1
+            if latest_dt is None or dt > latest_dt:
+                latest_dt = dt
+        counts[sender] += 1
+        if dt is not None and (sender not in last_seen or dt > last_seen[sender]):
+            last_seen[sender] = dt
 
     participants = []
     seen = set()

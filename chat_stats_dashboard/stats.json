@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-05-23 18:25",
-  "updatedAtLabel": "23.05.2026 18:25",
+  "updatedAt": "2026-05-23 18:30",
+  "updatedAtLabel": "23.05.2026 18:30",
   "participants": [
     {
       "name": "Олег",
       "color": "#4f8cff",
-      "count": 13,
-      "last": "2026-05-23 18:25",
+      "count": 15,
+      "last": "2026-05-23 18:30",
       "status": "high"
     },
     {
@@ -60,9 +60,9 @@
     },
     {
       "label": "2026-05-23",
-      "total": 13,
+      "total": 15,
       "stacks": [
-        12,
+        14,
         1,
         0,
         0,
