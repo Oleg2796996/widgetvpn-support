@@ -340,6 +340,18 @@
       }
     }
 
+    async function autoRefresh() {
+      try {
+        const res = await fetch('stats.json?ts=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('no stats.json');
+        const data = await res.json();
+        render(data);
+        els.statusBadge.textContent = 'Автообновление OK';
+      } catch (e) {
+        // keep current state
+      }
+    }
+
     els.loadSample.onclick = () => render(DEFAULT_DATA);
     els.reloadRemote.onclick = loadRemote;
     els.applyJson.onclick = () => {
@@ -375,6 +387,7 @@
     // Always prefer the shared stats.json so the dashboard stays in sync.
     // Local storage is only used as an offline fallback when stats.json is unavailable.
     loadRemote();
+    setInterval(autoRefresh, 10000);
   </script>
 </body>
 </html>
