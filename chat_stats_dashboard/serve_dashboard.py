@@ -1,21 +1,18 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
-import mimetypes
-import os
 from functools import lru_cache
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from subprocess import run
 
 BASE = Path('/home/oleg/.openclaw/workspace/chat_stats_dashboard')
-GEN = BASE / 'generate_stats.py'
 BUILD_LOG = BASE / 'build_message_log.py'
+GEN = BASE / 'generate_stats.py'
 
 
 @lru_cache(maxsize=1)
 def regenerate() -> None:
-    # Rebuild the durable message log first, then regenerate stats.json.
     run([str(BUILD_LOG)], cwd=str(BASE), check=False)
     run([str(GEN)], cwd=str(BASE), check=False)
 
@@ -31,7 +28,6 @@ class Handler(SimpleHTTPRequestHandler):
         return super().do_GET()
 
     def end_headers(self):
-        # Never cache the dashboard assets so a browser refresh always pulls fresh data/code.
         self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
         self.send_header('Pragma', 'no-cache')
         self.send_header('Expires', '0')
