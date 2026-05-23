@@ -3,8 +3,8 @@ set -euo pipefail
 
 cd /home/oleg/.openclaw/workspace/chat_stats_dashboard
 
-# Static dashboard server
-python3 -m http.server 8088 >/tmp/chat_stats_dashboard_server.log 2>&1 &
+# Serve dashboard and regenerate stats.json on every request.
+python3 serve_dashboard.py >/tmp/chat_stats_dashboard_server.log 2>&1 &
 server_pid=$!
 
 # Public tunnel
