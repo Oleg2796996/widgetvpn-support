@@ -6,6 +6,7 @@ import re
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path('/home/oleg/.openclaw')
 SESSIONS_JSON = ROOT / 'agents/main/sessions/sessions.json'
@@ -13,6 +14,7 @@ OUT = Path('/home/oleg/.openclaw/workspace/chat_stats_dashboard/stats.json')
 
 RENAMES = {
     'D J': 'Руслан Мифтахов',
+    'Ирина Коновалова Irina Konovalova': 'Ирина Коновалова',
 }
 ORDER = ['Олег', 'Christophe Madelon', 'Ирина Коновалова', 'Руслан Мифтахов']
 COLORS = {
@@ -21,6 +23,7 @@ COLORS = {
     'Ирина Коновалова': '#a855f7',
     'Руслан Мифтахов': '#f59e0b',
 }
+MOSCOW = ZoneInfo('Europe/Moscow')
 
 
 def parse_dt(value):
@@ -77,13 +80,12 @@ def main():
             continue
         content = msg.get('content') or []
         text_block = content[0].get('text', '') if content else ''
-        sender = norm_sender(msg.get('senderLabel') or msg.get('sender') or extract_sender_from_text(text_block) or '')
+        sender = norm_sender(extract_sender_from_text(text_block) or msg.get('senderLabel') or msg.get('sender') or '')
         if not sender:
             continue
         dt = parse_dt(obj.get('timestamp'))
         if dt is not None:
-            # use UTC date bucket; dashboard is about relative activity, not exact timezone.
-            day = dt.date().isoformat()
+            day = dt.astimezone(MOSCOW).date().isoformat()
             by_day[day][sender] += 1
             if latest_dt is None or dt > latest_dt:
                 latest_dt = dt
@@ -99,7 +101,7 @@ def main():
                 'name': name,
                 'color': COLORS.get(name, '#9ca3af'),
                 'count': counts[name],
-                'last': (last_seen[name].astimezone(timezone.utc).strftime('%H:%M') if last_seen.get(name) else '—'),
+                'last': (last_seen[name].astimezone(MOSCOW).strftime('%Y-%m-%d %H:%M') if last_seen.get(name) else '—'),
                 'status': 'high' if counts[name] > 10 else 'medium' if counts[name] > 3 else 'low',
             })
 
@@ -110,7 +112,7 @@ def main():
             'name': name,
             'color': COLORS.get(name, '#9ca3af'),
             'count': count,
-            'last': (last_seen[name].astimezone(timezone.utc).strftime('%H:%M') if last_seen.get(name) else '—'),
+            'last': (last_seen[name].astimezone(MOSCOW).strftime('%Y-%m-%d %H:%M') if last_seen.get(name) else '—'),
             'status': 'high' if count > 10 else 'medium' if count > 3 else 'low',
         })
 
@@ -121,9 +123,10 @@ def main():
         stacks = [per_user.get(p['name'], 0) for p in participants]
         days.append({'label': day, 'total': sum(per_user.values()), 'stacks': stacks})
 
-    updated = latest_dt or datetime.now(timezone.utc)
+    updated = (latest_dt or datetime.now(timezone.utc)).astimezone(MOSCOW)
     out = {
         'updatedAt': updated.strftime('%Y-%m-%d %H:%M'),
+        'updatedAtLabel': updated.strftime('%d.%m.%Y %H:%M'),
         'participants': participants,
         'days': days,
         'note': 'Показатели берутся из истории сообщений текущего Telegram-чата OpenClaw.',

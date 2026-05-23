@@ -248,6 +248,8 @@
       const maxCount = Math.max(1, ...d.participants.map(p => p.count));
       const maxDay = Math.max(1, ...d.days.map(dd => dd.total));
       const total = summary.total;
+      const currentTime = new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Moscow', dateStyle: 'short', timeStyle: 'short' });
+      const lastActivity = d.updatedAtLabel || d.updatedAt || currentTime;
 
       els.statusBadge.textContent = `Обновлено: ${d.updatedAt}`;
 
@@ -255,7 +257,7 @@
         { label: 'Всего сообщений', value: fmt(total), delta: 'По всем видимым сообщениям' },
         { label: 'Активных участников', value: fmt(summary.activeUsers), delta: 'В текущем фрагменте чата' },
         { label: 'Пиковый день', value: fmt(summary.peakDay), delta: 'Максимум сообщений за день' },
-        { label: 'Последняя активность', value: d.updatedAt, delta: 'Последнее обновление данных' },
+        { label: 'Последняя активность', value: currentTime, delta: 'Московское время' },
       ];
 
       els.kpis.innerHTML = kpis.map(item => `
@@ -271,6 +273,7 @@
         { label: 'Среднее на участника', value: d.participants.length ? fmt(Math.round(total / d.participants.length)) : '0', delta: 'Грубая средняя активность' },
         { label: 'Всего дней', value: fmt(d.days.length), delta: 'Дней на графике' },
         { label: 'Площадка', value: 'Telegram', delta: 'Под этот чат' },
+        { label: 'Последняя активность', value: lastActivity, delta: 'Дата и время последнего события' },
       ].map(item => `
         <div class="card kpi">
           <div class="label">${item.label}</div>
@@ -327,7 +330,7 @@
 
     async function loadRemote() {
       try {
-        const res = await fetch('stats.json', { cache: 'no-store' });
+        const res = await fetch('stats.json?ts=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('no stats.json');
         const data = await res.json();
         render(data);
@@ -335,18 +338,6 @@
         const saved = localStorage.getItem('chat-stats-data');
         if (saved) render(JSON.parse(saved));
         else render(DEFAULT_DATA);
-      }
-    }
-
-    async function autoRefresh() {
-      try {
-        const res = await fetch('stats.json?ts=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) throw new Error('no stats.json');
-        const data = await res.json();
-        render(data);
-        els.statusBadge.textContent = 'Автообновление OK';
-      } catch (e) {
-        // keep current state
       }
     }
 
@@ -385,7 +376,6 @@
     // Always prefer the shared stats.json so the dashboard stays in sync.
     // Local storage is only used as an offline fallback when stats.json is unavailable.
     loadRemote();
-    setInterval(autoRefresh, 10000);
   </script>
 </body>
 </html>
