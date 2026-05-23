@@ -1,14 +1,56 @@
 {
-  "updatedAt": "2026-05-23",
+  "updatedAt": "2026-05-23 10:19",
   "participants": [
-    { "name": "Олег", "color": "#4f8cff", "count": 14, "last": "10:29", "status": "high" },
-    { "name": "Christophe Madelon", "color": "#2ecc71", "count": 9, "last": "23:21", "status": "medium" },
-    { "name": "Ирина Коновалова", "color": "#a855f7", "count": 4, "last": "10:15", "status": "medium" },
-    { "name": "Руслан Мифтахов", "color": "#f59e0b", "count": 4, "last": "23:48", "status": "low" }
+    {
+      "name": "Олег",
+      "color": "#4f8cff",
+      "count": 89,
+      "last": "10:19",
+      "status": "high"
+    },
+    {
+      "name": "Christophe Madelon",
+      "color": "#2ecc71",
+      "count": 9,
+      "last": "20:21",
+      "status": "medium"
+    },
+    {
+      "name": "Руслан Мифтахов",
+      "color": "#f59e0b",
+      "count": 4,
+      "last": "21:09",
+      "status": "medium"
+    },
+    {
+      "name": "Ирина Коновалова Irina Konovalova",
+      "color": "#9ca3af",
+      "count": 4,
+      "last": "07:18",
+      "status": "medium"
+    }
   ],
   "days": [
-    { "label": "22 мая", "total": 19, "stacks": [6, 9, 0, 4] },
-    { "label": "23 мая", "total": 12, "stacks": [8, 0, 4, 0] }
+    {
+      "label": "2026-05-22",
+      "total": 19,
+      "stacks": [
+        6,
+        9,
+        4,
+        0
+      ]
+    },
+    {
+      "label": "2026-05-23",
+      "total": 87,
+      "stacks": [
+        83,
+        0,
+        0,
+        4
+      ]
+    }
   ],
-  "note": "Показатели считаются по видимым сообщениям в этой переписке."
+  "note": "Показатели берутся из истории сообщений текущего Telegram-чата OpenClaw."
 }
