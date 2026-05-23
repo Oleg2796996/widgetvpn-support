@@ -129,10 +129,10 @@
 }'></textarea>
       <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
         <button id="applyJson">Применить JSON</button>
-        <button id="saveJson">Сохранить в браузере</button>
-        <button id="clearStorage">Сбросить локальные данные</button>
+        <button id="saveJson">Сохранить в stats.json</button>
+        <button id="clearStorage">Обновить из stats.json</button>
       </div>
-      <div class="note">Формат поддерживает поля: <code>participants</code>, <code>days</code>, <code>updatedAt</code>. После сохранения данные переживут перезагрузку страницы.</div>
+      <div class="note">Формат поддерживает поля: <code>participants</code>, <code>days</code>, <code>updatedAt</code>. Данные берутся из общего файла <code>stats.json</code>.</div>
     </section>
 
     <section class="grid kpis" id="kpis2"></section>
@@ -323,7 +323,6 @@
       }).join('');
 
       els.jsonInput.value = JSON.stringify(d, null, 2);
-      localStorage.setItem('chat-stats-data', JSON.stringify(d));
     }
 
     async function loadRemote() {
@@ -348,12 +347,19 @@
     els.saveJson.onclick = () => {
       try {
         const data = JSON.parse(els.jsonInput.value);
-        localStorage.setItem('chat-stats-data', JSON.stringify(normalize(data)));
-        els.statusBadge.textContent = 'Сохранено в браузере';
+        fetch('stats.json', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(normalize(data), null, 2),
+        }).then(() => {
+          els.statusBadge.textContent = 'Сохранено в stats.json';
+          return loadRemote();
+        }).catch(() => {
+          els.statusBadge.textContent = 'Сохранить в stats.json не удалось';
+        });
       } catch (e) { alert('JSON не парсится'); }
     };
     els.clearStorage.onclick = () => {
-      localStorage.removeItem('chat-stats-data');
       loadRemote();
     };
     els.fileInput.onchange = async () => {
@@ -364,9 +370,9 @@
       try { render(JSON.parse(text)); } catch (e) { alert('Файл не похож на JSON'); }
     };
 
-    const saved = localStorage.getItem('chat-stats-data');
-    if (saved) render(JSON.parse(saved));
-    else loadRemote();
+    // Always prefer the shared stats.json so the dashboard stays in sync.
+    // Local storage is only used as an offline fallback when stats.json is unavailable.
+    loadRemote();
   </script>
 </body>
 </html>
