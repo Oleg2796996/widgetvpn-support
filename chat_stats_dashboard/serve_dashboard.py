@@ -8,11 +8,13 @@ from subprocess import run
 
 BASE = Path('/home/oleg/.openclaw/workspace/chat_stats_dashboard')
 BUILD_LOG = BASE / 'build_message_log.py'
+INGEST = BASE / 'ingest_incoming_telegram.py'
 GEN = BASE / 'generate_stats.py'
 
 
 @lru_cache(maxsize=1)
 def regenerate() -> None:
+    run([str(INGEST)], cwd=str(BASE), check=False)
     run([str(BUILD_LOG)], cwd=str(BASE), check=False)
     run([str(GEN)], cwd=str(BASE), check=False)
 
