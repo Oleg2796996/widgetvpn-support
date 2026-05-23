@@ -1,0 +1,14 @@
+{
+  "updatedAt": "2026-05-23",
+  "participants": [
+    { "name": "Олег", "color": "#4f8cff", "count": 14, "last": "10:29", "status": "high" },
+    { "name": "Christophe Madelon", "color": "#2ecc71", "count": 9, "last": "23:21", "status": "medium" },
+    { "name": "Ирина Коновалова", "color": "#a855f7", "count": 4, "last": "10:15", "status": "medium" },
+    { "name": "Руслан Мифтахов", "color": "#f59e0b", "count": 4, "last": "23:48", "status": "low" }
+  ],
+  "days": [
+    { "label": "22 мая", "total": 19, "stacks": [6, 9, 0, 4] },
+    { "label": "23 мая", "total": 12, "stacks": [8, 0, 4, 0] }
+  ],
+  "note": "Показатели считаются по видимым сообщениям в этой переписке."
+}
