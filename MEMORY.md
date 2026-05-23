@@ -25,14 +25,11 @@ OpenClaw умеет работать с сайтами через браузер
 - **Browser use** — AI-ориентированный интерфейс для браузерных задач
 - Использовать когда нужно: парсинг страниц, заполнение форм, навигация по сайтам
 
+## Chat stats dashboard
+- Current good state: `https://desktop-l3gkj27.tail7ed80f.ts.net/` serves the stats dashboard.
+- The dashboard auto-refreshes every 15 seconds and on tab focus.
+- The manual refresh button calls `/refresh` to regenerate `event_ledger.jsonl` and `stats.json` before reloading the page.
+- If the dashboard regresses, restore this implementation first.
+
 **Установка (WSL/HP):**
 
-## Формат ответов с кодом
-
-При предложении изменений файлов:
-- Первая строка: путь/имя_файла (без разметки)
-- Вторая строка: ```
-- Весь контент файла
-- Последняя строка: ```
-
-**Никогда** не использовать "..." или省略 для пропуска контента.
