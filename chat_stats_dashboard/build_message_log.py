@@ -3,16 +3,13 @@ from __future__ import annotations
 
 import json
 import re
-from collections import OrderedDict
-from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 ROOT = Path('/home/oleg/.openclaw')
 SESSIONS_DIR = ROOT / 'agents/main/sessions'
 SESSIONS_JSON = SESSIONS_DIR / 'sessions.json'
 MEMORY_DIR = Path('/home/oleg/.openclaw/workspace/memory')
-ROLLUP = Path('/home/oleg/.openclaw/workspace/chat_stats_dashboard/rollup.json')
-WINDOW_DAYS = 30
+LEDGER = Path('/home/oleg/.openclaw/workspace/chat_stats_dashboard/event_ledger.jsonl')
 
 BLOCK_RE = re.compile(
     r'Conversation info \(untrusted metadata\):\n```json\n(?P<conv>\{.*?\})\n```\n\nSender \(untrusted metadata\):\n```json\n(?P<sender>\{.*?\})\n```',
@@ -52,59 +49,45 @@ def parse_blocks(text: str, source: str):
             sender = json.loads(m.group('sender'))
         except Exception:
             continue
-        label = sender.get('label') or conv.get('sender')
-        if not label:
+        sender_id = str(conv.get('sender_id') or '').strip()
+        message_id = str(conv.get('message_id') or '').strip()
+        timestamp = str(conv.get('timestamp') or '').strip()
+        label = (sender.get('label') or conv.get('sender') or '').strip()
+        if not sender_id or not message_id or not timestamp or not label:
             continue
         rows.append({
             'source': source,
-            'message_id': str(conv.get('message_id') or ''),
-            'sender_id': str(conv.get('sender_id') or ''),
+            'message_id': message_id,
+            'sender_id': sender_id,
             'sender': label,
-            'timestamp': conv.get('timestamp') or '',
+            'timestamp': timestamp,
         })
     return rows
 
 
-def parse_dt(value):
-    if not value:
-        return None
-    if isinstance(value, (int, float)):
-        return datetime.fromtimestamp(value / 1000, tz=timezone.utc)
-    if isinstance(value, str):
+def load_existing_keys():
+    keys = set()
+    if not LEDGER.exists():
+        return keys
+    for line in LEDGER.read_text(encoding='utf-8').splitlines():
+        if not line.strip():
+            continue
         try:
-            if value.endswith('Z'):
-                return datetime.fromisoformat(value.replace('Z', '+00:00'))
-            return datetime.fromisoformat(value)
-        except ValueError:
-            m = re.match(r'^[A-Za-z]{3}\s+(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})\s+GMT([+-]\d{1,2})$', value)
-            if m:
-                date_s, time_s, off_s = m.groups()
-                sign = 1 if off_s.startswith('+') else -1
-                hours = int(off_s[1:])
-                tz = timezone(sign * timedelta(hours=hours))
-                return datetime.fromisoformat(f'{date_s}T{time_s}:00').replace(tzinfo=tz)
-    return None
-
-
-def load_rollup():
-    if not ROLLUP.exists():
-        return {'events': []}
-    try:
-        data = json.loads(ROLLUP.read_text(encoding='utf-8'))
-        if isinstance(data, dict) and isinstance(data.get('events'), list):
-            return data
-    except Exception:
-        pass
-    return {'events': []}
+            row = json.loads(line)
+        except Exception:
+            continue
+        key = (row.get('sender_id', ''), row.get('message_id', ''), row.get('timestamp', ''))
+        keys.add(key)
+    return keys
 
 
 def collect_rows():
-    seen = set()
     rows = []
+    seen = set()
 
     def add_rows(source, text):
         for row in parse_blocks(text, source):
-            key = (row['source'], row['message_id'], row['sender_id'], row['timestamp'])
+            key = (row['sender_id'], row['message_id'], row['timestamp'])
             if key in seen:
                 continue
             seen.add(key)
@@ -132,35 +115,27 @@ def collect_rows():
     for md in sorted(MEMORY_DIR.glob('2026-*.md')):
         add_rows(md.name, md.read_text(encoding='utf-8'))
 
+    rows.sort(key=lambda r: (r.get('timestamp') or '', r.get('source') or '', r.get('message_id') or ''))
     return rows
 
 
 def main():
-    cutoff = datetime.now(timezone.utc) - timedelta(days=WINDOW_DAYS)
-    rollup = load_rollup()
-    existing = OrderedDict()
-    for ev in rollup.get('events', []):
-        key = (ev.get('source', ''), ev.get('message_id', ''), ev.get('sender_id', ''), ev.get('timestamp', ''))
-        existing[key] = ev
-
+    existing = load_existing_keys()
+    new_rows = []
     for row in collect_rows():
-        key = (row.get('source', ''), row.get('message_id', ''), row.get('sender_id', ''), row.get('timestamp', ''))
-        existing[key] = row
-
-    events = []
-    for ev in existing.values():
-        dt = parse_dt(ev.get('timestamp'))
-        if dt is None or dt < cutoff:
+        key = (row['sender_id'], row['message_id'], row['timestamp'])
+        if key in existing:
             continue
-        events.append(ev)
+        existing.add(key)
+        new_rows.append(row)
 
-    events.sort(key=lambda r: (r.get('timestamp') or '', r.get('source') or '', r.get('message_id') or ''))
-    out = {
-        'windowDays': WINDOW_DAYS,
-        'generatedAt': datetime.now(timezone.utc).astimezone(timezone.utc).isoformat(),
-        'events': events,
-    }
-    ROLLUP.write_text(json.dumps(out, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    if not new_rows:
+        return
+
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    with LEDGER.open('a', encoding='utf-8') as fh:
+        for row in new_rows:
+            fh.write(json.dumps(row, ensure_ascii=False) + '\n')
 
 
 if __name__ == '__main__':

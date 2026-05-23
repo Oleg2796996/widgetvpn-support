@@ -8,8 +8,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-ROOT = Path('/home/oleg/.openclaw')
-ROLLUP = Path('/home/oleg/.openclaw/workspace/chat_stats_dashboard/rollup.json')
+ROLLUP = Path('/home/oleg/.openclaw/workspace/chat_stats_dashboard/event_ledger.jsonl')
 OUT = Path('/home/oleg/.openclaw/workspace/chat_stats_dashboard/stats.json')
 SUBSCRIBERS = Path('/home/oleg/.openclaw/workspace/chat_stats_dashboard/subscribers.json')
 MOSCOW = ZoneInfo('Europe/Moscow')
@@ -67,11 +66,15 @@ def load_subscribers():
 def load_rollup():
     if not ROLLUP.exists():
         return []
-    try:
-        data = json.loads(ROLLUP.read_text(encoding='utf-8'))
-        return data.get('events', []) if isinstance(data, dict) else []
-    except Exception:
-        return []
+    events = []
+    for line in ROLLUP.read_text(encoding='utf-8').splitlines():
+        if not line.strip():
+            continue
+        try:
+            events.append(json.loads(line))
+        except Exception:
+            continue
+    return events
 
 
 def main():
@@ -94,13 +97,16 @@ def main():
         dt = parse_dt(ev.get('timestamp'))
         if dt is None:
             continue
+
         counts_all[sender] += 1
         if sender not in last_seen_all or dt > last_seen_all[sender]:
             last_seen_all[sender] = dt
         if latest_all is None or dt > latest_all:
             latest_all = dt
+
         if dt < cutoff:
             continue
+
         day = dt.astimezone(MOSCOW).date().isoformat()
         by_day_30d[day][sender] += 1
         counts_30d[sender] += 1
@@ -152,7 +158,7 @@ def main():
             'counts': dict(sorted(counts_all.items(), key=lambda kv: (-kv[1], kv[0]))),
         },
         'days': days,
-        'note': 'Показатели берутся за последние 30 дней из накопительного rollup-лога.',
+        'note': 'Показатели берутся за последние 30 дней из накопительного ledger-лога.',
     }
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
