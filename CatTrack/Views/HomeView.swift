@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 struct HomeView: View {
-    @EnvironmentObject private var languageStore: LanguageStore
+    @EnvironmentObject private var appSettings: AppSettings
     @Environment(\.modelContext) private var modelContext
     @Query private var cats: [Cat]
     @Query(sort: [SortDescriptor(\DiaryEntry.date, order: .reverse)]) private var entries: [DiaryEntry]
@@ -14,102 +14,103 @@ struct HomeView: View {
             NavigationStack {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
-                        CatCard(
-                            name: currentCat?.name ?? localized("Кот"),
-                            subtitle: currentCat == nil ? localized("Добавьте профиль во вкладке Кот") : localized("Милый дневник на каждый день"),
-                            photoData: currentCat?.photoData
-                        )
+                            CatCard(
+                                name: currentCat?.name ?? localized("Cat"),
+                                subtitle: currentCat == nil ? localized("Add a profile in the Cat tab") : localized("A cute diary for every day"),
+                                photoData: currentCat?.photoData
+                            )
 
-                        VStack(alignment: .leading, spacing: 12) {
-                            Text(localized("Сегодня"))
-                                .font(.headline)
-                            LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
-                                StatusChip(title: localized("Ел"), isDone: didLogToday(.food))
-                                StatusChip(title: localized("Пил"), isDone: didLogToday(.water))
-                                StatusChip(title: localized("Туалет"), isDone: didLogToday(.litter))
-                                StatusChip(title: localized("Лекарство"), isDone: didLogToday(.medicine))
-                            }
-                        }
+                            VStack(alignment: .leading, spacing: 12) {
+                                Text(localized("Today"))
+                                    .font(.headline)
 
-                        VStack(alignment: .leading, spacing: 12) {
-                            Text(localized("Быстрые действия"))
-                                .font(.headline)
-                            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
-                                QuickActionButton(title: localized("Ел"), systemImage: "fork.knife") {
-                                    addQuickEntry(type: .food)
-                                }
-                                QuickActionButton(title: localized("Пил"), systemImage: "drop") {
-                                    addQuickEntry(type: .water)
-                                }
-                                QuickActionButton(title: localized("Туалет"), systemImage: "tray.fill") {
-                                    addQuickEntry(type: .litter)
-                                }
-                                QuickActionButton(title: localized("Лекарство"), systemImage: "pills.fill") {
-                                    addQuickEntry(type: .medicine)
+                                LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                                    StatusChip(title: localized("Ate"), isDone: didLogToday(.food))
+                                    StatusChip(title: localized("Drank"), isDone: didLogToday(.water))
+                                    StatusChip(title: localized("Litter"), isDone: didLogToday(.litter))
+                                    StatusChip(title: localized("Medicine"), isDone: didLogToday(.medicine))
                                 }
                             }
-                        }
 
-                        VStack(alignment: .leading, spacing: 12) {
-                            Text(localized("Последние записи"))
-                                .font(.headline)
-                            if entries.isEmpty {
-                                EmptyStateView(title: localized("Пока записей нет"), message: localized("Добавьте первую запись, и тут появится история кота."))
-                            } else {
-                                VStack(spacing: 10) {
-                                    ForEach(entries.prefix(3)) { entry in
-                                        HStack(alignment: .top, spacing: 12) {
-                                            if let data = entry.photoData, let image = UIImage(data: data) {
-                                                Image(uiImage: image)
-                                                    .resizable()
-                                                    .scaledToFill()
-                                                    .frame(width: 52, height: 52)
-                                                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            VStack(alignment: .leading, spacing: 12) {
+                                Text(localized("Quick actions"))
+                                    .font(.headline)
+
+                                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
+                                    QuickActionButton(title: localized("Ate"), systemImage: "fork.knife") { addQuickEntry(type: .food) }
+                                    QuickActionButton(title: localized("Drank"), systemImage: "drop") { addQuickEntry(type: .water) }
+                                    QuickActionButton(title: localized("Litter"), systemImage: "tray.fill") { addQuickEntry(type: .litter) }
+                                    QuickActionButton(title: localized("Medicine"), systemImage: "pills.fill") { addQuickEntry(type: .medicine) }
+                                }
+                            }
+
+                            VStack(alignment: .leading, spacing: 12) {
+                                Text(localized("Recent entries"))
+                                    .font(.headline)
+
+                                if entries.isEmpty {
+                                    EmptyStateView(
+                                        title: localized("No entries yet"),
+                                        message: localized("Add your first entry and your cat's story will appear here.")
+                                    )
+                                } else {
+                                    VStack(spacing: 10) {
+                                        ForEach(entries.prefix(3)) { entry in
+                                            HStack(alignment: .top, spacing: 12) {
+                                                if let data = entry.photoData, let image = UIImage(data: data) {
+                                                    Image(uiImage: image)
+                                                        .resizable()
+                                                        .scaledToFill()
+                                                        .frame(width: 52, height: 52)
+                                                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                                }
+
+                                                VStack(alignment: .leading, spacing: 4) {
+                                                    Text(entry.title)
+                                                        .font(.headline)
+                                                    Text(entry.type.title)
+                                                        .font(.subheadline)
+                                                        .foregroundStyle(.secondary)
+                                                    Text(entry.date.formatted(date: .abbreviated, time: .shortened))
+                                                        .font(.caption)
+                                                        .foregroundStyle(.secondary)
+                                                }
+
+                                                Spacer()
+
+                                                Button {
+                                                    modelContext.delete(entry)
+                                                } label: {
+                                                    Image(systemName: "trash")
+                                                        .foregroundStyle(.blue)
+                                                }
+                                                .buttonStyle(.plain)
                                             }
-                                            VStack(alignment: .leading, spacing: 4) {
-                                                Text(entry.title)
-                                                    .font(.headline)
-                                                Text(entry.type.title)
-                                                    .font(.subheadline)
-                                                    .foregroundStyle(.secondary)
-                                                Text(entry.date.formatted(date: .abbreviated, time: .shortened))
-                                                    .font(.caption)
-                                                    .foregroundStyle(.secondary)
-                                            }
-                                            Spacer()
-                                            Button {
-                                                modelContext.delete(entry)
-                                            } label: {
-                                                Image(systemName: "trash")
-                                                    .foregroundStyle(.red)
-                                            }
-                                            .buttonStyle(.plain)
+                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                            .padding()
+                                            .background(Color.red.opacity(0.08), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                                         }
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                        .padding()
-                                        .background(Color.gray.opacity(0.08), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                                     }
                                 }
                             }
-                        }
                     }
                     .padding()
                 }
                 .navigationTitle(localized("CatTrack"))
                 .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                        Button {
-                            showLanguageSettings = true
-                        } label: {
-                            Image(systemName: "globe")
+                        ToolbarItem(placement: .topBarLeading) {
+                            Button {
+                                showLanguageSettings = true
+                            } label: {
+                                Image(systemName: "globe")
+                            }
                         }
-                    }
 
-                    ToolbarItem {
-                        Button(localized("Новая запись")) {
-                            showAddEntry = true
+                        ToolbarItem {
+                            Button(localized("New entry")) {
+                                showAddEntry = true
+                            }
                         }
-                    }
                 }
                 .sheet(isPresented: $showLanguageSettings) {
                     LanguageSettingsView()
@@ -120,26 +121,29 @@ struct HomeView: View {
                             AddEntryView(catId: currentCat.id)
                         }
                     } else {
-                        EmptyStateView(title: localized("Кота нет"), message: localized("Сначала создайте профиль во вкладке Кот."))
+                        EmptyStateView(
+                            title: localized("No cat"),
+                            message: localized("Сначала создайте профиль во вкладке Кот.")
+                        )
                     }
                 }
             }
-            .tabItem { Label(localized("Главная"), systemImage: "house") }
+            .tabItem { Label(localized("Home"), systemImage: "house") }
 
             DiaryView()
-                .tabItem { Label(localized("Дневник"), systemImage: "list.bullet") }
+                .tabItem { Label(localized("Diary"), systemImage: "list.bullet") }
 
             RemindersView()
-                .tabItem { Label(localized("Напоминания"), systemImage: "bell") }
+                .tabItem { Label(localized("Reminders"), systemImage: "bell") }
 
             CatProfileView()
-                .tabItem { Label(localized("Кот"), systemImage: "cat") }
+                .tabItem { Label(localized("Cat"), systemImage: "cat") }
 
             ReportsView()
-                .tabItem { Label(localized("Отчеты"), systemImage: "chart.line.uptrend.xyaxis") }
+                .tabItem { Label(localized("Reports"), systemImage: "chart.line.uptrend.xyaxis") }
         }
-        .id(languageStore.language.rawValue)
-        .environment(\.locale, languageStore.language.locale)
+        .environment(\.locale, appSettings.language.locale)
+        .id(appSettings.reloadToken)
     }
 
     private var currentCat: Cat? { cats.first }

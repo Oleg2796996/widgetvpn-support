@@ -1,19 +1,21 @@
 import Foundation
 import SwiftData
+import SwiftUI
 
 enum EntryType: String, Codable, CaseIterable {
-    case food, water, litter, medicine, photo, symptom, mood, note
+    case food, water, litter, medicine, photo, symptom, mood, note, weight
 
     var title: String {
         switch self {
-        case .food: return "Ел"
-        case .water: return "Пил"
-        case .litter: return "Туалет"
-        case .medicine: return "Лекарство"
-        case .photo: return "Фото"
-        case .symptom: return "Симптом"
-        case .mood: return "Настроение"
-        case .note: return "Заметка"
+        case .food: return "Ate"
+        case .water: return "Drank"
+        case .litter: return "Litter"
+        case .medicine: return "Medicine"
+        case .photo: return "Photo"
+        case .symptom: return "Symptom"
+        case .mood: return "Mood"
+        case .note: return "Note"
+        case .weight: return "Weight"
         }
     }
 }
@@ -27,15 +29,17 @@ final class DiaryEntry {
     var title: String
     var details: String?
     var value: String?
+    var photoData: Data?
 
-    init(catId: UUID, type: EntryType, title: String, details: String? = nil, value: String? = nil) {
+    init(catId: UUID, type: EntryType, title: String, date: Date = .now, details: String? = nil, value: String? = nil, photoData: Data? = nil) {
         self.id = UUID()
         self.catId = catId
-        self.date = .now
+        self.date = date
         self.typeRaw = type.rawValue
         self.title = title
         self.details = details
         self.value = value
+        self.photoData = photoData
     }
 
     var type: EntryType {
