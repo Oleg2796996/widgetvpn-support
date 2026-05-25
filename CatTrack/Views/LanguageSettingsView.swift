@@ -17,10 +17,10 @@ struct LanguageSettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section(header: Text(localized("Language")), footer: Text(localized("Language changes apply immediately."))) {
-                    Picker(localized("Language"), selection: $draftLanguage) {
+                Section(header: Text("Language"), footer: Text("Language changes apply immediately.")) {
+                    Picker("Language", selection: $draftLanguage) {
                         ForEach(AppLanguage.allCases) { language in
-                            Text(localized(language.displayName)).tag(language)
+                            Text(language.displayName).tag(language)
                         }
                     }
                     .pickerStyle(.inline)
@@ -30,18 +30,18 @@ struct LanguageSettingsView: View {
                     }
                 }
 
-                Section(header: Text(localized("Current language"))) {
-                    Text(localized(appSettings.language.displayName))
+                Section(header: Text("Current language")) {
+                    Text(appSettings.language.displayName)
                     Text(selfCheckStatus)
                         .foregroundStyle(selfCheckStatus.hasPrefix("PASS") ? .green : .red)
 
-                    Button(localized("Run self-check")) {
+                    Button("Run self-check") {
                         Task { await runFullSelfCheck() }
                     }
                     .disabled(isRunningSelfCheck)
                 }
             }
-            .navigationTitle(localized("Language"))
+            .navigationTitle("Language")
             .onAppear {
                 originalLanguage = appSettings.language
                 draftLanguage = appSettings.language
@@ -50,13 +50,13 @@ struct LanguageSettingsView: View {
             .id(appSettings.reloadToken)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(localized("Cancel")) {
+                    Button("Cancel") {
                         appSettings.language = originalLanguage
                         dismiss()
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(localized("OK")) {
+                    Button("OK") {
                         dismiss()
                     }
                 }
