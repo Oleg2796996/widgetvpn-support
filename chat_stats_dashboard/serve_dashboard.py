@@ -12,7 +12,7 @@ BASE = Path('/home/oleg/.openclaw/workspace/chat_stats_dashboard')
 BUILD_LOG = BASE / 'build_message_log.py'
 INGEST = BASE / 'ingest_incoming_telegram.py'
 GEN = BASE / 'generate_stats.py'
-PORT = int(os.environ.get('CHAT_STATS_PORT', '8888'))
+PORT = int(os.environ.get('CHAT_STATS_PORT', '8091'))
 
 
 @lru_cache(maxsize=1)
@@ -59,7 +59,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 if __name__ == '__main__':
     regenerate()
-    server = ThreadingHTTPServer(('127.0.0.1', PORT), Handler)
+    server = ThreadingHTTPServer(('0.0.0.0', PORT), Handler)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

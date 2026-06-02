@@ -106,22 +106,6 @@ def load_existing_keys():
     return keys
 
 
-def load_incoming_keys():
-    keys = set()
-    if not INCOMING.exists():
-        return keys
-    for line in INCOMING.read_text(encoding='utf-8').splitlines():
-        if not line.strip():
-            continue
-        try:
-            row = json.loads(line)
-        except Exception:
-            continue
-        key = (row.get('sender_id', ''), row.get('message_id', ''), row.get('timestamp', ''))
-        keys.add(key)
-    return keys
-
-
 def collect_rows():
     rows = []
     seen = set()
@@ -175,7 +159,7 @@ def collect_rows():
 
 def main():
     cutoff = datetime.now(timezone.utc) - timedelta(days=WINDOW_DAYS)
-    existing = load_existing_keys() | load_incoming_keys()
+    existing = load_existing_keys()
     new_rows = []
     for row in collect_rows():
         key = (row['sender_id'], row['message_id'], row['timestamp'])

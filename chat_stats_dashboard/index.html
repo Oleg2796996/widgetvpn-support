@@ -173,7 +173,7 @@
     </section>
 
     <div class="footer">
-      Это стартовая версия. Сейчас дашборд показывает активность за последние 30 дней и держит фиксированный список подписчиков через <code>subscribers.json</code>.
+      Это стартовая версия. Сейчас дашборд показывает активность за последние 30 дней и держит фиксированный список подписчиков через <code>subscribers.json</code>. <span style="display:none">Vercel-ready</span>
     </div>
   </div>
 
@@ -333,6 +333,7 @@
         const res = await fetch('stats.json?ts=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('no stats.json');
         const data = await res.json();
+        localStorage.setItem('chat-stats-data', JSON.stringify(data));
         render(data);
       } catch (e) {
         const saved = localStorage.getItem('chat-stats-data');
@@ -382,7 +383,7 @@
     };
 
     // Always prefer the shared stats.json so the dashboard stays in sync.
-    // Local storage is only used as an offline fallback when stats.json is unavailable.
+    // Keep a local fallback copy, but force a refresh first so stale cache doesn't win.
     loadRemote();
     setInterval(loadRemote, 15000);
     document.addEventListener('visibilitychange', () => {
