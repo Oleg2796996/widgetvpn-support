@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WidgetVPN — Поддержка</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #0a1929 0%, #1e3a5f 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+        .container { max-width: 720px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 40px; }
+        .logo {
+            font-size: 64px; margin-bottom: 10px;
+            background: linear-gradient(135deg, #4fc3f7, #2196f3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        h1 { font-size: 36px; margin-bottom: 8px; }
+        .subtitle { color: #90caf9; font-size: 18px; }
+        section {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+        h2 { color: #4fc3f7; font-size: 22px; margin-bottom: 16px; }
+        h3 { color: #fff; font-size: 17px; margin: 16px 0 8px; }
+        p { color: #cfd8dc; margin-bottom: 12px; }
+        ul { color: #cfd8dc; padding-left: 24px; margin-bottom: 12px; }
+        li { margin-bottom: 6px; }
+        a {
+            color: #4fc3f7; text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover { border-bottom-color: #4fc3f7; }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #2196f3, #1976d2);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            margin: 6px 6px 6px 0;
+            border-bottom: none;
+        }
+        .btn:hover { transform: translateY(-1px); }
+        .faq-item { margin-bottom: 16px; }
+        .faq-q { color: #fff; font-weight: 600; margin-bottom: 4px; }
+        .faq-a { color: #b0bec5; }
+        footer {
+            text-align: center;
+            color: #607d8b;
+            font-size: 13px;
+            margin-top: 40px;
+        }
+        .lang {
+            position: absolute;
+            top: 20px; right: 20px;
+            background: rgba(255,255,255,0.1);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+        .lang a { color: #4fc3f7; margin: 0 4px; }
+    </style>
+</head>
+<body>
+    <div class="lang">
+        <a href="#ru">RU</a> · <a href="#en">EN</a>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">⚡️</div>
+            <h1>WidgetVPN</h1>
+            <p class="subtitle">Поддержка / Support</p>
+        </header>
+
+        <section id="ru">
+            <h2>🇷🇺 Поддержка на русском</h2>
+
+            <h3>Что это?</h3>
+            <p>WidgetVPN — VPN-виджет для iOS, который показывает статус подключения и скорость интернета прямо на рабочем столе вашего iPhone.</p>
+
+            <h3>Частые вопросы</h3>
+            <div class="faq-item">
+                <p class="faq-q">📶 Виджет не показывает данные</p>
+                <p class="faq-a">Откройте приложение WidgetVPN и нажмите «Замер скорости» — виджет обновится автоматически.</p>
+            </div>
+            <div class="faq-item">
+                <p class="faq-q">🔄 Speed test занимает слишком долго</p>
+                <p class="faq-a">Обычно 10-15 секунд. Если дольше — проверьте интернет-соединение или используйте Wi-Fi.</p>
+            </div>
+            <div class="faq-item">
+                <p class="faq-q">🇷🇺 Российские серверы</p>
+                <p class="faq-a">В России без VPN приложение использует российские CDN-серверы для точных замеров.</p>
+            </div>
+            <div class="faq-item">
+                <p class="faq-q">🛡 Конфиденциальность</p>
+                <p class="faq-a">Приложение не собирает личные данные. Скорость замеряется анонимно.</p>
+            </div>
+
+            <h3>Связаться с разработчиком</h3>
+            <a class="btn" href="mailto:support@widgetvpn.app">📧 Написать в поддержку</a>
+            <a class="btn" href="https://github.com/Oleg2796996/WidgetVPN/issues">🐛 Сообщить о баге</a>
+            <a class="btn" href="https://t.me/o_konovalov">💬 Telegram</a>
+        </section>
+
+        <section id="en">
+            <h2>🇺🇸 English Support</h2>
+
+            <h3>What is this?</h3>
+            <p>WidgetVPN is an iOS VPN widget that shows your VPN status and internet speed right on your Home Screen.</p>
+
+            <h3>FAQ</h3>
+            <div class="faq-item">
+                <p class="faq-q">📶 Widget shows no data</p>
+                <p class="faq-a">Open the WidgetVPN app and tap "Замер скорости" — the widget will refresh automatically.</p>
+            </div>
+            <div class="faq-item">
+                <p class="faq-q">🔄 Speed test takes too long</p>
+                <p class="faq-a">Usually 10-15 seconds. If longer, check your internet connection or try Wi-Fi.</p>
+            </div>
+            <div class="faq-item">
+                <p class="faq-q">🇷🇺 Russian servers</p>
+                <p class="faq-a">In Russia without VPN, the app uses Russian CDN servers for accurate measurements.</p>
+            </div>
+            <div class="faq-item">
+                <p class="faq-q">🛡 Privacy</p>
+                <p class="faq-a">No personal data collected. Speed tests are anonymous.</p>
+            </div>
+
+            <h3>Contact developer</h3>
+            <a class="btn" href="mailto:support@widgetvpn.app">📧 Email support</a>
+            <a class="btn" href="https://github.com/Oleg2796996/WidgetVPN/issues">🐛 Report bug</a>
+        </section>
+
+        <footer>
+            <p>© 2026 WidgetVPN · Made with ❤️ by Oleg Konovalov</p>
+            <p><a href="https://github.com/Oleg2796996/WidgetVPN">GitHub</a></p>
+        </footer>
+    </div>
+</body>
+</html>
