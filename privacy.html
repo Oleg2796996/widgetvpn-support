@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WidgetVPN — Privacy Policy</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #fafafa;
+            color: #222;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+        h1 { font-size: 32px; margin-bottom: 4px; }
+        h2 { font-size: 20px; margin-top: 32px; margin-bottom: 8px; }
+        .updated { color: #888; font-size: 14px; margin-bottom: 32px; }
+        a { color: #1976d2; text-decoration: none; border-bottom: 1px solid #bbdefb; }
+        a:hover { border-bottom-color: #1976d2; }
+        .lang-switch {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 13px;
+            color: #888;
+        }
+        .lang-switch a { margin: 0 4px; }
+        footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid #eee;
+            color: #888;
+            font-size: 13px;
+        }
+        code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="lang-switch">
+        <a href="#en">EN</a> · <a href="#ru">RU</a>
+    </div>
+
+    <div class="container">
+        <h1>WidgetVPN — Privacy Policy</h1>
+        <p class="updated">Last updated: June 9, 2026</p>
+
+        <p>WidgetVPN is a home screen widget that shows your VPN status and internet connection speed. We keep this policy short and clear.</p>
+
+        <h2 id="en">🇺🇸 Information we collect</h2>
+        <p>WidgetVPN does <strong>not collect</strong> any personal data, account information, or device identifiers. The app does not require account creation or login.</p>
+
+        <p>All measurements (download/upload speed, ping) are performed directly between your device and public speed-test endpoints (Selectel, Yandex CDN, Cloudflare). The app does not route your traffic through any private server.</p>
+
+        <h2>How speed tests work</h2>
+        <p>When you tap the speed test button, the app downloads small files (a few megabytes) from a nearby CDN and uploads a small payload to measure throughput. These requests contain:</p>
+        <ul>
+            <li>Standard HTTP headers (User-Agent, Accept) — anonymous</li>
+            <li>No cookies, no authentication tokens, no device IDs</li>
+            <li>No persistent identifiers of any kind</li>
+        </ul>
+
+        <h2>Network usage</h2>
+        <p>The app uses <code>NWPathMonitor</code> to observe your network interface (Wi-Fi / Cellular) for the VPN status indicator. This information stays on your device and is never transmitted.</p>
+
+        <h2>Third-party services</h2>
+        <p>WidgetVPN may connect to the following speed-test endpoints:</p>
+        <ul>
+            <li><a href="https://speedtest.selectel.ru">speedtest.selectel.ru</a> (Russia)</li>
+            <li>Yandex CDN</li>
+            <li>Cloudflare speed-test endpoints</li>
+        </ul>
+        <p>These services see only the standard HTTP request described above. They are subject to their own privacy policies.</p>
+
+        <h2>Children's privacy</h2>
+        <p>WidgetVPN does not target children under 13 and does not knowingly collect any data from minors.</p>
+
+        <h2>Changes to this policy</h2>
+        <p>If we update this policy, we will revise the "Last updated" date above. Significant changes will be noted in the App Store release notes.</p>
+
+        <h2>Contact</h2>
+        <p>If you have questions about privacy, contact: <a href="mailto:support@widgetvpn.app">support@widgetvpn.app</a></p>
+
+        <hr style="margin-top: 48px; border: 0; border-top: 1px solid #eee;">
+
+        <h1 id="ru" style="margin-top: 48px;">WidgetVPN — Политика конфиденциальности</h1>
+        <p class="updated">Обновлено: 9 июня 2026 г.</p>
+
+        <p>WidgetVPN — виджет VPN-статуса и скорости интернета на домашнем экране iOS. Мы написали эту политику коротко и понятно.</p>
+
+        <h2>Какие данные мы собираем</h2>
+        <p>WidgetVPN <strong>не собирает</strong> никаких персональных данных, информации об аккаунте или идентификаторов устройства. Приложение не требует регистрации и входа.</p>
+
+        <p>Все замеры скорости (скачивание/загрузка, пинг) выполняются напрямую между вашим устройством и публичными серверами (Selectel, Yandex CDN, Cloudflare). Приложение не маршрутизирует ваш трафик через свои серверы.</p>
+
+        <h2>Как работает замер скорости</h2>
+        <p>При нажатии кнопки «Замер скорости» приложение скачивает небольшие файлы (несколько мегабайт) с ближайшего CDN и отправляет короткий запрос для измерения скорости. Эти запросы содержат:</p>
+        <ul>
+            <li>Стандартные HTTP-заголовки (User-Agent, Accept) — анонимные</li>
+            <li>Без cookies, без токенов авторизации, без идентификаторов устройства</li>
+            <li>Без каких-либо постоянных идентификаторов</li>
+        </ul>
+
+        <h2>Использование сети</h2>
+        <p>Приложение использует <code>NWPathMonitor</code> для отслеживания типа подключения (Wi-Fi / сотовая сеть) — это нужно для индикатора VPN-статуса. Эта информация остаётся на устройстве и никуда не передаётся.</p>
+
+        <h2>Сторонние сервисы</h2>
+        <p>WidgetVPN может обращаться к следующим серверам замера скорости:</p>
+        <ul>
+            <li><a href="https://speedtest.selectel.ru">speedtest.selectel.ru</a> (Россия)</li>
+            <li>Yandex CDN</li>
+            <li>Cloudflare speed-test</li>
+        </ul>
+        <p>Эти сервисы получают только стандартный HTTP-запрос, описанный выше. На них распространяются их собственные политики конфиденциальности.</p>
+
+        <h2>Дети</h2>
+        <p>WidgetVPN не предназначен для детей младше 13 лет и не собирает данные несовершеннолетних.</p>
+
+        <h2>Изменения политики</h2>
+        <p>При обновлении этой политики мы изменим дату «Обновлено» выше. О существенных изменениях будет упомянуто в описании релиза в App Store.</p>
+
+        <h2>Контакты</h2>
+        <p>По вопросам конфиденциальности: <a href="mailto:support@widgetvpn.app">support@widgetvpn.app</a></p>
+
+        <footer>
+            <p>© 2026 WidgetVPN · <a href="index.html">Support page</a></p>
+        </footer>
+    </div>
+</body>
+</html>
