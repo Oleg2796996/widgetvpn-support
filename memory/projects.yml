@@ -1,0 +1,55 @@
+# Project Registry
+# Each project tracks its author (sender_id of who created it)
+
+projects:
+  widgetvpn:
+    name: WidgetVPN
+    author: "338690918"  # Олег
+    path: /home/oleg/.openclaw/workspace/WidgetVPN
+    github: git@github.com:Oleg2796996/WidgetVPN.git
+    status: in_review
+    paused_date: null
+    pause_reason: null
+    last_build: "1.0.3 (39) submitted 2026-06-09"
+    created: 2026-06-03
+    description: iOS 17+ SwiftUI app with Home Screen widgets for VPN management
+    app_store:
+      submitted: 2026-06-09
+      expected_decision: 2026-06-11
+      version: 1.0.3
+      build: 39
+      track: production (not TestFlight)
+      screenshot_format: "1284x2778 + 1242x2688"
+      support_url: https://oleg2796996.github.io/widgetvpn-support/
+      privacy_url: https://oleg2796996.github.io/widgetvpn-support/privacy.html
+      marketing_url: https://github.com/Oleg2796996/WidgetVPN
+      support_repo: git@github.com:Oleg2796996/widgetvpn-support.git
+    resume_options:
+      - Share Sheet import (~2h)
+      - Files picker + iCloud (~30m)
+      - Clipboard import (~30m)
+      - Custom PacketTunnelProvider (months)
+
+  cattrack:
+    name: CatTrack
+    author: "338690918"  # Олег
+    path: /home/oleg/.openclaw/workspace/CatTrack
+    status: archived
+    created: 2025-05-19
+    description: Location tracking app (delisted from App Store)
+
+  sensify:
+    name: Sensify / Room Monitor
+    author: "338690918"  # Олег
+    path: /home/oleg/room-monitor
+    status: bootstrapping
+    created: 2026-06-09
+    description: WiFi sensing для мониторинга гостевых домов (ESP32-S3 + MQTT + дашборд, без камер)
+    architecture: ESP32-S3 sensors → MQTT → collector (FastAPI/SQLite) → web dashboard
+    collaborators: []
+    hardware_planned:
+      - ESP32-S3 (ожидается поставка)
+      - Keenetic Air KN-1611 (2.4 GHz, KeeneticOS 4.3.7)
+    backups:
+      rclone_remote: keenetic
+      local_path: ~/Keenetic_backups/

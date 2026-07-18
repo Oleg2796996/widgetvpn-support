@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Инструкция работника — Бот «Лесная сказка»</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11pt; color: #1a1a1a; line-height: 1.45; margin: 0; }
+  .cover { text-align: center; padding: 60px 0 30px 0; border-bottom: 3px solid #2e7d32; margin-bottom: 30px; }
+  .cover h1 { color: #2e7d32; font-size: 28pt; margin: 0 0 8px 0; }
+  .cover .subtitle { color: #555; font-size: 13pt; }
+  .cover .role { display: inline-block; background: #2e7d32; color: white; padding: 6px 18px; border-radius: 20px; font-size: 12pt; margin-top: 16px; }
+  h1 { color: #2e7d32; font-size: 18pt; border-bottom: 2px solid #2e7d32; padding-bottom: 4px; margin-top: 26px; }
+  h2 { color: #1b5e20; font-size: 14pt; margin-top: 18px; }
+  h3 { color: #333; font-size: 12pt; margin-top: 14px; }
+  .step { background: #e8f5e9; border-left: 4px solid #2e7d32; padding: 8px 12px; margin: 8px 0; border-radius: 4px; }
+  .warn { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 8px 12px; margin: 8px 0; border-radius: 4px; }
+  .tip { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 8px 12px; margin: 8px 0; border-radius: 4px; }
+  .screen { text-align: center; margin: 10px 0; page-break-inside: avoid; }
+  .screen img { max-width: 70%; max-height: 380px; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+  .screen .caption { font-size: 9pt; color: #666; margin-top: 4px; font-style: italic; }
+  .cmd { display: inline-block; background: #f5f5f5; border: 1px solid #ccc; padding: 1px 6px; border-radius: 3px; font-family: monospace; font-size: 10pt; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 10pt; }
+  th { background: #2e7d32; color: white; padding: 6px; text-align: left; }
+  td { border-bottom: 1px solid #e0e0e0; padding: 6px; vertical-align: top; }
+  .footer { text-align: center; font-size: 9pt; color: #888; margin-top: 30px; padding-top: 10px; border-top: 1px solid #ccc; }
+  .scenario { background: #fafafa; border: 1px solid #e0e0e0; padding: 10px 14px; margin: 10px 0; border-radius: 6px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>🌲 Лесная сказка</h1>
+  <div class="subtitle">Telegram-бот для управления домиками</div>
+  <div class="role">Инструкция для работника</div>
+</div>
+
+<h1>📖 Что это за бот</h1>
+
+<p>Этот бот помогает тебе фиксировать три ключевых события в твоей работе:</p>
+<ul>
+  <li>🏠 <b>Заселение гостя</b> — гость приехал и зашёл в домик</li>
+  <li>🛏 <b>Выселение гостя</b> — гость уехал и освободил домик</li>
+  <li>🧹 <b>Уборка</b> — ты убрал домик после выезда</li>
+</ul>
+
+<p>Всё через кнопки. Не надо ничего печатать, не надо отправлять текст. Нажимаешь кнопки — бот сам считает время и присылает уведомления.</p>
+
+<div class="tip">💡 <b>Главное правило:</b> всегда нажимай кнопки вовремя. Если бот пишет «новое задание» — это значит, кто-то (обычно админ) уже зафиксировал событие, и тебе осталось только подтвердить свою часть.</div>
+
+<h1>🚀 Начало работы</h1>
+
+<p>Открой бота <span class="cmd">@WorkerControlSAI_bot</span> и нажми <span class="cmd">/start</span> (или кнопку «☰ Меню» внизу). Бот покажет главное меню со всеми командами:</p>
+
+<div class="screen">
+  <img src="screens/01-start-rabotnik.jpg" alt="Главное меню работника">
+  <div class="caption">Рис. 1 — Главное меню работника. 7 команд: заселение, выселение, уборка, статистика, помощь, отмена</div>
+</div>
+
+<h2>📌 Сценарий 1 — Заселение гостя</h2>
+
+<div class="scenario">
+  <b>Когда:</b> гость приехал, ты его встретил, заселил в домик, отдал ключи.<br>
+  <b>Что делать:</b>
+</div>
+
+<div class="step"><b>Шаг 1.</b> Напиши боту <span class="cmd">/checkin</span> (или нажми кнопку «📋 Заселить гостя» в меню)</div>
+
+<div class="step"><b>Шаг 2.</b> Бот ответит «🏠 Заселение гостей. Выберите домик» и покажет две кнопки. Нажми нужную (например, <b>«🏠 Домик 1»</b>).</div>
+
+<div class="step"><b>Шаг 3.</b> Готово! Бот зафиксирует время заселения и уведомит админа.</div>
+
+<div class="warn">⚠️ <b>Важно:</b> нажимай <span class="cmd">/checkin</span> СРАЗУ после заселения, не откладывай. Бот считает минуты от этого момента, и если ты нажмёшь позже — время будет неправильное.</div>
+
+<h2>📌 Сценарий 2 — Выселение гостя</h2>
+
+<div class="scenario">
+  <b>Когда:</b> гость уехал, ты забрал ключи, проверил домик.<br>
+  <b>Что делать:</b>
+</div>
+
+<div class="step"><b>Шаг 1.</b> Напиши боту <span class="cmd">/checkout</span> (или кнопка «🔑 Выселить гостя»)</div>
+
+<div class="step"><b>Шаг 2.</b> Бот ответит «🛏 Выселение гостей. Какой домик выселяем?» и покажет кнопки с домиками. Рядом с домиком будет время заселения — например, <b>«🛏 Домик 1 (с 17:09)»</b>. Нажми нужную кнопку.</div>
+
+<div class="screen">
+  <img src="screens/03-checkout-vybor.jpg" alt="Выбор домика при выселении">
+  <div class="caption">Рис. 3 — Бот показывает время заселения рядом с кнопкой. Видно, сколько гость прожил.</div>
+</div>
+
+<div class="tip">💡 <b>Время в кнопке</b> — это когда гость был заселён. Сразу видно, дневной это гость или вчерашний.</div>
+
+<div class="step"><b>Шаг 3.</b> Бот зафиксирует время выезда. Если после выезда нужна уборка — бот автоматически создаст задачу на уборку (об этом ниже)</div>
+
+<h1>🧹 Уборка домика</h1>
+
+<p>После каждого выезда бот создаёт <b>задачу на уборку</b>. Уборку может взять любой свободный работник — кто первый нажал, тот и убирает.</p>
+
+<h2>Пошаговая инструкция</h2>
+
+<div class="step"><b>Шаг 1.</b> Бот присылает тебе уведомление: <i>«🧹 Новая задача: уборка «Домик 1»»</i></div>
+
+<div class="tip">💡 Если бот прислал «🧹 Уборки» (главное меню со справкой) — это значит уборки уже создавались. Нажми <span class="cmd">/clean</span> ещё раз, чтобы увидеть список задач.</div>
+
+<div class="screen">
+  <img src="screens/06-clean-zadacha.jpg" alt="Новая задача уборки">
+  <div class="caption">Рис. 2 — Уведомление о новой задаче. Кто первый нажмёт — тот берёт.</div>
+</div>
+
+<div class="step"><b>Шаг 2.</b> Если ты свободен и готов — нажми <b>«✅ Беру задачу»</b>. Если не можешь — просто проигнорируй, кто-то другой возьмёт.</div>
+
+<div class="screen">
+  <img src="screens/07-clean-accept.jpg" alt="Задача принята">
+  <div class="caption">Рис. 3 — Бот подтвердил: задача #15 за тобой. Теперь иди в домик.</div>
+</div>
+
+<div class="step"><b>Шаг 3.</b> Дошёл до домика? Напиши <span class="cmd">/clean</span> ещё раз — бот покажет твои принятые задачи и главное меню уборок.</div>
+
+<div class="screen">
+  <img src="screens/08-clean-menu.jpg" alt="Меню уборки">
+  <div class="caption">Рис. 4 — Главное меню уборки. Видишь свою задачу — нажми «Начать уборку».</div>
+</div>
+
+<div class="step"><b>Шаг 4.</b> Нажми <b>«🚀 Начать уборку Домик 1»</b>. Бот включит таймер.</div>
+
+<div class="screen">
+  <img src="screens/09-clean-start.jpg" alt="Уборка начата">
+  <div class="caption">Рис. 5 — Таймер пошёл. Убери домик минимум за 3 минуты — потом нажми «Закончил(а) уборку».</div>
+</div>
+
+<div class="step"><b>Шаг 5.</b> Убери домик. Двигайся по комнатам — обычно уборка занимает 15–20 минут. Когда закончишь — нажми <b>«✅ Закончил(а) уборку»</b>.</div>
+
+<div class="warn">⚠️ <b>Почему 3 минуты (минимум)?</b> Бот проверяет по датчикам движения в домике, что ты реально там был и двигался. Меньше 3 минут — бот может не засчитать уборку. Но реальная уборка длится 15–20 минут — это нормально.</div>
+
+<div class="warn">⚠️ <b>Если забыл нажать «Закончил(а) уборку»:</b> задача останется в статусе «в процессе» и попадёт в /pending админа. Он разберётся. Но лучше не забывать — так уборка засчитается автоматически, без участия админа.</div>
+
+<h1>📊 Моя статистика</h1>
+
+<p>Команда <span class="cmd">/my</span> показывает твою статистику за неделю: сколько уборок сделал, сколько времени суммарно потратил, сколько заработал.</p>
+
+<div class="tip">💡 Если видишь ошибку в статистике — напиши админу, он проверит вручную.</div>
+
+<h1>❓ Частые вопросы</h1>
+
+<h3>Бот не отвечает</h3>
+<p>Подожди 30 секунд и попробуй ещё раз. Если не помогло — перешли последнее сообщение боту @WorkerControlSAI_bot (то есть перешли в другой чат) админу для проверки.</p>
+
+<h3>Я нажал не ту кнопку</h3>
+<p>Напиши <span class="cmd">/cancel</span> — бот отменит текущее действие и вернётся в начало.</p>
+
+<h3>Я забыл заселить / выселить вовремя</h3>
+<p>Напиши админу, он поправит вручную через свою панель.</p>
+
+<h3>Я не могу сейчас убрать, а задача упала мне</h3>
+<p>Ничего страшного — просто проигнорируй. Кто-то другой возьмёт. Админ увидит, что ты не отвечаешь, и примет меры.</p>
+
+<div class="footer">
+  🌲 Лесная сказка — Инструкция для работника · Версия 1.1 · 17.07.2026
+</div>
+
+</body>
+</html>

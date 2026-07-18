@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Лесная Сказка — дома от 1 000 000 ₽</title>
+  <meta name="description" content="Лесная Сказка — дома от 1 000 000 ₽: старт строительства, видео, живые превью и Telegram-канал проекта." />
+  <style>
+    :root{--bg:#0c120f;--card:#132018;--text:#f3f8f4;--muted:#b7c6bc;--line:rgba(255,255,255,.10);--accent:#7be495;--accent2:#f2d06b;--shadow:0 20px 60px rgba(0,0,0,.35)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at top, rgba(123,228,149,.18), transparent 28%),linear-gradient(180deg,#07100b,var(--bg));color:var(--text)}
+    a{text-decoration:none;color:inherit}
+    .wrap{max-width:1180px;margin:0 auto;padding:28px 18px 56px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}
+    .leaf{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#3dbf64);display:grid;place-items:center;color:#0b120d;font-size:20px;box-shadow:0 12px 30px rgba(123,228,149,.18)}
+    .pill{padding:10px 14px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:rgba(255,255,255,.03)}
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:stretch}
+    .panel{background:rgba(19,32,24,.88);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:var(--shadow)}
+    h1{font-size:clamp(42px,7vw,78px);line-height:.94;margin:0 0 14px}
+    .lead{font-size:clamp(18px,2vw,22px);line-height:1.6;color:var(--muted);max-width:46rem}
+    .badge-row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+    .badge{padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#eaf4eb;font-size:14px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 18px;border-radius:16px;font-weight:700}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#a6efb5);color:#0d160f}
+    .btn.secondary{border:1px solid var(--line);background:rgba(255,255,255,.03)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .stat{padding:16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+    .stat b{display:block;font-size:22px;margin-bottom:4px}
+    .stat span{color:var(--muted);font-size:14px;line-height:1.4}
+    .side{display:flex;flex-direction:column;gap:16px}
+    .quote{margin:0;font-size:20px;line-height:1.55}
+    .list{display:grid;gap:12px}
+    .item{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+    .dot{width:10px;height:10px;margin-top:8px;border-radius:50%;background:linear-gradient(90deg,var(--accent2),var(--accent))}
+    .section{margin-top:18px}
+    .section h2{margin:0 0 12px;font-size:24px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+    .section-note{color:var(--muted);font-size:14px;line-height:1.4;max-width:52rem}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .card{padding:18px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+    .card h3{margin:0 0 6px;font-size:18px}
+    .card p{margin:0;color:var(--muted);line-height:1.55}
+    .media-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+    .media{padding:16px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));overflow:hidden}
+    .preview{position:relative;min-height:280px;border-radius:20px;border:1px solid rgba(255,255,255,.08);overflow:hidden;background:#0b1510;display:flex;align-items:end}
+    .preview::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.72));z-index:1;pointer-events:none}
+    .preview iframe,.preview img,.life-photo img,.life-photo .fakeimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.08) contrast(1.05)}
+    .play{position:absolute;inset:auto auto 18px 18px;z-index:3;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:rgba(123,228,149,.96);color:#0a110c;font-size:22px;font-weight:900;box-shadow:0 18px 44px rgba(123,228,149,.32);pointer-events:none}
+    .preview iframe{z-index:0}
+    .preview-text{position:relative;z-index:2;padding:18px;max-width:80%}
+    .preview-text b{display:block;font-size:22px;margin-bottom:8px}
+    .preview-text span{display:block;color:#dfe9e1;line-height:1.4}
+    .mini-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .mini-link{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:14px;color:var(--muted)}
+    .life-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+    .life-photo{position:relative;min-height:170px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#102018;transform:translateY(0);transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease}
+    .pulse{position:absolute;inset:18px 18px auto auto;z-index:2;padding:8px 12px;border-radius:999px;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);font-size:13px;animation:pulse 2.3s ease-in-out infinite}
+    @keyframes pulse{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(-3px);opacity:.78}}
+    .preview-text{position:relative;z-index:2;padding:18px;max-width:80%}
+    .preview-text b{display:block;font-size:22px;margin-bottom:8px}
+    .preview-text span{display:block;color:#dfe9e1;line-height:1.4}
+    .mini-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .mini-link{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:14px;color:var(--muted)}
+    .life-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+    .life-photo{position:relative;min-height:170px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#102018;transform:translateY(0);transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;animation:float 8s ease-in-out infinite}
+    .life-photo:nth-child(2){animation-delay:-2s}
+    .life-photo:nth-child(3){animation-delay:-4s}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    .life-photo:hover{transform:translateY(-4px);border-color:rgba(123,228,149,.35);box-shadow:0 18px 44px rgba(0,0,0,.28)}
+    .life-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 12%,rgba(0,0,0,.72));z-index:1}
+    .life-photo .cap{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;font-weight:700;font-size:15px;line-height:1.35}
+    .life-photo .tag{position:absolute;left:14px;top:14px;z-index:2;padding:7px 10px;border-radius:999px;background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.14);font-size:12px;color:#fff}
+    .life-photo.one img{object-position:center center}
+    .life-photo.one .fakeimg{background:linear-gradient(135deg,rgba(9,28,18,.28),rgba(255,255,255,.05)), url('assets/vk-photo-1.jpg') center/cover}
+    .life-photo.two .fakeimg{background:linear-gradient(135deg,rgba(9,28,18,.28),rgba(255,255,255,.05)), url('assets/vk-photo-2.jpg') center/cover}
+    .life-photo.three .fakeimg{background:linear-gradient(135deg,rgba(9,28,18,.28),rgba(255,255,255,.05)), url('assets/vk-photo-2.jpg') center/cover}
+    .vk-box{display:grid;gap:12px;align-content:start}
+    .vk-preview{padding:18px;border-radius:20px;border:1px solid var(--line);background:
+      linear-gradient(135deg, rgba(58,95,255,.20), rgba(123,228,149,.08)),
+      radial-gradient(circle at top right, rgba(255,255,255,.15), transparent 35%),
+      rgba(255,255,255,.03);min-height:280px;position:relative;overflow:hidden}
+    .vk-preview:after{content:'VK';position:absolute;right:18px;bottom:12px;font-size:88px;font-weight:900;letter-spacing:-6px;color:rgba(255,255,255,.08)}
+    .vk-preview h3{margin:0 0 10px;font-size:24px}
+    .vk-preview p{margin:0;color:#e7efe8;line-height:1.55;max-width:24rem}
+    .vk-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .footer{margin-top:24px;color:var(--muted);font-size:14px}
+    @media (max-width:900px){.hero,.grid,.stats,.media-grid,.life-strip{grid-template-columns:1fr}.top{flex-direction:column;align-items:flex-start}.preview-text{max-width:100%}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><div class="leaf">🌲</div><div>Поселок Лесная Сказка</div></div>
+      <a class="pill" href="https://t.me/lesskazzka" target="_blank" rel="noreferrer">Telegram-канал проекта</a>
+    </div>
+
+    <div class="hero">
+      <div class="panel">
+        <div class="badge-row">
+          <span class="badge">Старт строительства</span>
+          <span class="badge">Лесная Сказка</span>
+          <span class="badge">от 1 000 000 ₽</span>
+        </div>
+        <h1>Дома от 1 000 000 ₽<br/>в Лесной Сказке</h1>
+        <p class="lead">Проект домов в лесу с уже начатым строительством. Тихая семейная подача, живой объект и понятный старт для покупателя.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://t.me/lesskazzka" target="_blank" rel="noreferrer">Перейти в Telegram</a>
+          <a class="btn secondary" href="#media">Смотреть видео</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>1 000 000 ₽</b><span>от этой цены</span></div>
+          <div class="stat"><b>Тихий формат</b><span>для семейного отдыха и жизни</span></div>
+          <div class="stat"><b>Живой показ</b><span>фото и видео с объекта</span></div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="panel">
+          <p class="quote">«Лесная Сказка. Старт строительства, спокойная семейная среда и объект, который можно показать без подготовки.»</p>
+        </div>
+        <div class="panel">
+          <h2 style="margin:0 0 10px;font-size:22px">Что важно покупателю</h2>
+          <div class="list">
+            <div class="item"><div class="dot"></div><div><b>Цена</b><div style="color:var(--muted)">Понятный вход от 1 000 000 ₽.</div></div></div>
+            <div class="item"><div class="dot"></div><div><b>Семейный формат</b><div style="color:var(--muted)">Тихая среда без лишнего шума.</div></div></div>
+            <div class="item"><div class="dot"></div><div><b>Живой объект</b><div style="color:var(--muted)">Фото и видео показывают реальный ход работ.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section panel" id="media">
+      <div class="section-head">
+        <div>
+          <h2>Видео и старт работ</h2>
+          <div class="section-note">На первом плане — сам объект, фото, видео и короткие факты, которые покупатель понимает сразу.</div>
+        </div>
+      </div>
+      <div class="media-grid">
+        <div class="media">
+          <div class="preview">
+            <iframe
+              src="https://www.youtube.com/embed/CUkOBpqkQv4?rel=0&modestbranding=1"
+              title="26.02.2026 г. Начало строительства домов от 1 000 000 рублей в микрорайоне Лесная Сказка"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              style="position:absolute;inset:0;width:100%;height:100%;border:0;z-index:0"
+            ></iframe>
+            <div class="pulse">старт работ · реальное видео</div>
+            <div class="play">▶</div>
+            <div class="preview-text">
+              <b>Старт строительства домов</b>
+              <span>Видео показывает начало работ в Лесной Сказке: объект, территория и рабочий процесс.</span>
+              <div class="mini-links">
+                <a class="mini-link" href="https://www.youtube.com/watch?v=CUkOBpqkQv4" target="_blank" rel="noreferrer">Открыть на YouTube</a>
+                <a class="mini-link" href="https://vk.com/wall-236127478_25" target="_blank" rel="noreferrer">Открыть VK-пост</a>
+              </div>
+            </div>
+          </div>
+          <div class="life-strip">
+            <div class="life-photo one"><img src="assets/vk-photo-1.jpg" alt="Старт строительства в Лесной Сказке" /><div class="tag">старт</div><div class="cap">Первый вид на объект и стройку</div></div>
+            <div class="life-photo two"><img src="assets/vk-photo-2.jpg" alt="Вид на территорию Лесной Сказки" /><div class="tag">территория</div><div class="cap">Участок и рабочая зона без лишнего шума</div></div>
+            <div class="life-photo three"><div class="fakeimg"></div><div class="tag">деталь</div><div class="cap">Кадр, который удобно показать клиенту</div></div>
+          </div>
+        </div>
+        <div class="vk-box">
+          <div class="vk-preview">
+            <h3>Показать покупателю</h3>
+            <p>— цена от 1 000 000 ₽<br/>— старт строительства<br/>— семейный формат<br/>— живой объект для показа</p>
+            <div class="vk-cta">
+              <a class="btn primary" href="https://vk.com/wall-236127478_25" target="_blank" rel="noreferrer">Смотреть видео в VK</a>
+              <a class="btn secondary" href="https://vk.com/wall-236127478_25" target="_blank" rel="noreferrer">Открыть источник</a>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Что показать клиенту</h3>
+            <p>— цену входа<br/>— фото и видео<br/>— семейную атмосферу<br/>— контакт для связи</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section panel" id="blocks">
+      <h2>Что уже видно</h2>
+      <div class="grid">
+        <div class="card"><h3>Живой объект</h3><p>На фото и видео видно реальную стройку, а не обещание на бумаге.</p></div>
+        <div class="card"><h3>Семейная подача</h3><p>Лес, тишина и спокойный формат без лишнего шума.</p></div>
+        <div class="card"><h3>Понятная цена входа</h3><p>От 1 000 000 ₽ — простой ориентир для первой встречи.</p></div>
+        <div class="card"><h3>Связь в Telegram</h3><p>Один понятный шаг к покупке: написать и обсудить детали.</p></div>
+      </div>
+      <div class="actions" style="margin-top:18px">
+        <a class="btn primary" href="https://t.me/lesskazzka" target="_blank" rel="noreferrer">Написать в Telegram</a>
+      </div>
+    </div>
+
+    <div class="footer">Лендинг обновлен под живой объект и семейную подачу проекта @lesskazzka.</div>
+  </div>
+</body>
+</html>

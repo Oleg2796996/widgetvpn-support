@@ -17,6 +17,16 @@ WINDOW_DAYS = 30
 RENAMES = {
     'D J': 'Руслан Мифтахов',
     'Ирина Коновалова Irina Konovalova': 'Ирина Коновалова',
+    'Tatiana (6353090771)': 'Tatiana',
+    'kamashk (868147219)': 'kamashk',
+    'Mariya (653868707)': 'Mariya',
+    '435335913': 'Ирина Коновалова',
+    '6353090771': 'Tatiana',
+    '868147219': 'kamashk',
+    '653868707': 'Mariya',
+    '1039144159': 'Руслан Мифтахов',
+    'Олег (338690918)': 'Олег',
+    '338690918': 'Олег',
 }
 COLORS = {
     'Олег': '#4f8cff',
@@ -37,11 +47,12 @@ def parse_dt(value):
                 return datetime.fromisoformat(value.replace('Z', '+00:00'))
             return datetime.fromisoformat(value)
         except ValueError:
-            m = re.match(r'^[A-Za-z]{3}\s+(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})\s+GMT([+-]\d{1,2})$', value)
+            m = re.match(r'^[A-Za-z]{3}\s+(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})\s+GMT([+-]\d{1,4})$', value)
             if m:
                 date_s, time_s, off_s = m.groups()
                 sign = 1 if off_s.startswith('+') else -1
-                hours = int(off_s[1:])
+                # Handle both +3, +03, +0300
+                hours = int(off_s[1:3])
                 tz = timezone(sign * timedelta(hours=hours))
                 return datetime.fromisoformat(f'{date_s}T{time_s}:00').replace(tzinfo=tz)
     return None

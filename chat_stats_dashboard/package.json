@@ -1,0 +1,10 @@
+{
+  "name": "chat-stats-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Telegram bot activity dashboard for Matilda bot",
+  "scripts": {
+    "build:stats": "python3 generate_stats.py",
+    "deploy:stats": "python3 build_message_log.py && python3 generate_stats.py"
+  }
+}

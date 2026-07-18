@@ -1,0 +1,90 @@
+# Sensify project state
+project: sensify
+status: ready-for-hw
+updated: 2026-06-10T11:55+03
+
+# Hardware
+hardware:
+  esp32: ESP32-S3-DevKitC-1 (N16R8) 16MB flash / 8MB PSRAM
+  status: ожидается
+  collector_ip: 172.23.18.163 (eth0 WSL, NOT 127.0.0.1, NOT 100.92.49.28 tailnet)
+  usb_passthrough:
+    windows: usbipd-win v5.3.0 (installed via winget, remote OK)
+    wsl_modules: vhci_hcd + usbip_core (loaded + autoload in /etc/modules-load.d/)
+    wsl_usbip: usbip-utils 2.0 (installed via linux-tools-virtual-hwe-26.04)
+    dialout: oleg added
+    udev_rules: /etc/udev/rules.d/99-esp32.rules (CP210x/CH343/CH340/FT232)
+
+# Software stack
+stack:
+  collector: /home/oleg/room-monitor (FastAPI :8000)
+  mqtt_broker: 127.0.0.1:1883 (mosquitto)
+  dashboard: 127.0.0.1:8088 / sensify.duckdns.org (multi-room, clickable, filtered events)
+  bot: SensifyBot via Tailscale Funnel
+  ssh_windows: oleg@185.17.152.4:2222 (OpenSSH, key auth)
+
+# Firmware
+firmware:
+  repo: ruvnet/RuView v0.6.7
+  path: ~/ruview/RuView
+  binary: release_bins/s3-adr110/esp32-csi-node.bin
+  flasher: ~/ruview/flash_ruview.sh
+  transport: UDP 5005 (NOT MQTT)
+  protocol: ADR-018 32 bytes
+
+# Config
+config:
+  env_file: /home/oleg/room-monitor/.env
+  multi_room_mapping: '1:bedroom;2:living_room;3:office;4:kitchen'
+  no_cache: Cache-Control no-store, no-cache, must-revalidate, max-age=0
+
+# Telegram
+telegram:
+  bot: SensifyBot
+  chat_id: 338690918
+  webhook: https://desktop-l3gkj27.tail7ed80f.ts.net/webhook
+  commands: /start, /status, /alerts, /help
+  polling_fallback: auto (last_error < 5min OR pending >= 5)
+
+# VPS
+vps:
+  host: sensify-vps (100.108.89.110 Tailscale / 5.129.193.54 public)
+  user: openclaw
+  web: nginx -> 8000 via Tailscale
+  why_no_native_https: RU DPI blocks Hetzner to Timeweb Telegram
+  solution: Tailscale Funnel for webhook (Hetzner DERP, 77ms)
+
+# Done
+done:
+  - Telegram webhook via Tailscale Funnel
+  - Polling fallback (auto-enable)
+  - Multi-room mapping (env SENSIFY_NODE_TO_ROOM)
+  - Multi-room simulator (4 rooms, 3 scenarios)
+  - Clickable room cards (filter history by room_id)
+  - RuView firmware + flash_ruview.sh
+  - esptool v5.3.0 in venv
+  - preflight.sh + attach_esp32.ps1 (both ready)
+  - NoCache middleware on dashboard
+  - usbipd-win v5.3.0 installed remotely via SSH
+  - WSL modules + dialout + udev configured
+  - Remote SSH access documented (185.17.152.4:2222)
+
+# Next steps (when ESP32 arrives)
+next_steps:
+  - Воткнуть ESP32 в HP
+  - PowerShell admin: .\attach_esp32.ps1 (auto-finds ESP32, prompts for BUSID)
+  - WSL: cd ~/ruview && ./flash_ruview.sh
+  - Ввести SSID/пароль
+  - IP коллектора = 172.23.18.163
+  - Через 2 мин: tail -f /tmp/sensify.log
+  - Открыть sensify.duckdns.org
+
+# Pending tasks (do while waiting)
+pending:
+  - "Optional: clean up apt autoremove packages (apt suggested, non-critical)"
+  - "Optional: test /rooms command in Telegram bot"
+  - "Optional: WebSocket real-time dashboard (reduce polling)"
+  - "Optional: add more room profiles to simulator"
+  - "Optional: MQTT subscriber for external data sources"
+  - "Optional: healthcheck for ESP32 disconnection (auto-alert if no packets > 5min)"
+  - "Optional: firmware OTA update path (when RuView releases new version)"

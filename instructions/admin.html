@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Инструкция администратора — Бот «Лесная сказка»</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11pt; color: #1a1a1a; line-height: 1.45; margin: 0; }
+  .cover { text-align: center; padding: 60px 0 30px 0; border-bottom: 3px solid #1565c0; margin-bottom: 30px; }
+  .cover h1 { color: #1565c0; font-size: 28pt; margin: 0 0 8px 0; }
+  .cover .subtitle { color: #555; font-size: 13pt; }
+  .cover .role { display: inline-block; background: #1565c0; color: white; padding: 6px 18px; border-radius: 20px; font-size: 12pt; margin-top: 16px; }
+  h1 { color: #1565c0; font-size: 18pt; border-bottom: 2px solid #1565c0; padding-bottom: 4px; margin-top: 26px; page-break-before: always; }
+  h1:first-of-type { page-break-before: avoid; }
+  h2 { color: #0d47a1; font-size: 14pt; margin-top: 18px; }
+  h3 { color: #333; font-size: 12pt; margin-top: 14px; }
+  .step { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 8px 12px; margin: 8px 0; border-radius: 4px; }
+  .warn { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 8px 12px; margin: 8px 0; border-radius: 4px; }
+  .tip { background: #e8f5e9; border-left: 4px solid #2e7d32; padding: 8px 12px; margin: 8px 0; border-radius: 4px; }
+  .danger { background: #ffebee; border-left: 4px solid #c62828; padding: 8px 12px; margin: 8px 0; border-radius: 4px; }
+  .screen { text-align: center; margin: 10px 0; page-break-inside: avoid; }
+  .screen img { max-width: 70%; max-height: 380px; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+  .screen .caption { font-size: 9pt; color: #666; margin-top: 4px; font-style: italic; }
+  .cmd { display: inline-block; background: #f5f5f5; border: 1px solid #ccc; padding: 1px 6px; border-radius: 3px; font-family: monospace; font-size: 10pt; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 10pt; }
+  th { background: #1565c0; color: white; padding: 6px; text-align: left; }
+  td { border-bottom: 1px solid #e0e0e0; padding: 6px; vertical-align: top; }
+  .footer { text-align: center; font-size: 9pt; color: #888; margin-top: 30px; padding-top: 10px; border-top: 1px solid #ccc; }
+  .scenario { background: #fafafa; border: 1px solid #e0e0e0; padding: 10px 14px; margin: 10px 0; border-radius: 6px; }
+  .note { background: #f3e5f5; border-left: 4px solid #7b1fa2; padding: 8px 12px; margin: 8px 0; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>🌲 Лесная сказка</h1>
+  <div class="subtitle">Telegram-бот для управления домиками</div>
+  <div class="role">Инструкция администратора</div>
+</div>
+
+<h1>📖 Что это за инструкция</h1>
+
+<p>Эта инструкция описывает только то, что <b>доступно админу и недоступно работнику</b>:</p>
+
+<div class="note">
+  <b>🚫 Здесь НЕТ:</b>
+  <ul>
+    <li>Заселение и выселение через кнопки — это умеет и работник</li>
+    <li>Уборка домика — это умеет и работник</li>
+    <li>Просмотр своей статистики через <span class="cmd">/my</span></li>
+  </ul>
+  Для этих команд смотри <b>«Инструкцию работника»</b>.
+</div>
+
+<div class="tip">
+  <b>📋 Что здесь ЕСТЬ (главные админские функции):</b>
+  <ol>
+    <li>🆕 <b>Регистрация новых работников</b> (приглашения, активация, реактивация)</li>
+    <li>⏳ <b>Залипшие уборки</b> (/pending) — главный инструмент админа</li>
+    <li>🏠 <b>Панель домов</b> (/admin_houses) — ручное управление, если бот глючит</li>
+    <li>📊 <b>Мониторинг и troubleshooting</b> — что делать когда что-то сломалось</li>
+  </ol>
+</div>
+
+<h1>🆕 Раздел 1. Регистрация работников</h1>
+
+<p><b>Это первое, что ты делаешь после установки бота.</b> Без зарегистрированных работников бот бесполезен — никто не сможет нажимать кнопки заселения/уборки.</p>
+
+<div class="scenario">
+  <b>Сценарий:</b> ты нанял нового работника (например, Иванову Марию). Хочешь дать ей доступ к боту, чтобы она могла принимать уборки и фиксировать заселения.
+</div>
+
+<h2>Шаг 1. Создать приглашение</h2>
+
+<div class="step"><b>1.</b> Напиши боту <span class="cmd">/addworker</span></div>
+<div class="step"><b>2.</b> Бот ответит и попросит ввести имя и фамилию работника</div>
+
+<div class="screen">
+  <img src="screens/12-addworker.jpg" alt="Создание приглашения">
+  <div class="caption">Рис. 1 — Бот ждёт имя и фамилию работника. Если работник уже есть в БД — приглашение будет для повторной привязки Telegram.</div>
+</div>
+
+<div class="step"><b>3.</b> Введи имя и фамилию (например: <i>Иванова Мария</i>). Нажми Enter.</div>
+<div class="step"><b>4.</b> Бот сгенерирует <b>одноразовый код приглашения</b> (типа <code>JOIN-ABC123</code>) и пришлёт тебе</div>
+
+<div class="warn">⚠️ <b>Код живёт 7 дней</b> (настраивается в коде). Если работник не активировал за неделю — создай новый.</div>
+
+<h2>Шаг 2. Передать код работнику</h2>
+
+<div class="step"><b>1.</b> Перешли этот код работнику — через WhatsApp, лично, в Telegram, как угодно</div>
+<div class="step"><b>2.</b> Скажи работнику: «Открой <span class="cmd">@WorkerControlSAI_bot</span> в Telegram, нажми <span class="cmd">/start</span>, потом введи этот код»</div>
+
+<h2>Шаг 3. Работник активирует код</h2>
+
+<div class="step"><b>1.</b> Работник открывает бота и нажимает <span class="cmd">/start</span></div>
+<div class="step"><b>2.</b> Вводит полученный код (например: <code>/start JOIN-ABC123</code> или через меню бота)</div>
+<div class="step"><b>3.</b> Бот проверяет код, привязывает Telegram-аккаунт работника к записи в БД</div>
+<div class="step"><b>4.</b> Работник видит <b>«Привет, Иванова Мария!»</b> и список команд</div>
+<div class="step"><b>5.</b> Код становится неактивным (одноразовый)</div>
+
+<div class="tip">💡 <b>Посмотреть список всех активных кодов</b> — <span class="cmd">/admin_codes</span>. Там видно, кто ещё не активировал.</div>
+
+<h2>Шаг 4. Уволить / отправить в отпуск</h2>
+
+<div class="step"><b>1.</b> Напиши <span class="cmd">/delworker</span></div>
+<div class="step"><b>2.</b> Бот покажет список работников (админов в списке не будет — их деактивировать нельзя). Выбери нужного</div>
+<div class="step"><b>3.</b> Бот покажет подтверждение. Подтверди</div>
+<div class="step"><b>4.</b> Работник помечается как <code>is_active=0</code>. Он больше не сможет пользоваться ботом</div>
+
+<div class="screen">
+  <img src="screens/13-delworker.jpg" alt="Деактивация работника">
+  <div class="caption">Рис. 4 — /delworker: список работников, кнопка подтверждения, важные правила.</div>
+</div>
+
+<h3>⚠️ Важные правила деактивации</h3>
+
+<ul>
+  <li><b>Админов деактивировать нельзя</b> — в списке будут только обычные работники. Если нужно снять админа — это через другого админа или через БД.</li>
+  <li><b>Деактивация — мягкая.</b> История уборок и заселений работника сохраняется в БД. Можно вернуть через <span class="cmd">/reactivate</span>.</li>
+  <li><b>Сначала перезакрепи открытые задачи!</b> Если у работника есть незакрытые уборки — сначала закрой их через <span class="cmd">/pending</span> или вручную, иначе они «зависнут» (никто не отвечает за задачу).</li>
+  <li><b>Деактивированный не сможет войти в бот</b> со своего Telegram. Но если его реактивируют — войдёт со старого Telegram-аккаунта.</li>
+</ul>
+
+<h2>Шаг 5. Вернуть работника</h2>
+
+<div class="step"><b>1.</b> Напиши <span class="cmd">/reactivate</span></div>
+<div class="step"><b>2.</b> Бот покажет деактивированных работников</div>
+<div class="step"><b>3.</b> Выбери нужного → бот поставит <code>is_active=1</code></div>
+<div class="step"><b>4.</b> Работник снова может пользоваться ботом (старый Telegram-аккаунт)</div>
+
+<div class="tip">💡 Если работник сменил телефон / Telegram — создай новое приглашение через <span class="cmd">/addworker</span> с тем же именем. Бот поймёт, что это тот же человек, и привяжет новый Telegram.</div>
+
+<h1>⏳ Раздел 2. Залипшие уборки (/pending)</h1>
+
+<p><b>Главный админский инструмент для ежедневной работы.</b> Бот показывает все уборки, которые работник начал, но не завершил — забыл нажать «Закончил(а) уборку» или ещё убирает. Сюда также попадают уборки, которые датчик не смог подтвердить (verified_min = 0).</p>
+
+<p>Нажми <span class="cmd">/pending</span> чтобы посмотреть список и решить, что с каждой задачей делать.</p>
+
+<div class="screen">
+  <img src="screens/10-pending-uborki.jpg" alt="Список залипших уборок">
+  <div class="caption">Рис. 2 — Список уборок. Залипшая задача #19 (Иванов взял, но 0 мин на связи, 0 мин убрал). Две кнопки: Завершить или Пропустить.</div>
+</div>
+
+<h2>Что значат цифры в карточке</h2>
+
+<table>
+<tr><th>Поле</th><th>Что значит</th></tr>
+<tr><td>👤 Иванов</td><td>Какой работник взял задачу</td></tr>
+<tr><td>💬 0 мин</td><td>Сколько минут бот видел движение в домике (от работника)</td></tr>
+<tr><td>✅ 0 мин</td><td>Сколько минут фактической уборки подтверждено</td></tr>
+<tr><td>💰 Потенциально: 0₽</td><td>Сколько заплатили бы работнику если засчитать</td></tr>
+<tr><td>🕐 17.07 15:56</td><td>Когда задача была создана</td></tr>
+</table>
+
+<h2>Кнопки: Завершить vs Пропустить</h2>
+
+<div class="step"><b>🔧 «Завершить #19»</b> — закрыть задачу как выполненную. Работник получит оплату. Нажимай если:
+<ul>
+  <li>Работник реально убрал (проверил сам, или Sensify показал движение)</li>
+  <li>Работник забыл нажать кнопку, но домик чистый</li>
+  <li>Хочешь засчитать уборку по-братски</li>
+</ul></div>
+
+<div class="step"><b>⏭ «Пропустить #19»</b> — отменить задачу. Оплаты не будет. Нажимай если:
+<ul>
+  <li>Работник не убрал (домик грязный)</li>
+  <li>Работник ушёл / заболел / передумал</li>
+  <li>Зафиксирована ошибка в создании задачи</li>
+</ul></div>
+
+<div class="danger">🚨 <b>Всегда проверяй домик сам</b> (или по дашборду Sensify) перед тем как нажать «Завершить». Бот тебе доверяет, но деньги платишь ты.</div>
+
+<h1>🏠 Раздел 3. Панель домов (ручное управление)</h1>
+
+<p>Команда <span class="cmd">/admin_houses</span> открывает панель с кнопками для каждого домика. Это главный инструмент когда Sensify не сработал, или работник не зафиксировал событие, или нужно экстренно освободить/занять домик.</p>
+
+<div class="screen">
+  <img src="screens/05-admin-houses.jpg" alt="Панель домов">
+  <div class="caption">Рис. 3 — Панель домов. Видно статус каждого домика + 4 кнопки ручного управления (Свободен/Занят × 2 домика).</div>
+</div>
+
+<h2>Когда использовать</h2>
+<ul>
+  <li>Гость приехал, а бот не зафиксировал (Sensify глюк) — нажми «🔴 Занят Домик 1»</li>
+  <li>Гость уехал, а бот не зафиксировал — нажми «🟢 Свободен Домик 1»</li>
+  <li>Датчик врёт, показывает занято когда пусто — ручное переключение</li>
+  <li>Работник нажал /checkout, но ты видишь что Sensify не подтвердил</li>
+</ul>
+
+<div class="warn">⚠️ <b>Ручное управление = ответственность.</b> Бот запоминает кто нажал (твой admin id) и когда. Эта информация уходит в журнал. Не нажимай «Занят» просто так — это исказит статистику.</div>
+
+<h1>📊 Раздел 4. Мониторинг и troubleshooting</h1>
+
+<h2>Дашборд Sensify</h2>
+
+<p>Для полного мониторинга пилотом — открой <b>дашборд Sensify</b> в браузере. Там в реальном времени видишь:
+<ul>
+  <li>Текущий статус всех домиков (свободен/занят)</li>
+  <li>Историю заселений/выселений</li>
+  <li>Залипшие задачи (то же что /pending, но визуально)</li>
+  <li>Активность датчиков движения (LD2410)</li>
+</ul></p>
+
+<p>URL дашборда — уточни у Олега (он выдаст актуальную ссылку на дашборд Sensify).</p>
+
+<h2>Что делать если что-то сломалось</h2>
+
+<h3>Бот не отвечает</h3>
+<p>Проверь что бот запущен на VPS: <code>systemctl status lesnaya-worker-bot</code>. Если не запущен — <code>sudo systemctl restart lesnaya-worker-bot</code>.</p>
+
+<h3>Работник говорит «бот не пускает»</h3>
+<p>Скорее всего деактивирован. Проверь <span class="cmd">/admin_codes</span> и его статус через БД. Если <code>is_active=0</code> — <span class="cmd">/reactivate</span>.</p>
+
+<h3>Датчик врёт (показывает занято когда пусто)</h3>
+<p>Используй панель домов (<span class="cmd">/admin_houses</span>) чтобы переключить вручную. Запиши время и причину — будем чинить датчик.</p>
+
+<h3>Забыл пароль / потерял доступ</h3>
+<p>Обратись к администратору системы (Олегу) — он восстановит доступ через БД.</p>
+
+<div class="footer">
+  🌲 Лесная сказка — Инструкция администратора · Версия 2.0 · 17.07.2026
+</div>
+
+</body>
+</html>

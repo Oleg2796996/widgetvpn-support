@@ -1,0 +1,9 @@
+{
+  "name": "landing-lesnaya-skazka",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve ."
+  }
+}

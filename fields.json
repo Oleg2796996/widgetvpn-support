@@ -1,0 +1,1212 @@
+[
+  {
+    "i": 0,
+    "tag": "DIV",
+    "role": "progressbar",
+    "name": "",
+    "id": "",
+    "aria": "Загрузка...",
+    "ph": "",
+    "txt": ""
+  },
+  {
+    "i": 1,
+    "tag": "INPUT",
+    "role": "",
+    "name": "day",
+    "id": "day",
+    "aria": "День",
+    "ph": "",
+    "txt": "01"
+  },
+  {
+    "i": 2,
+    "tag": "DIV",
+    "role": "combobox",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Месяц"
+  },
+  {
+    "i": 3,
+    "tag": "SPAN",
+    "role": "listbox",
+    "name": "",
+    "id": "c6",
+    "aria": "",
+    "ph": "",
+    "txt": ""
+  },
+  {
+    "i": 4,
+    "tag": "UL",
+    "role": "listbox",
+    "name": "",
+    "id": "",
+    "aria": "Месяц",
+    "ph": "",
+    "txt": "январьфевральмартапрельмайиюньиюльавгустсентябрьоктябрьноябрьдекабрь"
+  },
+  {
+    "i": 5,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "январь"
+  },
+  {
+    "i": 6,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "февраль"
+  },
+  {
+    "i": 7,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "март"
+  },
+  {
+    "i": 8,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "апрель"
+  },
+  {
+    "i": 9,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "май"
+  },
+  {
+    "i": 10,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "июнь"
+  },
+  {
+    "i": 11,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "июль"
+  },
+  {
+    "i": 12,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "август"
+  },
+  {
+    "i": 13,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "сентябрь"
+  },
+  {
+    "i": 14,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "октябрь"
+  },
+  {
+    "i": 15,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "ноябрь"
+  },
+  {
+    "i": 16,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "декабрь"
+  },
+  {
+    "i": 17,
+    "tag": "INPUT",
+    "role": "",
+    "name": "year",
+    "id": "year",
+    "aria": "Год",
+    "ph": "",
+    "txt": "1990"
+  },
+  {
+    "i": 18,
+    "tag": "DIV",
+    "role": "combobox",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Пол"
+  },
+  {
+    "i": 19,
+    "tag": "SPAN",
+    "role": "listbox",
+    "name": "",
+    "id": "c12",
+    "aria": "",
+    "ph": "",
+    "txt": ""
+  },
+  {
+    "i": 20,
+    "tag": "UL",
+    "role": "listbox",
+    "name": "",
+    "id": "",
+    "aria": "Пол",
+    "ph": "",
+    "txt": "ЖенскийМужскойНе указанСвой вариант"
+  },
+  {
+    "i": 21,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Женский"
+  },
+  {
+    "i": 22,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Мужской"
+  },
+  {
+    "i": 23,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Не указан"
+  },
+  {
+    "i": 24,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Свой вариант"
+  },
+  {
+    "i": 25,
+    "tag": "INPUT",
+    "role": "",
+    "name": "",
+    "id": "",
+    "aria": "Ваш пол",
+    "ph": "",
+    "txt": ""
+  },
+  {
+    "i": 26,
+    "tag": "DIV",
+    "role": "combobox",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Род местоимений"
+  },
+  {
+    "i": 27,
+    "tag": "SPAN",
+    "role": "listbox",
+    "name": "",
+    "id": "c18",
+    "aria": "",
+    "ph": "",
+    "txt": ""
+  },
+  {
+    "i": 28,
+    "tag": "UL",
+    "role": "listbox",
+    "name": "",
+    "id": "",
+    "aria": "Род местоимений",
+    "ph": "",
+    "txt": "ЖенскийМужскойДругое"
+  },
+  {
+    "i": 29,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Женский"
+  },
+  {
+    "i": 30,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Мужской"
+  },
+  {
+    "i": 31,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Другое"
+  },
+  {
+    "i": 32,
+    "tag": "BUTTON",
+    "role": "link",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Почему мы просим указать дату рождения и пол"
+  },
+  {
+    "i": 33,
+    "tag": "BUTTON",
+    "role": "",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Далее"
+  },
+  {
+    "i": 34,
+    "tag": "DIV",
+    "role": "combobox",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Русский"
+  },
+  {
+    "i": 35,
+    "tag": "SPAN",
+    "role": "listbox",
+    "name": "",
+    "id": "i5",
+    "aria": "",
+    "ph": "",
+    "txt": ""
+  },
+  {
+    "i": 36,
+    "tag": "UL",
+    "role": "listbox",
+    "name": "",
+    "id": "",
+    "aria": "Изменение языковых настроек",
+    "ph": "",
+    "txt": "беларускаябългарскикыргызчақазақ тілімакедонскимонголРусскийсрпски (ћирилица)УкраїнськаAfrikaansazərbaycanbosanskicatalà"
+  },
+  {
+    "i": 37,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "беларуская"
+  },
+  {
+    "i": 38,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "български"
+  },
+  {
+    "i": 39,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "кыргызча"
+  },
+  {
+    "i": 40,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "қазақ тілі"
+  },
+  {
+    "i": 41,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "македонски"
+  },
+  {
+    "i": 42,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "монгол"
+  },
+  {
+    "i": 43,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Русский"
+  },
+  {
+    "i": 44,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "српски (ћирилица)"
+  },
+  {
+    "i": 45,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Українська"
+  },
+  {
+    "i": 46,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Afrikaans"
+  },
+  {
+    "i": 47,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "azərbaycan"
+  },
+  {
+    "i": 48,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "bosanski"
+  },
+  {
+    "i": 49,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "català"
+  },
+  {
+    "i": 50,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Čeština"
+  },
+  {
+    "i": 51,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Cymraeg"
+  },
+  {
+    "i": 52,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Dansk"
+  },
+  {
+    "i": 53,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Deutsch"
+  },
+  {
+    "i": 54,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "eesti"
+  },
+  {
+    "i": 55,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "English (United Kingdom)"
+  },
+  {
+    "i": 56,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "English (United States)"
+  },
+  {
+    "i": 57,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Español (España)"
+  },
+  {
+    "i": 58,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Español (Latinoamérica)"
+  },
+  {
+    "i": 59,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "euskara"
+  },
+  {
+    "i": 60,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Filipino"
+  },
+  {
+    "i": 61,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Français (Canada)"
+  },
+  {
+    "i": 62,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Français (France)"
+  },
+  {
+    "i": 63,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Gaeilge"
+  },
+  {
+    "i": 64,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "galego"
+  },
+  {
+    "i": 65,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Hrvatski"
+  },
+  {
+    "i": 66,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Indonesia"
+  },
+  {
+    "i": 67,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "isiZulu"
+  },
+  {
+    "i": 68,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "íslenska"
+  },
+  {
+    "i": 69,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Italiano"
+  },
+  {
+    "i": 70,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Kiswahili"
+  },
+  {
+    "i": 71,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "latviešu"
+  },
+  {
+    "i": 72,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "lietuvių"
+  },
+  {
+    "i": 73,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "magyar"
+  },
+  {
+    "i": 74,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Melayu"
+  },
+  {
+    "i": 75,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Nederlands"
+  },
+  {
+    "i": 76,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "norsk"
+  },
+  {
+    "i": 77,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "o‘zbek"
+  },
+  {
+    "i": 78,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "polski"
+  },
+  {
+    "i": 79,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Português (Brasil)"
+  },
+  {
+    "i": 80,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Português (Portugal)"
+  },
+  {
+    "i": 81,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "română"
+  },
+  {
+    "i": 82,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "shqip"
+  },
+  {
+    "i": 83,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Slovenčina"
+  },
+  {
+    "i": 84,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "slovenščina"
+  },
+  {
+    "i": 85,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "srpski (latinica)"
+  },
+  {
+    "i": 86,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Suomi"
+  },
+  {
+    "i": 87,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Svenska"
+  },
+  {
+    "i": 88,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Tiếng Việt"
+  },
+  {
+    "i": 89,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Türkçe"
+  },
+  {
+    "i": 90,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "Ελληνικά"
+  },
+  {
+    "i": 91,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "ქართული"
+  },
+  {
+    "i": 92,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "հայերեն"
+  },
+  {
+    "i": 93,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "‫עברית‬‎"
+  },
+  {
+    "i": 94,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "‫اردو‬‎"
+  },
+  {
+    "i": 95,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "‫العربية‬‎"
+  },
+  {
+    "i": 96,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "‫فارسی‬‎"
+  },
+  {
+    "i": 97,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "አማርኛ"
+  },
+  {
+    "i": 98,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "नेपाली"
+  },
+  {
+    "i": 99,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "मराठी"
+  },
+  {
+    "i": 100,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "हिन्दी"
+  },
+  {
+    "i": 101,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "অসমীয়া"
+  },
+  {
+    "i": 102,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "বাংলা"
+  },
+  {
+    "i": 103,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "ਪੰਜਾਬੀ"
+  },
+  {
+    "i": 104,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "ગુજરાતી"
+  },
+  {
+    "i": 105,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "ଓଡ଼ିଆ"
+  },
+  {
+    "i": 106,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "தமிழ்"
+  },
+  {
+    "i": 107,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "తెలుగు"
+  },
+  {
+    "i": 108,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "ಕನ್ನಡ"
+  },
+  {
+    "i": 109,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "മലയാളം"
+  },
+  {
+    "i": 110,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "සිංහල"
+  },
+  {
+    "i": 111,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "ไทย"
+  },
+  {
+    "i": 112,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "ລາວ"
+  },
+  {
+    "i": 113,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "မြန်မာ"
+  },
+  {
+    "i": 114,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "ខ្មែរ"
+  },
+  {
+    "i": 115,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "한국어"
+  },
+  {
+    "i": 116,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "中文（香港）"
+  },
+  {
+    "i": 117,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "日本語"
+  },
+  {
+    "i": 118,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "简体中文"
+  },
+  {
+    "i": 119,
+    "tag": "LI",
+    "role": "option",
+    "name": "",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": "繁體中文"
+  },
+  {
+    "i": 120,
+    "tag": "IFRAME",
+    "role": "presentation",
+    "name": "a-ta9wcaxqmi11",
+    "id": "",
+    "aria": "",
+    "ph": "",
+    "txt": ""
+  }
+]

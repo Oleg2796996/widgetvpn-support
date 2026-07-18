@@ -1,0 +1,7 @@
+key,type,encoding,value
+csi_cfg,namespace,,
+ssid,data,string,34.8
+password,data,string,78593042
+target_ip,data,string,172.23.18.163
+target_port,data,u16,5005
+node_id,data,u8,3

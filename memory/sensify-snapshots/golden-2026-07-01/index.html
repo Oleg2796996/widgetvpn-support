@@ -1,0 +1,1419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Sensify · Glass Dashboard</title>
+  <style>
+    :root {
+      --bg-0: #050914;
+      --bg-1: #0a1226;
+      --glass-bg: rgba(20, 28, 56, 0.42);
+      --glass-border: rgba(120, 160, 255, 0.18);
+      --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+      --text-primary: #f0f4ff;
+      --text-secondary: rgba(200, 220, 255, 0.65);
+      --text-tertiary: rgba(160, 180, 220, 0.45);
+      --accent-cyan: #38e3ff;
+      --accent-magenta: #ff5cc8;
+      --accent-green: #5dffb0;
+      --accent-amber: #ffb84a;
+      --accent-red: #ff5e6c;
+      --grad-1: linear-gradient(135deg, rgba(56, 227, 255, 0.22), rgba(255, 92, 200, 0.18));
+      --grad-2: linear-gradient(180deg, rgba(56, 227, 255, 0.10), rgba(56, 227, 255, 0));
+      --grad-radar: conic-gradient(from 0deg, rgba(56, 227, 255, 0.5), rgba(255, 92, 200, 0.5), rgba(93, 255, 176, 0.5), rgba(56, 227, 255, 0.5));
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      color: var(--text-primary);
+      background: var(--bg-0);
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+    /* Animated background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 18% 20%, rgba(56, 227, 255, 0.20), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 85% 78%, rgba(255, 92, 200, 0.18), transparent 60%),
+        radial-gradient(ellipse 40% 30% at 50% 50%, rgba(93, 255, 176, 0.10), transparent 60%),
+        linear-gradient(180deg, #050914 0%, #0a1226 100%);
+      z-index: -2;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(120, 160, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(120, 160, 255, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 80%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 32px 12px;
+      gap: 24px;
+    }
+    .lang-switcher {
+      display: flex;
+      gap: 6px;
+      background: var(--glass-bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+    }
+    .lang-btn {
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-tertiary);
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+    }
+    .lang-btn.active {
+      background: var(--accent-cyan);
+      color: var(--bg-0);
+      box-shadow: 0 0 10px var(--accent-cyan);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-logo {
+      width: 38px; height: 38px;
+      border-radius: 12px;
+      background: var(--grad-1);
+      border: 1px solid var(--glass-border);
+      display: grid; place-items: center;
+      box-shadow: 0 4px 18px rgba(56, 227, 255, 0.25);
+      font-size: 18px;
+    }
+    .brand-text h1 {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .brand-text p {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 12px var(--accent-green);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .status-dot.stale { background: var(--accent-amber); box-shadow: 0 0 10px var(--accent-amber); }
+    .status-dot.dead { background: var(--accent-red); box-shadow: 0 0 10px var(--accent-red); }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.85); }
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+      padding: 0 32px 32px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      box-shadow: var(--glass-shadow);
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(120, 160, 255, 0.4), transparent);
+    }
+    .card-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-value {
+      font-size: 44px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1;
+      background: linear-gradient(180deg, #fff 30%, var(--text-secondary) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .card-value.dist-val {
+      background: linear-gradient(180deg, #ff8be0 0%, var(--accent-magenta) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    /* Энергетический бар под числом дистанции */
+    #dist-energy-bar {
+      width: 100%;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.06);
+      margin-top: 6px;
+      overflow: hidden;
+    }
+    #dist-energy-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.5s ease, background 0.4s ease;
+      width: 0%;
+    }
+    .card-value.det-val {
+      background: linear-gradient(180deg, #a0ffd0 0%, var(--accent-green) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .card-sub {
+      font-size: 13px;
+      color: var(--text-tertiary);
+      margin-top: 8px;
+    }
+    .help-icon {
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: rgba(120, 160, 255, 0.15);
+      color: rgba(200, 220, 255, 0.6);
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: help;
+      margin-left: auto;
+      transition: all 0.2s;
+    }
+    .help-icon:hover {
+      background: rgba(56, 227, 255, 0.3);
+      color: var(--accent-cyan);
+    }
+    .help-icon.active {
+      background: var(--accent-cyan);
+      color: var(--bg-0);
+    }
+    /* Help tooltip bubble */
+    .help-tooltip {
+      position: absolute;
+      z-index: 100;
+      max-width: 280px;
+      padding: 12px 14px;
+      background: rgba(8, 12, 28, 0.95);
+      border: 1px solid rgba(56, 227, 255, 0.4);
+      border-radius: 10px;
+      color: var(--text-primary);
+      font-size: 13px;
+      line-height: 1.5;
+      letter-spacing: 0.2px;
+      text-transform: none;
+      font-weight: 400;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      white-space: pre-line;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+    .help-tooltip .ht-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      vertical-align: -1px;
+      margin: 0 3px 0 2px;
+      box-shadow: 0 0 4px currentColor;
+    }
+    .help-tooltip br + * { line-height: 1.6; }
+/* Range switcher */
+    .card-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .range-switcher {
+      display: flex;
+      gap: 4px;
+      background: rgba(8, 12, 28, 0.5);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .range-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-tertiary);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.18s;
+      font-family: inherit;
+    }
+    .range-btn:hover {
+      color: var(--text-secondary);
+      background: rgba(120, 160, 255, 0.08);
+    }
+    .range-btn.active {
+      background: var(--accent-cyan);
+      color: var(--bg-0);
+      box-shadow: 0 2px 8px rgba(56, 227, 255, 0.3);
+    }
+    .help-tooltip::after {
+      content: "";
+      position: absolute;
+      top: -6px;
+      right: 12px;
+      width: 10px; height: 10px;
+      background: rgba(8, 12, 28, 0.95);
+      border-left: 1px solid rgba(56, 227, 255, 0.4);
+      border-top: 1px solid rgba(56, 227, 255, 0.4);
+      transform: rotate(45deg);
+    }
+
+    /* Presence orb */
+    .orb-card { grid-column: span 4; }
+    .orb-wrap {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .orb {
+      position: relative;
+      width: 130px; height: 130px;
+      flex-shrink: 0;
+    }
+    .orb-core {
+      position: absolute;
+      inset: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--accent-cyan), var(--accent-magenta));
+      box-shadow:
+        0 0 40px rgba(56, 227, 255, 0.6),
+        0 0 80px rgba(255, 92, 200, 0.35),
+        inset 0 0 30px rgba(255, 255, 255, 0.4);
+      transition: transform 0.4s ease;
+    }
+    .orb.empty .orb-core {
+      background: radial-gradient(circle at 30% 30%, #2a3556, #1a2240);
+      box-shadow: 0 0 14px rgba(80, 100, 140, 0.4);
+    }
+    .orb-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(120, 160, 255, 0.4);
+    }
+    .orb-ring.r1 { animation: ring-pulse 3s ease-out infinite; }
+    .orb-ring.r2 { animation: ring-pulse 3s ease-out infinite 1.5s; }
+    @keyframes ring-pulse {
+      0% { transform: scale(0.55); opacity: 0.9; }
+      100% { transform: scale(1.3); opacity: 0; }
+    }
+    .orb-text .label { font-size: 32px; font-weight: 700; }
+    .orb-text .sub { font-size: 14px; color: var(--text-secondary); margin-top: 6px; }
+
+    /* Distance */
+    .dist-card { grid-column: span 4; }
+    /* Energy chart */
+    .chart-card { grid-column: span 12; min-height: 320px; }
+    .chart-canvas {
+      width: 100%;
+      height: 220px;
+      position: relative;
+    }
+    .chart-canvas svg { width: 100%; height: 100%; display: block; }
+    .legend {
+      display: flex;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* Супер-Радар: широкая карточка, визуал слева, инфо-блок справа */
+    .radar-card { grid-column: span 6; min-height: 360px; }
+    .super-radar { grid-column: span 6; min-height: 380px; }
+    .super-radar-body {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 20px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .super-radar-viz { display: flex; align-items: center; justify-content: center; min-height: 320px; }
+    .super-radar-viz .radar-svg { width: 100%; max-width: 340px; aspect-ratio: 1; }
+    .super-radar-info {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(120, 160, 255, 0.10);
+      border-radius: 16px;
+    }
+    .sr-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(120, 160, 255, 0.10);
+    }
+    .sr-row:last-of-type { border-bottom: none; }
+    .sr-key { color: var(--text-tertiary); font-size: 12px; font-weight: 500; letter-spacing: 0.5px; }
+    .sr-val { color: var(--text-primary); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .sr-legend { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding-top: 10px; border-top: 1px solid rgba(120, 160, 255, 0.12); }
+    .sr-legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary); }
+    .sr-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .sr-dot-cyan { background: var(--accent-cyan); box-shadow: 0 0 6px var(--accent-cyan); }
+    .sr-dot-magenta { background: var(--accent-magenta); box-shadow: 0 0 6px var(--accent-magenta); }
+    .sr-dot-gray { background: rgba(160,180,220,0.3); }
+    .radar-disabled-msg {
+      text-align: center;
+      padding: 30px 10px;
+      color: var(--text-tertiary);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* Recent events */
+    .events-card { grid-column: span 6; min-height: 360px; }
+    .events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .events-header {
+      display: grid;
+      grid-template-columns: 70px 1fr 60px 60px 50px;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 8px;
+      font-size: 10px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-tertiary);
+      border-bottom: 1px solid rgba(120, 160, 255, 0.10);
+    }
+    .events-header .h-zone { color: var(--accent-cyan); }
+    .events-header .h-conf { color: var(--accent-green); }
+    .event-row {
+      display: grid;
+      grid-template-columns: 70px 1fr 60px 60px 50px;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(120, 160, 255, 0.08);
+      font-size: 12px;
+    }
+    .event-row .ts { color: var(--text-tertiary); font-family: ui-monospace, monospace; }
+    .event-row .src { color: var(--text-secondary); }
+    .event-row .dist { font-weight: 600; color: var(--text-primary); }
+    .event-row .energy {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 227, 255, 0.15);
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+    .event-row.away { opacity: 0.4; }
+    .event-row.away .energy { background: rgba(120, 130, 160, 0.15); color: var(--text-tertiary); }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 10px 32px 30px;
+      font-size: 11px;
+      color: var(--text-tertiary);
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 920px) {
+      .orb-card, .dist-card, .chart-card, .radar-card, .events-card { grid-column: span 12; }
+      .card-value { font-size: 36px; }
+      .super-radar-body { grid-template-columns: 1fr; }
+      .super-radar-viz { min-height: 280px; }
+      .super-radar-viz .radar-svg { max-width: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-logo">◉</div>
+      <div class="brand-text">
+        <h1 id="brand-title">Sensify Glass</h1>
+        <p id="brand-subtitle">mmWave · LD2410C · 9-gate</p>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <div class="lang-switcher">
+        <button id="btn-ru" class="lang-btn">RU</button>
+        <button id="btn-en" class="lang-btn">EN</button>
+      </div>
+      <div class="status-pill">
+        <span id="status-dot" class="status-dot"></span>
+        <span id="status-text">live</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- Presence orb -->
+    <div class="card orb-card" data-help-ru="Что делает человек.
+Активен / Неподвижен / Пусто.
+Число = сила сигнала." data-help-en="What the person is doing.
+Active / Still / Empty.
+Number = signal strength.">
+      <div class="card-label"><span id="lbl-presence">◉ Присутствие</span><span class="help-icon" data-help-key="presence">?</span></div>
+      <div class="orb-wrap">
+        <div id="orb" class="orb empty">
+          <div class="orb-ring r1"></div>
+          <div class="orb-ring r2"></div>
+          <div class="orb-core"></div>
+        </div>
+        <div class="orb-text">
+          <div class="label" id="orb-label">- · -</div>
+          <div class="sub" id="orb-sub">ожидание датчика</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Distance -->
+    <div class="card dist-card" data-help-ru="Расстояние до человека в метрах.
+Красная = близко.
+— = никого." data-help-en="Distance to the person in meters.
+Red = close.
+— = no one.">
+      <div class="card-label"><span id="lbl-distance">↔ Дистанция</span><span class="help-icon" data-help-key="distance">?</span></div>
+      <div class="card-value dist-val"><span id="dist-value">-</span><span id="unit-dist" style="font-size: 18px; color: var(--text-tertiary); margin-left: 6px;">м</span></div>
+      <div id="dist-energy-bar"><div id="dist-energy-fill"></div></div>
+      <div class="card-sub" id="dist-sub">нет цели</div>
+    </div>
+
+    <!-- Detection -->
+    <div class="card dist-card" data-help-ru="Чёткость сигнала.
+90%+ = отлично
+50% = средне
+<30% = плохо." data-help-en="Signal clarity.
+90%+ = excellent
+50% = average
+<30% = poor.">
+      <div class="card-label"><span id="lbl-detection">⌗ Уверенность</span><span class="help-icon" data-help-key="detection">?</span></div>
+      <div class="card-value det-val"><span id="det-value">—</span><span id="unit-det" style="font-size: 18px; color: var(--text-tertiary); margin-left: 6px;">%</span></div>
+      <div class="card-sub" id="det-sub">—</div>
+    </div>
+
+    <!-- Energy chart -->
+    <div class="card chart-card" data-help-ru="История активности.
+Линии графика:
+🔵 Интенсивность
+🟣 Расстояние
+🟢 Уверенность
+Выбери период." data-help-en="Activity history.
+Chart lines:
+🔵 Intensity
+🟣 Distance
+🟢 Confidence
+Pick a period.">
+      <div class="card-label-row">
+        <span class="card-label" style="margin: 0"><span id="lbl-energy">⌁ Активность</span><span class="help-icon" data-help-key="energy">?</span></span>
+        <div class="range-switcher">
+          <button class="range-btn active" data-min="5"    id="range-5m"  onclick="setRange(5)">5 мин</button>
+          <button class="range-btn"        data-min="60"   id="range-1h"  onclick="setRange(60)">1 час</button>
+          <button class="range-btn"        data-min="720"  id="range-12h" onclick="setRange(720)">12 час</button>
+          <button class="range-btn"        data-min="1440" id="range-24h" onclick="setRange(1440)">24 часа</button>
+        </div>
+      </div>
+      <div class="chart-canvas">
+        <svg id="chart" viewBox="0 0 600 220" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="legend">
+        <span id="leg-intensity"><span class="legend-dot" style="background: var(--accent-cyan)"></span>Интенсивность</span>
+        <span id="leg-dist"><span class="legend-dot" style="background: var(--accent-magenta)"></span>Расстояние</span>
+        <span id="leg-confidence"><span class="legend-dot" style="background: var(--accent-green)"></span>Уверенность</span>
+      </div>
+    </div>
+
+    <!-- Супер-Радар: 9 колец (расстояние) × 2 типа сигнала (motion/static) -->
+    <div class="card radar-card super-radar" data-help-ru="9 колец (0–6 м), вид сверху.
+Значения:
+🟦 движение
+🟪 неподвижен
+◌ пусто
+Яркость = сила. Пик — справа." data-help-en="9 rings (0–6 m), top-down view.
+Legend:
+🟦 motion
+🟪 still
+◌ empty
+Brightness = strength. Peak → right.">
+      <div class="card-label"><span id="lbl-radar">◐ Радар активности</span><span class="help-icon" data-help-key="radar">?</span></div>
+      <div class="super-radar-body">
+        <div class="super-radar-viz">
+          <svg id="radar" class="radar-svg" viewBox="-150 -150 300 300"></svg>
+          <div id="radar-disabled" class="radar-disabled-msg" style="display:none">
+            <span id="radar-warn-1">⚠ Расширенный режим выключен.</span><br/>
+            <span id="radar-warn-2">Перезалейте ESP32 новой прошивкой — радар оживёт.</span>
+          </div>
+        </div>
+        <div class="super-radar-info" id="super-radar-info">
+          <div class="sr-row">
+            <span class="sr-key" id="sr-key-zone">Зона пика</span>
+            <span class="sr-val" id="sr-zone">—</span>
+          </div>
+          <div class="sr-row">
+            <span class="sr-key" id="sr-key-dist">Расстояние</span>
+            <span class="sr-val" id="sr-dist">—</span>
+          </div>
+          <div class="sr-row">
+            <span class="sr-key" id="sr-key-type">Тип</span>
+            <span class="sr-val" id="sr-type">—</span>
+          </div>
+          <div class="sr-row">
+            <span class="sr-key" id="sr-key-energy">Энергия</span>
+            <span class="sr-val" id="sr-energy">—</span>
+          </div>
+          <div class="sr-legend">
+            <div class="sr-legend-item"><span class="sr-dot sr-dot-cyan"></span><span id="sr-legend-motion">движение</span></div>
+            <div class="sr-legend-item"><span class="sr-dot sr-dot-magenta"></span><span id="sr-legend-static">неподвижен</span></div>
+            <div class="sr-legend-item"><span class="sr-dot sr-dot-gray"></span><span id="sr-legend-empty">тишина</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent events -->
+    <div class="card events-card" data-help-ru="Лента событий.
+Поля:
+время, состояние,
+дистанция, зона,
+уверенность." data-help-en="Event log.
+Fields:
+time, state,
+distance, zone,
+confidence.">
+      <div class="card-label"><span id="lbl-events">⌗ Последние события</span><span class="help-icon" data-help-key="events">?</span></div>
+      <div id="events-list" class="events-list"></div>
+    </div>
+  </div>
+
+  <div class="footer" id="footer-text">Sensify · mmWave radar glass dashboard · auto-refresh 5 s</div>
+
+  <script>
+    /* ============================================================
+     * Sensify Glass Dashboard v2
+     * Pulls /api/dashboard/{summary,timeseries,gates/latest,health}
+     * Auto-refresh every 5s
+     * ============================================================ */
+
+    const REFRESH_MS = 5000;
+    const ROOM_ID = "TestRoom";
+
+    const $ = (id) => document.getElementById(id);
+
+    let chartData = { ts: [], motion: [], static: [], distance: [] };
+    let currentRangeMin = 5;  // user-selectable
+    const RANGE_OPTIONS = [
+      { min: 5,   key: "range-5m"  },
+      { min: 60,  key: "range-1h"  },
+      { min: 720, key: "range-12h" },
+      { min: 1440, key: "range-24h" },
+    ];
+    let radarData = { enabled: false, motion: [0]*9, static: [0]*9 };
+
+    /* ---------- i18n System ---------- */
+    let i18nData = {};
+    let currentLang = localStorage.getItem('sensify-lang') || 'ru';
+
+    async function initI18n() {
+      try {
+        const res = await fetch('i18n.json');
+        i18nData = await res.json();
+      } catch (e) {
+        console.error("i18n load failed", e);
+      }
+      applyLang();
+    }
+
+    function t(key, ...args) {
+      if (!i18nData[currentLang]) return key;
+      let text = i18nData[currentLang][key] || key;
+      // Replace {n}, {s}, {m}, {v} positionally: arg[0] -> n, arg[1] -> s, arg[2] -> m, arg[3] -> v
+      // If a string contains a placeholder but no matching arg, fall back to arg[0]
+      const names = ['n', 's', 'm', 'v'];
+      // First pass: each placeholder with its positional arg
+      for (let i = 0; i < names.length; i++) {
+        if (i < args.length && text.includes(`{${names[i]}}`)) {
+          text = text.replaceAll(`{${names[i]}}`, args[i]);
+        }
+      }
+      // Second pass: any remaining placeholders -> first arg
+      for (const n of names) {
+        if (text.includes(`{${n}}`)) {
+          text = text.replaceAll(`{${n}}`, args[0] ?? '');
+        }
+      }
+      return text;
+    }
+
+    function applyLang() {
+      document.documentElement.lang = currentLang;
+      const set = (id, val, isHTML) => { const el = $(id); if (el) isHTML ? (el.innerHTML = val) : (el.textContent = val); };
+      $("btn-ru") && ($("btn-ru").className = "lang-btn" + (currentLang === 'ru' ? " active" : ""));
+      $("btn-en") && ($("btn-en").className = "lang-btn" + (currentLang === 'en' ? " active" : ""));
+
+      set("brand-title", t("brand-title"));
+      set("brand-subtitle", t("brand-subtitle"));
+      set("lbl-presence", t("presence-label"));
+      set("lbl-distance", t("distance-label"));
+      set("unit-dist", t("distance-unit"));
+      set("lbl-detection", t("detection-label"));
+      set("unit-det", t("detection-unit"));
+      set("lbl-energy", t("energy-label"));
+      set("leg-intensity", `<span class="legend-dot" style="background: var(--accent-cyan)"></span>${t("legend-intensity")}`, true);
+      set("leg-confidence", `<span class="legend-dot" style="background: var(--accent-green)"></span>${t("legend-confidence")}`, true);
+      set("leg-dist", `<span class="legend-dot" style="background: var(--accent-magenta)"></span>${t("legend-dist")}`, true);
+      set("lbl-radar", t("radar-label"));
+      set("radar-warn-1", t("radar-disabled-title"));
+      set("radar-warn-2", t("radar-disabled-sub"));
+      set("sr-key-zone", t("sr-key-zone"));
+      set("sr-key-dist", t("sr-key-dist"));
+      set("sr-key-type", t("sr-key-type"));
+      set("sr-key-energy", t("sr-key-energy"));
+      set("sr-legend-motion", t("sr-legend-motion"));
+      set("sr-legend-static", t("sr-legend-static"));
+      set("sr-legend-empty", t("sr-legend-empty"));
+      set("lbl-events", t("events-label"));
+      set("footer-text", t("footer-text"));
+    }
+
+    async function switchLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('sensify-lang', lang);
+      await applyLang();
+    }
+
+    /* ---------- Polling ---------- */
+    async function tick() {
+      try {
+        const [summary, ts, gates, health] = await Promise.all([
+          fetch(`/api/dashboard/summary?room_id=${ROOM_ID}`).then(r => r.json()),
+          fetch(`/api/dashboard/timeseries?minutes=${currentRangeMin}&room_id=${ROOM_ID}`).then(r => r.json()),
+          fetch(`/api/dashboard/gates/latest?room_id=${ROOM_ID}`).then(r => r.json()),
+          fetch(`/api/dashboard/health`).then(r => r.json()),
+        ]);
+        updateStatus(health);
+        updateOrb(summary);
+        updateDistance(summary);
+        updateDetection(summary);
+        if (ts && Array.isArray(ts.ts)) {
+          chartData = {
+            ts: ts.ts,
+            intensity: ts.intensity || [],
+            confidence: ts.confidence || [],
+            distance: ts.distance_m || [],
+            bucket_sec: ts.bucket_sec,
+          };
+          drawChart();
+        }
+        if (gates) {
+          radarData = {
+            ...gates,
+            motion: gates.gates_motion || [],
+            static: gates.gates_static || [],
+          };
+          drawSuperRadar();
+        }
+        await refreshEvents();
+      } catch (e) {
+        console.error("tick failed", e);
+        // Only flip to "offline" if the dashboard summary/health fetch actually failed.
+        // A bug in drawRadar / drawChart should NOT mark the sensor offline.
+        const msg = (e && e.message) || String(e);
+        if (msg.includes("fetch") || msg.includes("NetworkError") || msg.includes("JSON")) {
+          $("status-dot").className = "status-dot dead";
+          $("status-text").textContent = t("status-offline-simple");
+        }
+        // Otherwise: keep the status updateStatus(health) already set.
+      }
+    }
+
+    function setRange(min) {
+      if (currentRangeMin === min) return;
+      currentRangeMin = min;
+      document.querySelectorAll('.range-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.min) === min);
+      });
+      tick();
+    }
+
+    function updateStatus(h) {
+      const dot = $("status-dot");
+      const text = $("status-text");
+      if (!h || h.n_events_last_min == null) {
+        dot.className = "status-dot dead";
+        text.textContent = t("status-offline-simple");
+        return;
+      }
+      const age = h.data_age_sec ?? 1e9;
+      if (h.n_events_last_min > 0 && age < 30) {
+        dot.className = "status-dot";
+        text.textContent = t("status-live", h.n_events_last_min);
+      } else if (age < 300) {
+        dot.className = "status-dot stale";
+        text.textContent = t("status-stale", Math.round(age));
+      } else {
+        dot.className = "status-dot dead";
+        text.textContent = age ? t("status-offline", Math.round(age/60)) : t("status-offline-simple");
+      }
+    }
+
+    function updateOrb(s) {
+      const orb = $("orb");
+      const label = $("orb-label");
+      const sub = $("orb-sub");
+      if (!s || s.no_data || !s.latest) {
+        orb.classList.add("empty");
+        label.textContent = "—";
+        label.style.color = "var(--text-tertiary)";
+        sub.textContent = t("presence-no-data");
+        return;
+      }
+      const p = s.latest;
+      // Smart empty-room detection:
+      // Real empty: NO motion, NO static signal, AND distance is not set
+      // Sitting still at edge: motion=False, static=low, distance IS set → NOT empty
+      // Sleeping/micro-motion: motion=False, static=30+, distance set → NOT empty (Stationary)
+      const motionE = Number(p.motion_energy || 0);
+      const staticE = Number(p.static_energy || 0);
+      const dist = Number(p.distance_m || 0);
+      // Empty = no signal on either channel AND no distance
+      const isEmpty = !p.motion && staticE < 8 && motionE < 3 && (dist === 0 || dist == null);
+
+      if (p.presence && !isEmpty) {
+        orb.classList.remove("empty");
+        label.textContent = p.motion ? t("presence-active") : t("presence-stationary");
+        label.style.color = "var(--accent-cyan)";
+        sub.textContent = p.motion
+          ? t("presence-motion", motionE.toFixed(0))
+          : t("presence-static", staticE.toFixed(0));
+      } else {
+        orb.classList.add("empty");
+        label.textContent = t("presence-empty");
+        label.style.color = "var(--text-tertiary)";
+        sub.textContent = t("presence-empty-sub");
+      }
+    }
+
+    // Цвет дистанции по уровню активности (для «Живой Дистанции»)
+    // motionE 0=тишина, 1-25=лёгкое, 26-60=активно, 61-85=очень, 86+=бурно
+    function colorByMotion(motionE) {
+      if (motionE >= 86) return { color: "#ff5e6c", weight: 700, glow: "0 0 14px rgba(255,94,108,0.7)" };  // бурная активность — красный
+      if (motionE >= 61) return { color: "#ffb84a", weight: 700, glow: "0 0 10px rgba(255,184,74,0.6)" };  // высокая — оранжевый
+      if (motionE >= 26) return { color: "#38e3ff", weight: 700, glow: "0 0 8px rgba(56,227,255,0.5)" };   // активность — cyan
+      if (motionE >   0) return { color: "#7eeeff", weight: 600, glow: "none" };                         // лёгкое — мягкий cyan
+      return                    { color: "#ff5cc8", weight: 700, glow: "none" };                         // тишина/статика — magenta
+    }
+
+    function updateDistance(s) {
+      if (!s || s.no_data || !s.latest) {
+        $("dist-value").textContent = "—";
+        $("dist-sub").textContent = t("distance-no-data");
+        $('dist-value').style.color = "";
+        $("dist-energy-fill").style.width = "0%";
+        return;
+      }
+      const p = s.latest;
+      const motionE = Number(p.motion_energy || 0);
+      const staticE = Number(p.static_energy || 0);
+      const isEmpty = !p.motion && staticE < 8 && motionE < 3 && (Number(p.distance_m || 0) === 0);
+
+      if (isEmpty) {
+        $("dist-value").textContent = "—";
+        $("dist-sub").textContent = t("distance-empty");
+        $('dist-value').style.color = "";
+        $("dist-energy-fill").style.width = "0%";
+      } else if (!p.motion && p.static_distance_m) {
+        // Неподвижен: показываем дистанцию по статике
+        $("dist-value").textContent = p.static_distance_m.toFixed(2);
+        $("dist-sub").textContent = t("distance-sub-static");
+      } else if (p.motion_distance_m) {
+        $("dist-value").textContent = p.motion_distance_m.toFixed(2);
+        $("dist-sub").innerHTML = t("distance-sub-motion", (p.static_distance_m ?? "—"));
+      } else if (p.static_distance_m) {
+        $("dist-value").textContent = p.static_distance_m.toFixed(2);
+        $("dist-sub").textContent = t("distance-sub-static");
+      } else {
+        $("dist-value").textContent = "—";
+        $("dist-sub").textContent = t("distance-sub-none");
+        $('dist-value').style.color = "";
+        $("dist-energy-fill").style.width = "0%";
+        return;
+      }
+
+      // Применяем цвет и энергетический бар
+      const cfg = colorByMotion(motionE);
+      const distSpan = $('dist-value');
+      distSpan.style.color = cfg.color;
+      distSpan.style.fontWeight = cfg.weight;
+      distSpan.style.textShadow = cfg.glow !== "none" ? cfg.glow : "";
+      // Энергетический бар: ширина = motionE, цвет = такой же как текст
+      const fill = $("dist-energy-fill");
+      fill.style.width = Math.min(100, motionE) + "%";
+      fill.style.background = cfg.color;
+    }
+
+    function updateDetection(s) {
+      if (!s || s.no_data || !s.latest) {
+        $("det-value").textContent = "—";
+        $("det-sub").textContent = t("detection-empty");
+        return;
+      }
+      const p = s.latest;
+      const motionE = Number(p.motion_energy || 0);
+      const staticE = Number(p.static_energy || 0);
+      const isEmpty = !p.motion && staticE < 8 && motionE < 3 && (Number(p.distance_m || 0) === 0);
+
+      if (isEmpty) {
+        $("det-value").textContent = "—";
+        $("det-sub").textContent = t("detection-empty");
+      } else {
+        // Confidence as smooth percent (0-100) from resolution_cm
+        // Логика: 0cm = 100% (чёткий), 100cm = 0% (шум), линейная интерполяция
+        const res = p.detection_resolution_cm;
+        let confPct = null;
+        let confKey = "detection-conf-low";
+        if (res != null) {
+          // clamp 0..100, чем меньше res тем выше %
+          confPct = Math.max(0, Math.min(100, Math.round(100 - res)));
+          if (confPct >= 70)      confKey = "detection-conf-high";
+          else if (confPct >= 40) confKey = "detection-conf-medium";
+          else                    confKey = "detection-conf-low";
+        }
+        $("det-value").textContent = confPct != null ? confPct : "—";
+        $("det-sub").textContent = t(confKey);
+      }
+    }
+
+    /* ---------- Chart ---------- */
+    function drawChart() {
+      const svg = $("chart");
+      svg.innerHTML = "";
+      const W = 600, H = 220, PAD_L = 30, PAD_R = 12, PAD_T = 18, PAD_B = 26;
+      const innerW = W - PAD_L - PAD_R;
+      const innerH = H - PAD_T - PAD_B;
+
+      const n = chartData.ts.length;
+      if (n === 0) {
+        const t_node = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        t_node.setAttribute("x", W/2); t_node.setAttribute("y", H/2);
+        t_node.setAttribute("text-anchor", "middle");
+        t_node.setAttribute("fill", "rgba(160,180,220,0.5)");
+        t_node.setAttribute("font-size", "13");
+        t_node.textContent = t("chart-no-data");
+        svg.appendChild(t_node);
+        return;
+      }
+
+      // grid lines
+      for (let i = 0; i <= 4; i++) {
+        const y = PAD_T + (innerH * i / 4);
+        const ln = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        ln.setAttribute("x1", PAD_L); ln.setAttribute("x2", W - PAD_R);
+        ln.setAttribute("y1", y); ln.setAttribute("y2", y);
+        ln.setAttribute("stroke", "rgba(120,160,255,0.10)");
+        ln.setAttribute("stroke-dasharray", "2 4");
+        svg.appendChild(ln);
+      }
+
+      const xAt = (i) => PAD_L + (n === 1 ? innerW/2 : (innerW * i / (n-1)));
+      const yAt = (v, vmax) => PAD_T + innerH - (Math.min(v, vmax) / vmax) * innerH;
+
+      // presence backdrop
+      const bg = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      let d = "";
+      for (let i = 0; i < n; i++) {
+        const y = chartData.presence && chartData.presence[i] ? PAD_T : (PAD_T + innerH);
+        d += (i === 0 ? "M" : "L") + xAt(i) + " " + y + " ";
+      }
+      bg.setAttribute("d", d);
+      bg.setAttribute("fill", "rgba(93,255,176,0.10)");
+      bg.setAttribute("stroke", "none");
+      svg.appendChild(bg);
+
+      // line 1: intensity (cyan) — single activity signal, max of motion+static
+      drawLine(svg, chartData.intensity, xAt, yAt, 100, "var(--accent-cyan)", PAD_L, PAD_T, innerH);
+      // line 2: confidence (green) — same metric as "Уверенность" card (inverse of resolution)
+      drawLine(svg, chartData.confidence, xAt, yAt, 100, "var(--accent-green)", PAD_L, PAD_T, innerH);
+      // line 3: distance (magenta) — meters, separate scale 0–6m
+      // 0m = bottom of chart, 6m = top. Inverted scale.
+      const distYAt = (v) => PAD_T + innerH - (Math.min(v || 0, 6) / 6) * innerH;
+      drawDistanceLine(svg, chartData.distance, xAt, distYAt, "var(--accent-magenta)");
+
+      // right-axis labels in meters (0–6m)
+      for (let i = 0; i <= 6; i++) {
+        const y = PAD_T + innerH - (innerH * i / 6);
+        const v = i; // 0..6 meters
+        const lbl = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        lbl.setAttribute("x", W - PAD_R + 6); lbl.setAttribute("y", y + 4);
+        lbl.setAttribute("text-anchor", "start");
+        lbl.setAttribute("fill", "var(--accent-magenta)");
+        lbl.setAttribute("font-size", "10");
+        lbl.setAttribute("font-weight", "600");
+        lbl.setAttribute("opacity", "0.7");
+        lbl.textContent = v + "м";
+        svg.appendChild(lbl);
+      }
+
+      // y-axis labels
+      for (let i = 0; i <= 4; i++) {
+        const y = PAD_T + (innerH * i / 4);
+        const v = Math.round(100 - (i * 25));
+        const lbl = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        lbl.setAttribute("x", PAD_L - 6); lbl.setAttribute("y", y + 4);
+        lbl.setAttribute("text-anchor", "end");
+        lbl.setAttribute("fill", "rgba(160,180,220,0.45)");
+        lbl.setAttribute("font-size", "10");
+        lbl.textContent = v;
+        svg.appendChild(lbl);
+      }
+    }
+
+    function drawLine(svg, arr, xAt, yAt, vmax, color, PAD_L, PAD_T, innerH) {
+      if (!arr || arr.length === 0) return;
+      let d = "";
+      for (let i = 0; i < arr.length; i++) {
+        d += (i === 0 ? "M" : "L") + xAt(i) + " " + yAt(arr[i] || 0, vmax) + " ";
+      }
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", d);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", color);
+      path.setAttribute("stroke-width", "1.8");
+      path.setAttribute("stroke-linecap", "round");
+      path.setAttribute("stroke-linejoin", "round");
+      path.setAttribute("filter", "drop-shadow(0 0 4px " + color + ")");
+      svg.appendChild(path);
+    }
+
+    // Line with its own y-scale function (for distance, 0-6m scale)
+    function drawDistanceLine(svg, arr, xAt, yAtDist, color) {
+      if (!arr || arr.length === 0) return;
+      let d = "";
+      for (let i = 0; i < arr.length; i++) {
+        d += (i === 0 ? "M" : "L") + xAt(i) + " " + yAtDist(arr[i]) + " ";
+      }
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", d);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", color);
+      path.setAttribute("stroke-width", "2.2");
+      path.setAttribute("stroke-linecap", "round");
+      path.setAttribute("stroke-linejoin", "round");
+      path.setAttribute("filter", "drop-shadow(0 0 5px " + color + ")");
+      svg.appendChild(path);
+
+      // Dot on last point
+      const last = arr.length - 1;
+      if (last >= 0) {
+        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dot.setAttribute("cx", xAt(last));
+        dot.setAttribute("cy", yAtDist(arr[last]));
+        dot.setAttribute("r", "3.5");
+        dot.setAttribute("fill", color);
+        dot.setAttribute("filter", "drop-shadow(0 0 6px " + color + ")");
+        svg.appendChild(dot);
+      }
+    }
+
+    /* ---------- Radar ---------- */
+    function drawRadar() {
+      const svg = $("radar");
+      const disabled = $("radar-disabled");
+      svg.innerHTML = "";
+      if (!radarData.enabled) {
+        svg.style.display = "none";
+        disabled.style.display = "block";
+        return;
+      }
+      svg.style.display = "block";
+      disabled.style.display = "none";
+
+      const cx = 0, cy = 0, R = 130;
+      const gates = 9;
+      const ringWidth = R / gates;  // each gate is one concentric ring
+
+      const staticArr = radarData.static || [];
+      const motionArr = radarData.motion || [];
+      const presence = radarData.presence !== undefined ? radarData.presence : 1;
+
+      // Адаптивный порог шума: если в комнате НЕТ никого (presence=0) — считаем что static-шум = фон.
+      // Только motion (или очень сильный static >20) считаем реальным сигналом.
+      const NOISE_FLOOR = presence ? 3 : 8;  // при presence=0 выше порог (отсекаем фоновый шум)
+
+      // Найдём пиковое значение по всем кольцам для нормализации
+      let globalMax = 0, globalPeakIdx = -1;
+      for (let i = 0; i < gates; i++) {
+        const v = Math.max(motionArr[i] || 0, staticArr[i] || 0);
+        if (v > globalMax) { globalMax = v; globalPeakIdx = i; }
+      }
+      // Порог: пик должен быть значимым
+      const isMeaningful = globalMax > NOISE_FLOOR;
+
+      // 9 concentric rings (one per distance gate)
+      // gate[0] = 0.0-0.75m (innermost), gate[8] = 6.0-9.0m (outermost)
+      for (let i = 0; i < gates; i++) {
+        const rOuter = R * (i + 1) / gates;
+        const rInner = rOuter - ringWidth + 2;  // small gap between rings
+        const motionV = Math.min(100, motionArr[i] || 0);
+        const staticV = Math.min(100, staticArr[i] || 0);
+
+        // Проверка шум-vs-сигнал
+        const maxV = Math.max(motionV, staticV);
+        if (maxV < NOISE_FLOOR) {
+          // Тишина — серое кольцо с минимальной opacity
+          const ring = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          ring.setAttribute("d", `M ${cx - rOuter} ${cy} A ${rOuter} ${rOuter} 0 1 0 ${cx + rOuter} ${cy} A ${rOuter} ${rOuter} 0 1 0 ${cx - rOuter} ${cy} M ${cx - rInner} ${cy} A ${rInner} ${rInner} 0 1 1 ${cx + rInner} ${cy} A ${rInner} ${rInner} 0 1 1 ${cx - rInner} ${cy} Z`);
+          ring.setAttribute("fill", `rgba(120,140,180,0.04)`);
+          ring.setAttribute("fill-rule", "evenodd");
+          ring.setAttribute("stroke", `rgba(120,140,180,0.18)`);
+          ring.setAttribute("stroke-width", "0.8");
+          ring.setAttribute("stroke-dasharray", "3 3");
+          const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+          title.textContent = `Зона ${i+1} (${(i*0.75).toFixed(2)}-${((i+1)*0.75).toFixed(2)} m): пусто (шум отсечён)`;
+          ring.appendChild(title);
+          svg.appendChild(ring);
+          continue;
+        }
+
+        const v = maxV;
+        // Цвет: motion — cyan, static — magenta. Static считаем только если:
+        // 1) static сильно доминирует (static - motion >= 5), И
+        // 2) static не из фонового шума (static >= 8)
+        // Иначе это шум датчика на статике — рисуем motion-цветом (cyan)
+        const staticDominates = (staticV - motionV >= 5) && (staticV >= 8);
+        const isMotion = !staticDominates;
+        const r = isMotion ? 56 : 255;
+        const g = isMotion ? 227 : 92;
+        const b = isMotion ? 255 : 200;
+        const isPeak = (i === globalPeakIdx && isMeaningful);
+        // Базовая opacity: v/35 (boosted) + пик × 1.6
+        const baseAlpha = Math.max(0.18, v / 35);
+        const alpha = isPeak ? Math.min(0.95, baseAlpha * 1.6) : baseAlpha;
+        const ring = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        // Donut sector: outer arc + inner arc
+        ring.setAttribute("d", `M ${cx - rOuter} ${cy} A ${rOuter} ${rOuter} 0 1 0 ${cx + rOuter} ${cy} A ${rOuter} ${rOuter} 0 1 0 ${cx - rOuter} ${cy} M ${cx - rInner} ${cy} A ${rInner} ${rInner} 0 1 1 ${cx + rInner} ${cy} A ${rInner} ${rInner} 0 1 1 ${cx - rInner} ${cy} Z`);
+        ring.setAttribute("fill", `rgba(${r},${g},${b},${alpha})`);
+        ring.setAttribute("fill-rule", "evenodd");
+        // Пик: толстая яркая обводка
+        ring.setAttribute("stroke", `rgba(${r},${g},${b},${Math.min(1, alpha + (isPeak ? 0.5 : 0.35))})`);
+        ring.setAttribute("stroke-width", isPeak ? "2.5" : "1");
+        // Glow: все значимые кольца + пик с усиленным
+        if (v > 5) {
+          const glowSize = isPeak ? Math.min(14, v/5 + 4) : Math.min(8, v/10);
+          ring.setAttribute("filter", `drop-shadow(0 0 ${glowSize}px rgba(${r},${g},${b},${isPeak ? alpha * 1.5 : alpha}))`);
+        }
+        // Tooltip with gate value
+        const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+        title.textContent = `Зона ${i+1} (${(i*0.75).toFixed(2)}-${((i+1)*0.75).toFixed(2)} m): motion=${motionV} static=${staticV}${isPeak ? ' ⭐ PEAK' : ''}`;
+        ring.appendChild(title);
+        svg.appendChild(ring);
+      }
+
+      // center dot
+      const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      dot.setAttribute("cx", cx); dot.setAttribute("cy", cy); dot.setAttribute("r", "5");
+      dot.setAttribute("fill", "rgba(255,255,255,0.95)");
+      dot.setAttribute("filter", "drop-shadow(0 0 4px rgba(255,255,255,0.8))");
+      svg.appendChild(dot);
+
+      // range labels every 2nd ring — 4 угла по диагонали, чтобы не наезжали
+      const ranges = [0.75, 1.5, 2.25, 3.0, 3.75, 4.5, 5.25, 6.0, 9.0];
+      // 4 угла: 45° (TR), 135° (TL), -45° (BR), -135° (BL)
+      const labelAngles = [Math.PI * 0.25, Math.PI * 0.75, -Math.PI * 0.25, -Math.PI * 0.75];
+      const labelAnchor = ["start", "end", "start", "end"];
+      let labelIdx = 0;
+      for (let i = 1; i < gates; i += 2) {
+        const r = R * (i + 0.5) / gates;
+        const t_node = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        const angle = labelAngles[labelIdx % 4];
+        const anchor = labelAnchor[labelIdx % 4];
+        const tx = cx + (r + 12) * Math.cos(angle);
+        const ty = cy + (r + 12) * Math.sin(angle);
+        t_node.setAttribute("x", tx);
+        t_node.setAttribute("y", ty);
+        t_node.setAttribute("text-anchor", anchor);
+        t_node.setAttribute("fill", "rgba(255,255,255,1.0)");
+        t_node.setAttribute("font-size", "13");
+        t_node.setAttribute("font-weight", "700");
+        t_node.setAttribute("paint-order", "stroke");
+        t_node.setAttribute("stroke", "rgba(0,5,15,0.95)");
+        t_node.setAttribute("stroke-width", "4");
+        t_node.setAttribute("stroke-linejoin", "round");
+        t_node.textContent = ranges[i].toFixed(1) + " м";
+        svg.appendChild(t_node);
+        labelIdx++;
+      }
+
+    }
+
+    /* ---------- Обновление Супер-Радара (визуал + инфо-блок) ---------- */
+    function drawSuperRadar() {
+      // 1. Визуальный радар (используем существующую drawRadar)
+      drawRadar();
+
+      // 2. Инфо-блок справа
+      const info = $("super-radar-info");
+      if (!info) return;
+
+      if (!radarData.enabled) {
+        // Engineering выключен
+        $("sr-zone").textContent = "—";
+        $("sr-dist").textContent = "—";
+        $("sr-type").textContent = "—";
+        $("sr-energy").textContent = "—";
+        return;
+      }
+
+      const staticArr = radarData.static || [];
+      const motionArr = radarData.motion || [];
+      const gates = 9;
+      const presence = radarData.presence !== undefined ? radarData.presence : 1;
+      const noiseFloor = presence ? 5 : 12;  // Без presence — сильный порог (отсекаем фоновый шум)
+
+      // Находим зону пика (макс motion+static)
+      let peakIdx = -1, peakV = 0, peakIsMotion = false;
+      for (let i = 0; i < gates; i++) {
+        const mv = motionArr[i] || 0;
+        const sv = staticArr[i] || 0;
+        const v = Math.max(mv, sv);
+        if (v > peakV) {
+          peakV = v;
+          // Цвет по той же логике, что и в drawRadar
+          const staticDominates = (sv - mv >= 5) && (sv >= 8);
+          peakIsMotion = !staticDominates;
+          peakIdx = i;
+        }
+      }
+
+      // Если пик слишком слабый (шум) — показываем "—"
+      if (peakIdx === -1 || peakV < noiseFloor) {
+        $("sr-zone").textContent = "—";
+        $("sr-dist").textContent = "—";
+        $("sr-type").textContent = presence ? t("presence-empty") : "—";
+        $("sr-energy").textContent = "—";
+        return;
+      }
+
+      const distM = ((peakIdx + 0.5) * 0.75).toFixed(2);
+      $("sr-zone").textContent = `${peakIdx + 1}/9`;
+      $("sr-dist").textContent = distM + " м";
+      $("sr-type").innerHTML = peakIsMotion
+        ? `<span style="color: var(--accent-cyan);">●</span> ${t("presence-active")}`
+        : `<span style="color: var(--accent-magenta);">●</span> ${t("presence-stationary")}`;
+      $("sr-energy").innerHTML = `<span style="color: ${peakIsMotion ? 'var(--accent-cyan)' : 'var(--accent-magenta)'};">${Math.round(peakV)}</span>/100`;
+    }
+
+    /* ---------- Старая drawHeatmap (УДАЛЕНА — Супер-Радар) ---------- */
+    /* ---------- Events list ---------- */
+    async function refreshEvents() {
+      try {
+        const r = await fetch(`/api/events?limit=20&room_id=${ROOM_ID}`).then(r => r.json());
+        const list = $("events-list");
+        list.innerHTML = "";
+        if (!r.events || r.events.length === 0) {
+          list.innerHTML = '<div class="event-row" style="grid-column: 1/-1; text-align:center; color: var(--text-tertiary)">' + t("events-no-data") + '</div>';
+          return;
+        }
+        // Header row
+        const header = document.createElement("div");
+        header.className = "events-header";
+        header.innerHTML = `<span>${t("events-h-time")}</span><span>${t("events-h-state")}</span><span style="text-align:right;">${t("events-h-dist")}</span><span class="h-zone" style="text-align:right;">${t("events-h-zone")}</span><span class="h-conf" style="text-align:right;">${t("events-h-conf")}</span>`;
+        list.appendChild(header);
+        for (const e of r.events.slice(0, 12)) {
+          const ts = new Date(e.ts).toLocaleTimeString(currentLang === 'ru' ? "ru-RU" : "en-US", { hour12: false });
+          // Human-readable status
+          const motionE = Number(e.motion_energy || 0);
+          const staticE = Number(e.static_energy || 0);
+          const isEmpty = !e.motion && staticE < 8 && motionE < 3 && (Number(e.distance_m || 0) === 0);
+          let status, statusClass;
+          if (isEmpty) {
+            status = t("presence-empty");  // "Пусто" / "Empty"
+            statusClass = "empty";
+          } else if (e.motion) {
+            status = t("presence-active");  // "Активен" / "Active"
+            statusClass = "active";
+          } else if (e.presence) {
+            status = t("presence-stationary");  // "Неподвижен" / "Stationary"
+            statusClass = "stationary";
+          } else {
+            status = t("presence-away");  // "Отсутствует" / "Away"
+            statusClass = "away";
+          }
+          // Distance: prefer specialized (motion_distance_m / static_distance_m) to match the tile
+          let dist = "—";
+          if (e.motion && e.motion_distance_m != null) {
+            dist = e.motion_distance_m.toFixed(2);
+          } else if (!e.motion && e.static_distance_m != null) {
+            dist = e.static_distance_m.toFixed(2);
+          } else if (e.distance_m != null) {
+            dist = e.distance_m.toFixed(2);
+          }
+          // Zone (1-9): max gate index
+          let zone = "—";
+          if (e.gates_motion || e.gates_static) {
+            try {
+              const gm = e.gates_motion ? (typeof e.gates_motion === 'string' ? JSON.parse(e.gates_motion) : e.gates_motion) : [];
+              const gs = e.gates_static ? (typeof e.gates_static === 'string' ? JSON.parse(e.gates_static) : e.gates_static) : [];
+              let maxV = 0, maxI = 0;
+              for (let i = 0; i < 9; i++) {
+                const v = Math.max(Number(gm[i]||0), Number(gs[i]||0));
+                if (v > maxV) { maxV = v; maxI = i; }
+              }
+              if (maxV > 0) zone = `${maxI + 1}/9`;
+            } catch {}
+          }
+          // Confidence: from detection_resolution_cm or derive
+          let confPct = "—";
+          if (e.detection_resolution_cm != null) {
+            confPct = Math.max(0, Math.min(100, Math.round(100 - e.detection_resolution_cm)));
+          }
+          const row = document.createElement("div");
+          row.className = "event-row " + statusClass;
+          row.innerHTML = `<span class="ts">${ts}</span><span class="src">${status}</span><span class="dist" style="text-align:right;">${dist}<span style="color:var(--text-tertiary); font-size:10px;"> м</span></span><span class="zone" style="color:var(--accent-cyan); font-size:11px; font-weight:600; text-align:right;">${zone}/9</span><span class="conf" style="color:var(--accent-green); font-size:11px; font-weight:600; text-align:right;">${confPct}%</span>`;
+          list.appendChild(row);
+        }
+      } catch (e) { /* ignore */ }
+    }
+
+    /* ---------- Boot ---------- */
+    async function boot() {
+      await initI18n();
+
+      const btnRu = $("btn-ru"); if (btnRu) btnRu.onclick = () => switchLang('ru');
+      const btnEn = $("btn-en"); if (btnEn) btnEn.onclick = () => switchLang('en');
+
+      // Help icon tooltips
+      document.querySelectorAll('.help-icon').forEach(icon => {
+        icon.addEventListener('click', (e) => {
+          e.stopPropagation();
+          // Close any open tooltip
+          document.querySelectorAll('.help-tooltip').forEach(t => t.remove());
+          document.querySelectorAll('.help-icon.active').forEach(h => h.classList.remove('active'));
+          // Open this one
+          const card = icon.closest('.card');
+          if (!card) return;
+          const help = card.dataset[currentLang === 'ru' ? 'helpRu' : 'helpEn'] || card.dataset.helpRu || '';
+          if (!help) return;
+          // Replace emoji color squares with CSS dots matching the chart palette
+          // Cyan rgb(56,227,255), Magenta rgb(255,92,200), Green rgb(120,255,170)
+          // Newlines become <br>, color emojis become CSS dots
+          const html = help
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/\n/g, '<br>')
+            .replace(/🟦/g, '<span class="ht-dot" style="background: rgb(56,227,255); color: rgb(56,227,255);"></span>')
+            .replace(/🟪/g, '<span class="ht-dot" style="background: rgb(255,92,200); color: rgb(255,92,200);"></span>')
+            .replace(/🟢/g, '<span class="ht-dot" style="background: rgb(120,255,170); color: rgb(120,255,170);"></span>')
+            .replace(/🔵/g, '<span class="ht-dot" style="background: rgb(56,227,255); color: rgb(56,227,255);"></span>')
+            .replace(/🟡/g, '<span class="ht-dot" style="background: rgb(255,200,80); color: rgb(255,200,80);"></span>')
+            .replace(/🟠/g, '<span class="ht-dot" style="background: rgb(255,160,80); color: rgb(255,160,80);"></span>')
+            .replace(/🟣/g, '<span class="ht-dot" style="background: rgb(255,92,200); color: rgb(255,92,200);"></span>')
+            .replace(/◌/g, '<span style="color: var(--text-tertiary);">◌</span>');
+          const tip = document.createElement('div');
+          tip.className = 'help-tooltip';
+          tip.innerHTML = html;
+          icon.classList.add('active');
+          // Position: above the icon, in card-local coords
+          const cardRect = card.getBoundingClientRect();
+          const iconRect = icon.getBoundingClientRect();
+          tip.style.left = (iconRect.left - cardRect.left - 140) + 'px';
+          tip.style.top = (iconRect.top - cardRect.top - 8) + 'px';
+          // Make sure card is positioned
+          if (getComputedStyle(card).position === 'static') {
+            card.style.position = 'relative';
+          }
+          card.appendChild(tip);
+        });
+      });
+      // Close tooltips on outside click
+      document.addEventListener('click', () => {
+        document.querySelectorAll('.help-tooltip').forEach(t => t.remove());
+        document.querySelectorAll('.help-icon.active').forEach(h => h.classList.remove('active'));
+      });
+
+      tick();
+      setInterval(tick, REFRESH_MS);
+    }
+    boot();
+  </script>
+</body>
+</html>

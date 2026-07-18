@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Chat Stats Dashboard</title>
+  <title data-i18n="title">Chat Stats Dashboard</title>
   <style>
     :root {
       --bg: #0b1020;
@@ -35,6 +35,16 @@
       padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px;
       background: rgba(255,255,255,0.03); color: var(--muted); font-size: 14px; white-space: nowrap;
     }
+    .lang-switch {
+      display: inline-flex; gap: 0;
+      border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+      background: rgba(255,255,255,0.03);
+    }
+    .lang-switch button {
+      padding: 6px 12px; font-size: 13px; border: none; border-radius: 0;
+      background: transparent; color: var(--muted); cursor: pointer;
+    }
+    .lang-switch button.active { background: rgba(255,255,255,0.08); color: var(--text); font-weight: 600; }
     .grid { display: grid; gap: 16px; }
     .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 18px 0; }
     .card {
@@ -53,9 +63,7 @@
     .toolbar {
       display: grid; grid-template-columns: 1fr auto auto; gap: 10px; margin: 0 0 16px;
     }
-    input[type="file"], button, textarea {
-      font: inherit;
-    }
+    input[type="file"], button, textarea { font: inherit; }
     button {
       border: 1px solid var(--line); background: rgba(255,255,255,0.05); color: var(--text);
       padding: 10px 14px; border-radius: 12px; cursor: pointer;
@@ -106,48 +114,51 @@
   <div class="wrap">
     <div class="hero">
       <div class="title">
-        <h1>Chat Stats Dashboard</h1>
-        <p>Локальный дашборд для отслеживания активности по участникам, дням и последним сообщениям. Можно загрузить JSON с данными, либо подхватывать файл автоматически из <code>stats.json</code>.</p>
+        <h1 data-i18n="title">Chat Stats Dashboard</h1>
+        <p data-i18n="description">Локальный дашборд для отслеживания активности по участникам, дням и последним сообщениям. Можно загрузить JSON с данными, либо подхватывать файл автоматически из <code>stats.json</code>.</p>
       </div>
-      <div class="badge" id="statusBadge">Жду данные…</div>
+      <div style="display:flex;flex-direction:column;align-items:end;gap:10px;">
+        <div class="lang-switch" id="langSwitch">
+          <button data-lang="ru" class="active">RU</button>
+          <button data-lang="en">EN</button>
+          <button data-lang="fr">FR</button>
+        </div>
+        <div class="badge" id="statusBadge" data-i18n="loading">Загрузка…</div>
+      </div>
     </div>
 
     <section class="grid kpis" id="kpis"></section>
 
     <section class="card panel" style="margin-bottom:16px;">
-      <h2>Источник данных</h2>
-      <p class="sub">Загрузи JSON-файл или вставь данные вручную.</p>
+      <h2 data-i18n="data_source">Источник данных</h2>
+      <p class="sub" data-i18n="data_source_sub">Загрузи JSON-файл или вставь данные вручную.</p>
       <div class="toolbar">
         <input id="fileInput" type="file" accept="application/json,.json" />
-        <button id="loadSample">Загрузить пример</button>
-        <button id="reloadRemote">Обновить сейчас</button>
+        <button id="loadSample" data-i18n="load_sample">Загрузить пример</button>
+        <button id="reloadRemote" data-i18n="refresh_now">Обновить сейчас</button>
       </div>
-      <textarea id="jsonInput" class="textarea" spellcheck="false" placeholder='{
-  "updatedAt": "2026-05-23",
-  "participants": [...],
-  "days": [...]
-}'></textarea>
+      <textarea id="jsonInput" class="textarea" spellcheck="false" placeholder='{ &#8230; }'></textarea>
       <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
-        <button id="applyJson">Применить JSON</button>
-        <button id="saveJson">Сохранить в stats.json</button>
-        <button id="clearStorage">Обновить из stats.json</button>
+        <button id="applyJson" data-i18n="apply">Применить JSON</button>
+        <button id="saveJson" data-i18n="save">Сохранить в stats.json</button>
+        <button id="clearStorage" data-i18n="update_from_file">Обновить из stats.json</button>
       </div>
-      <div class="note">Формат поддерживает поля: <code>participants</code>, <code>days</code>, <code>updatedAt</code>. Данные берутся из общего файла <code>stats.json</code> за последние 30 дней. Если есть <code>subscribers.json</code>, дашборд показывает их даже когда в чате нет свежих сообщений.</div>
+      <div class="note" data-i18n="format_note">Формат поддерживает поля: <code>participants</code>, <code>days</code>, <code>updatedAt</code>. Данные берутся из общего файла <code>stats.json</code> за последние 30 дней.</div>
     </section>
 
     <section class="grid kpis" id="kpis2"></section>
 
     <section class="grid main">
       <div class="card panel">
-        <h2>Активность по участникам</h2>
-        <p class="sub">Количество сообщений по каждому участнику.</p>
+        <h2 data-i18n="activity_by_participants">Активность по участникам</h2>
+        <p class="sub" data-i18n="activity_sub">Количество сообщений по каждому участнику.</p>
         <div class="bar-list" id="participants"></div>
         <div class="legend" id="legend"></div>
       </div>
 
       <div class="card panel">
-        <h2>Динамика по дням</h2>
-        <p class="sub">Столбики показывают распределение сообщений по дням.</p>
+        <h2 data-i18n="daily_dynamics">Динамика по дням</h2>
+        <p class="sub" data-i18n="daily_sub">Столбики показывают распределение сообщений по дням.</p>
         <div class="chart">
           <div class="days" id="days"></div>
         </div>
@@ -155,16 +166,16 @@
     </section>
 
     <section class="card panel" style="margin-top:16px;">
-      <h2>Таблица участников</h2>
-      <p class="sub">Быстрый обзор активности и последнего сообщения.</p>
+      <h2 data-i18n="participants_table">Таблица участников</h2>
+      <p class="sub" data-i18n="table_sub">Быстрый обзор активности и последнего сообщения.</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Участник</th>
-              <th>Сообщений</th>
-              <th>Последняя активность</th>
-              <th>Статус</th>
+              <th data-i18n="participant">Участник</th>
+              <th data-i18n="messages_col">Сообщений</th>
+              <th data-i18n="last_activity_col">Последняя активность</th>
+              <th data-i18n="status">Статус</th>
             </tr>
           </thead>
           <tbody id="table"></tbody>
@@ -172,12 +183,206 @@
       </div>
     </section>
 
-    <div class="footer">
+    <div class="footer" data-i18n="footer">
       Это стартовая версия. Сейчас дашборд показывает активность за последние 30 дней и держит фиксированный список подписчиков через <code>subscribers.json</code>. <span style="display:none">Vercel-ready</span>
     </div>
   </div>
 
   <script>
+    let TRANSLATIONS = {};
+    let CURRENT_LANG = localStorage.getItem('chat-stats-lang') || 'ru';
+
+    async function loadTranslations() {
+      try {
+        const res = await fetch('translations.json', { cache: 'no-store' });
+        TRANSLATIONS = await res.json();
+      } catch (e) {
+        TRANSLATIONS = {
+          ru: {
+            title: "Chat Stats Dashboard",
+            description: "Локальный дашборд для отслеживания активности.",
+            loading: "Загрузка…",
+            data_source: "Источник данных",
+            data_source_sub: "Загрузи JSON-файл или вставь данные вручную.",
+            load_sample: "Загрузить пример",
+            refresh_now: "Обновить сейчас",
+            apply: "Применить JSON",
+            save: "Сохранить в stats.json",
+            update_from_file: "Обновить из stats.json",
+            format_note: "Формат поддерживает поля: participants, days, updatedAt.",
+            activity_by_participants: "Активность по участникам",
+            activity_sub: "Количество сообщений по каждому участнику.",
+            daily_dynamics: "Динамика по дням",
+            daily_sub: "Столбики показывают распределение сообщений по дням.",
+            participants_table: "Таблица участников",
+            table_sub: "Быстрый обзор активности и последнего сообщения.",
+            participant: "Участник",
+            messages_col: "Сообщений",
+            last_activity_col: "Последняя активность",
+            status: "Статус",
+            footer: "Это стартовая версия.",
+            total_messages: "Всего сообщений",
+            active_users: "Активных участников",
+            peak_day: "Пиковый день",
+            last_activity: "Последняя активность",
+            participants_count: "Участников",
+            avg_per_user: "Среднее на участника",
+            total_days: "Всего дней",
+            platform: "Площадка",
+            high: "Высокая",
+            medium: "Средняя",
+            low: "Низкая",
+            saved: "Сохранено",
+            save_failed: "Не удалось сохранить",
+            bad_json: "JSON не парсится",
+            bad_file: "Файл не похож на JSON",
+            updated_at: "Обновлено:",
+            refreshing: "Обновляю…",
+            by_all_messages: "По всем видимым сообщениям",
+            in_current_fragment: "В текущем фрагменте чата",
+            max_per_day: "Максимум сообщений за день",
+            msk_time: "Московское время",
+            how_many_visible: "Сколько людей видно в данных",
+            avg_activity: "Грубая средняя активность",
+            days_on_chart: "Дней на графике",
+            for_this_chat: "Под этот чат",
+          },
+          fr: {
+            title: "Tableau de bord des statistiques du chat",
+            description: "Tableau de bord local pour suivre l'activité par participants, jours et messages récents.",
+            loading: "Chargement…",
+            data_source: "Source de données",
+            data_source_sub: "Chargez un fichier JSON ou collez des données manuellement.",
+            load_sample: "Charger l'exemple",
+            refresh_now: "Actualiser maintenant",
+            apply: "Appliquer JSON",
+            save: "Enregistrer dans stats.json",
+            update_from_file: "Mettre à jour depuis stats.json",
+            format_note: "Le format prend en charge : participants, days, updatedAt.",
+            activity_by_participants: "Activité par participant",
+            activity_sub: "Nombre de messages par participant.",
+            daily_dynamics: "Dynamique quotidienne",
+            daily_sub: "Les barres montrent la distribution des messages par jour.",
+            participants_table: "Tableau des participants",
+            table_sub: "Aperçu rapide de l'activité et du dernier message.",
+            participant: "Participant",
+            messages_col: "Messages",
+            last_activity_col: "Dernière activité",
+            status: "Statut",
+            footer: "Version initiale.",
+            total_messages: "Total messages",
+            active_users: "Participants actifs",
+            peak_day: "Pic journalier",
+            last_activity: "Dernière activité",
+            participants_count: "Participants",
+            avg_per_user: "Moyenne par utilisateur",
+            total_days: "Jours totaux",
+            platform: "Plateforme",
+            high: "Élevée",
+            medium: "Moyenne",
+            low: "Faible",
+            saved: "Enregistré",
+            save_failed: "Échec de l'enregistrement",
+            bad_json: "JSON invalide",
+            bad_file: "Fichier non JSON",
+            updated_at: "Mis à jour :",
+            refreshing: "Actualisation…",
+            by_all_messages: "Par tous les messages visibles",
+            in_current_fragment: "Dans ce fragment de chat",
+            max_per_day: "Maximum de messages par jour",
+            msk_time: "Heure de Moscou",
+            how_many_visible: "Personnes visibles dans les données",
+            avg_activity: "Activité moyenne approximative",
+            days_on_chart: "Jours sur le graphique",
+            for_this_chat: "Pour ce chat",
+          },
+          en: {
+            title: "Chat Stats Dashboard",
+            description: "Local dashboard for tracking activity by participants, days, and latest messages.",
+            loading: "Loading…",
+            data_source: "Data source",
+            data_source_sub: "Upload JSON or paste data manually.",
+            load_sample: "Load sample",
+            refresh_now: "Refresh now",
+            apply: "Apply JSON",
+            save: "Save to stats.json",
+            update_from_file: "Update from stats.json",
+            format_note: "Format supports: participants, days, updatedAt.",
+            activity_by_participants: "Activity by participants",
+            activity_sub: "Message count per participant.",
+            daily_dynamics: "Daily dynamics",
+            daily_sub: "Bars show message distribution by day.",
+            participants_table: "Participants table",
+            table_sub: "Quick overview of activity and latest message.",
+            participant: "Participant",
+            messages_col: "Messages",
+            last_activity_col: "Last activity",
+            status: "Status",
+            footer: "Starter version.",
+            total_messages: "Total messages",
+            active_users: "Active users",
+            peak_day: "Peak day",
+            last_activity: "Last activity",
+            participants_count: "Participants",
+            avg_per_user: "Avg per user",
+            total_days: "Total days",
+            platform: "Platform",
+            high: "High",
+            medium: "Medium",
+            low: "Low",
+            saved: "Saved",
+            save_failed: "Failed to save",
+            bad_json: "Invalid JSON",
+            bad_file: "Not a JSON file",
+            updated_at: "Updated:",
+            refreshing: "Refreshing…",
+            by_all_messages: "By all visible messages",
+            in_current_fragment: "In current chat fragment",
+            max_per_day: "Max messages per day",
+            msk_time: "Moscow time",
+            how_many_visible: "Visible people in data",
+            avg_activity: "Rough average activity",
+            days_on_chart: "Days on chart",
+            for_this_chat: "For this chat",
+          }
+        };
+      }
+    }
+
+    function t(key, params) {
+      const tr = TRANSLATIONS[CURRENT_LANG] || TRANSLATIONS['en'] || {};
+      let text = tr[key] || key;
+      if (params) {
+        Object.entries(params).forEach(([k, v]) => {
+          text = text.replace(new RegExp(`{${k}}`, 'g'), String(v));
+        });
+      }
+      return text;
+    }
+
+    function applyLanguage() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (key === 'title') el.textContent = t(key);
+        else {
+          el.innerHTML = t(key);
+        }
+      });
+      document.querySelectorAll('.lang-switch button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === CURRENT_LANG);
+      });
+      document.documentElement.lang = CURRENT_LANG;
+      localStorage.setItem('chat-stats-lang', CURRENT_LANG);
+    }
+
+    document.querySelectorAll('.lang-switch button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        CURRENT_LANG = btn.dataset.lang;
+        applyLanguage();
+        render(currentData);
+      });
+    });
+
     const DEFAULT_DATA = {
       updatedAt: '2026-05-23',
       participants: [
@@ -194,7 +399,7 @@
     };
 
     const COLORS = ['#4f8cff', '#2ecc71', '#a855f7', '#f59e0b', '#ef4444', '#14b8a6', '#f97316'];
-    const fmt = n => new Intl.NumberFormat('ru-RU').format(n);
+    const fmt = n => new Intl.NumberFormat(CURRENT_LANG === 'fr' ? 'fr-FR' : CURRENT_LANG === 'en' ? 'en-US' : 'ru-RU').format(n);
 
     const els = {
       statusBadge: document.getElementById('statusBadge'),
@@ -212,6 +417,8 @@
       saveJson: document.getElementById('saveJson'),
       clearStorage: document.getElementById('clearStorage'),
     };
+
+    let currentData = DEFAULT_DATA;
 
     function normalize(data) {
       const participants = (data.participants || []).map((p, i) => ({
@@ -238,29 +445,25 @@
       const total = data.participants.reduce((s, p) => s + p.count, 0);
       const activeUsers = data.participants.filter(p => p.count > 0).length;
       const peakDay = data.days.reduce((m, d) => Math.max(m, d.total), 0);
-      const lastActivity = data.updatedAt || '—';
-      return { total, activeUsers, peakDay, lastActivity };
+      return { total, activeUsers, peakDay };
     }
 
     function render(data) {
+      currentData = data;
       const d = normalize(data);
       const summary = buildSummary(d);
       const maxCount = Math.max(1, ...d.participants.map(p => p.count));
       const maxDay = Math.max(1, ...d.days.map(dd => dd.total));
       const total = summary.total;
-      const currentTime = new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Moscow', dateStyle: 'short', timeStyle: 'short' });
-      const lastActivity = d.updatedAtLabel || d.updatedAt || currentTime;
 
-      els.statusBadge.textContent = `Обновлено: ${d.updatedAt}`;
+      els.statusBadge.textContent = t('updated_at') + ' ' + d.updatedAt;
 
-      const kpis = [
-        { label: 'Всего сообщений', value: fmt(total), delta: 'По всем видимым сообщениям' },
-        { label: 'Активных участников', value: fmt(summary.activeUsers), delta: 'В текущем фрагменте чата' },
-        { label: 'Пиковый день', value: fmt(summary.peakDay), delta: 'Максимум сообщений за день' },
-        { label: 'Последняя активность', value: currentTime, delta: 'Московское время' },
-      ];
-
-      els.kpis.innerHTML = kpis.map(item => `
+      els.kpis.innerHTML = [
+        { label: t('total_messages'), value: fmt(total), delta: t('by_all_messages') },
+        { label: t('active_users'), value: fmt(summary.activeUsers), delta: t('in_current_fragment') },
+        { label: t('peak_day'), value: fmt(summary.peakDay), delta: t('max_per_day') },
+        { label: t('last_activity'), value: d.updatedAt, delta: t('msk_time') },
+      ].map(item => `
         <div class="card kpi">
           <div class="label">${item.label}</div>
           <div class="value">${item.value}</div>
@@ -269,11 +472,10 @@
       `).join('');
 
       els.kpis2.innerHTML = [
-        { label: 'Участников', value: fmt(d.participants.length), delta: 'Сколько людей видно в данных' },
-        { label: 'Среднее на участника', value: d.participants.length ? fmt(Math.round(total / d.participants.length)) : '0', delta: 'Грубая средняя активность' },
-        { label: 'Всего дней', value: fmt(d.days.length), delta: 'Дней на графике' },
-        { label: 'Площадка', value: 'Telegram', delta: 'Под этот чат' },
-        { label: 'Последняя активность', value: lastActivity, delta: 'Дата и время последнего события' },
+        { label: t('participants_count'), value: fmt(d.participants.length), delta: t('how_many_visible') },
+        { label: t('avg_per_user'), value: d.participants.length ? fmt(Math.round(total / d.participants.length)) : '0', delta: t('avg_activity') },
+        { label: t('total_days'), value: fmt(d.days.length), delta: t('days_on_chart') },
+        { label: t('platform'), value: 'Telegram', delta: t('for_this_chat') },
       ].map(item => `
         <div class="card kpi">
           <div class="label">${item.label}</div>
@@ -314,7 +516,7 @@
       }).join('');
 
       els.table.innerHTML = d.participants.map((p) => {
-        const label = p.status === 'high' ? 'Высокая' : p.status === 'medium' ? 'Средняя' : 'Низкая';
+        const label = p.status === 'high' ? t('high') : p.status === 'medium' ? t('medium') : t('low');
         return `
           <tr>
             <td><span class="chip"><span class="dot" style="background:${p.color}"></span>${p.name}</span></td>
@@ -343,10 +545,8 @@
     }
 
     async function refreshNow() {
-      els.statusBadge.textContent = 'Обновляю…';
-      try {
-        await fetch('refresh?ts=' + Date.now(), { cache: 'no-store' });
-      } catch (e) {}
+      els.statusBadge.textContent = t('refreshing');
+      try { await fetch('refresh?ts=' + Date.now(), { cache: 'no-store' }); } catch (e) {}
       await loadRemote();
     }
 
@@ -354,7 +554,7 @@
     els.reloadRemote.onclick = refreshNow;
     els.applyJson.onclick = () => {
       try { render(JSON.parse(els.jsonInput.value)); }
-      catch (e) { alert('JSON не парсится'); }
+      catch (e) { alert(t('bad_json')); }
     };
     els.saveJson.onclick = () => {
       try {
@@ -364,28 +564,56 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(normalize(data), null, 2),
         }).then(() => {
-          els.statusBadge.textContent = 'Сохранено в stats.json';
+          els.statusBadge.textContent = t('saved');
           return loadRemote();
         }).catch(() => {
-          els.statusBadge.textContent = 'Сохранить в stats.json не удалось';
+          els.statusBadge.textContent = t('save_failed');
         });
-      } catch (e) { alert('JSON не парсится'); }
+      } catch (e) { alert(t('bad_json')); }
     };
-    els.clearStorage.onclick = () => {
-      loadRemote();
-    };
+    els.clearStorage.onclick = () => loadRemote();
     els.fileInput.onchange = async () => {
       const file = els.fileInput.files?.[0];
       if (!file) return;
       const text = await file.text();
       els.jsonInput.value = text;
-      try { render(JSON.parse(text)); } catch (e) { alert('Файл не похож на JSON'); }
+      try { render(JSON.parse(text)); } catch (e) { alert(t('bad_file')); }
     };
 
-    // Always prefer the shared stats.json so the dashboard stays in sync.
-    // Keep a local fallback copy, but force a refresh first so stale cache doesn't win.
-    loadRemote();
-    setInterval(loadRemote, 15000);
+    // Init
+    (async function init() {
+      await loadTranslations();
+      applyLanguage();
+      loadRemote();
+    })();
+
+    // Use a Web Worker for polling so background tabs keep refreshing.
+    try {
+      const workerSrc = `
+        self.addEventListener('message', (e) => {
+          if (e.data && e.data.type === 'stop') self.close();
+        });
+        function tick() {
+          fetch('stats.json?ts=' + Date.now(), { cache: 'no-store' })
+            .then(r => r.text())
+            .then(t => { try { const d = JSON.parse(t); postMessage({type:'data', data:d}); } catch(_){} })
+            .catch(() => {});
+        }
+        tick();
+        setInterval(tick, 5000);
+      `;
+      const blob = new Blob([workerSrc], { type: 'application/javascript' });
+      const url = URL.createObjectURL(blob);
+      const w = new Worker(url);
+      w.onmessage = (e) => {
+        if (e.data && e.data.type === 'data') {
+          render(e.data.data);
+        }
+      };
+      window.addEventListener('beforeunload', () => w.postMessage({type:'stop'}));
+    } catch (e) {
+      setInterval(loadRemote, 15000);
+    }
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') loadRemote();
     });

@@ -1,0 +1,12 @@
+[Unit]
+Description=Chat Stats Dashboard Pipeline Timer
+Requires=chat-stats-pipeline.service
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=120s
+AccuracySec=10s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

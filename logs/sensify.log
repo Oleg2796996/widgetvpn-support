@@ -1,0 +1,967 @@
+/usr/bin/python3: No module named uvicorn
+Telegram alerts DISABLED (set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID env to enable)
+INFO:     Started server process [211011]
+INFO:     Waiting for application startup.
+2026-06-10 15:17:41,777 [sensify.main] INFO: Sensify collector starting …
+2026-06-10 15:17:41,785 [sensify.mqtt] INFO: MQTT loop_start() called
+2026-06-10 15:17:41,788 [sensify.udp] INFO: UDP listener bound to 0.0.0.0:5005
+2026-06-10 15:17:41,789 [sensify.udp] INFO: UDP listener started on 0.0.0.0:5005
+2026-06-10 15:17:41,789 [sensify.main] INFO: Collector ready ✓
+INFO:     Application startup complete.
+2026-06-10 15:17:41,792 [sensify.mqtt] INFO: MQTT connected to 127.0.0.1:1883
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:43656 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:52074 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:50736 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:50738 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-06-10 15:18:11,745 [sensify.main] INFO: Shutting down …
+2026-06-10 15:18:11,745 [sensify.udp] INFO: UDP listener stopped
+--- Logging error ---
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/logging/__init__.py", line 1151, in emit
+    msg = self.format(record)
+  File "/usr/lib/python3.14/logging/__init__.py", line 999, in format
+    return fmt.format(record)
+           ~~~~~~~~~~^^^^^^^^
+  File "/usr/lib/python3.14/logging/__init__.py", line 712, in format
+    record.message = record.getMessage()
+                     ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/logging/__init__.py", line 400, in getMessage
+    msg = msg % self.args
+          ~~~~^~~~~~~~~~~
+TypeError: %d format: a real number is required, not ReasonCode
+Call stack:
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/uvicorn/__main__.py", line 4, in <module>
+    uvicorn.main()
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/click/core.py", line 1514, in __call__
+    return self.main(*args, **kwargs)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/click/core.py", line 1435, in main
+    rv = self.invoke(ctx)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/click/core.py", line 1298, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/click/core.py", line 853, in invoke
+    return callback(*args, **kwargs)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/uvicorn/main.py", line 424, in main
+    run(
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/uvicorn/main.py", line 594, in run
+    server.run()
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/uvicorn/server.py", line 67, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "/usr/lib/python3.14/asyncio/runners.py", line 204, in run
+    return runner.run(main)
+  File "/usr/lib/python3.14/asyncio/runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/uvicorn/lifespan/on.py", line 86, in main
+    await app(scope, self.receive, self.send)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/uvicorn/middleware/proxy_headers.py", line 29, in __call__
+    return await self.app(scope, receive, send)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/fastapi/applications.py", line 1159, in __call__
+    await super().__call__(scope, receive, send)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/starlette/applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/starlette/middleware/base.py", line 103, in __call__
+    await self.app(scope, receive, send)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/starlette/middleware/exceptions.py", line 49, in __call__
+    await self.app(scope, receive, send)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/starlette/routing.py", line 725, in app
+    await self.lifespan(scope, receive, send)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/starlette/routing.py", line 694, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+  File "/usr/lib/python3.14/contextlib.py", line 221, in __aexit__
+    await anext(self.gen)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/fastapi/routing.py", line 216, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+  File "/usr/lib/python3.14/contextlib.py", line 221, in __aexit__
+    await anext(self.gen)
+  File "/home/oleg/room-monitor/collector/main.py", line 43, in lifespan
+    mqtt_stop()
+  File "/home/oleg/room-monitor/collector/mqtt_publisher.py", line 43, in stop
+    _client.disconnect()
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 1892, in disconnect
+    return self._send_disconnect(reasoncode, properties)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 3610, in _send_disconnect
+    return self._packet_queue(command, packet, 0, 0)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 3791, in _packet_queue
+    return self.loop_write()
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 2121, in loop_write
+    rc = self._packet_write()
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 3226, in _packet_write
+    self._do_on_disconnect(
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 4383, in _do_on_disconnect
+    on_disconnect(
+  File "/home/oleg/room-monitor/collector/mqtt_publisher.py", line 22, in _on_disconnect
+    logger.warning("MQTT disconnected (rc=%d), will auto-reconnect", rc)
+Message: 'MQTT disconnected (rc=%d), will auto-reconnect'
+Arguments: (ReasonCode(Disconnect, 'Normal disconnection'),)
+2026-06-10 15:18:11,911 [sensify.mqtt] INFO: MQTT stopped
+2026-06-10 15:18:11,911 [sensify.main] INFO: Bye.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [211011]
+Telegram alerts DISABLED (set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID env to enable)
+INFO:     Started server process [211239]
+INFO:     Waiting for application startup.
+2026-06-10 15:22:03,190 [sensify.main] INFO: Sensify collector starting …
+2026-06-10 15:22:03,208 [sensify.mqtt] INFO: MQTT loop_start() called
+2026-06-10 15:22:03,223 [sensify.mqtt] INFO: MQTT connected to 127.0.0.1:1883
+2026-06-10 15:22:03,225 [sensify.udp] INFO: UDP listener bound to 0.0.0.0:5005
+2026-06-10 15:22:03,227 [sensify.udp] INFO: UDP listener started on 0.0.0.0:5005
+2026-06-10 15:22:03,227 [sensify.main] INFO: Collector ready ✓
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:47512 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:46008 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:34932 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:34936 - "GET /api/rooms HTTP/1.1" 404 Not Found
+INFO:     100.108.89.110:34942 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:34950 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:36316 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:36324 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:46208 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:36962 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:40296 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:40304 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:50194 - "GET /cgi-bin/luci/%3Bstok%3D/locale HTTP/1.1" 404 Not Found
+INFO:     100.108.89.110:43976 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:58632 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-06-10 15:27:12,475 [sensify.main] INFO: Shutting down …
+2026-06-10 15:27:12,476 [sensify.udp] INFO: UDP listener stopped
+--- Logging error ---
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/logging/__init__.py", line 1151, in emit
+    msg = self.format(record)
+  File "/usr/lib/python3.14/logging/__init__.py", line 999, in format
+    return fmt.format(record)
+           ~~~~~~~~~~^^^^^^^^
+  File "/usr/lib/python3.14/logging/__init__.py", line 712, in format
+    record.message = record.getMessage()
+                     ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/logging/__init__.py", line 400, in getMessage
+    msg = msg % self.args
+          ~~~~^~~~~~~~~~~
+TypeError: %d format: a real number is required, not ReasonCode
+Call stack:
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/uvicorn/__main__.py", line 4, in <module>
+    uvicorn.main()
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/click/core.py", line 1514, in __call__
+    return self.main(*args, **kwargs)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/click/core.py", line 1435, in main
+    rv = self.invoke(ctx)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/click/core.py", line 1298, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/click/core.py", line 853, in invoke
+    return callback(*args, **kwargs)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/uvicorn/main.py", line 424, in main
+    run(
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/uvicorn/main.py", line 594, in run
+    server.run()
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/uvicorn/server.py", line 67, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "/usr/lib/python3.14/asyncio/runners.py", line 204, in run
+    return runner.run(main)
+  File "/usr/lib/python3.14/asyncio/runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/uvicorn/lifespan/on.py", line 86, in main
+    await app(scope, self.receive, self.send)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/uvicorn/middleware/proxy_headers.py", line 29, in __call__
+    return await self.app(scope, receive, send)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/fastapi/applications.py", line 1159, in __call__
+    await super().__call__(scope, receive, send)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/starlette/applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/starlette/middleware/base.py", line 103, in __call__
+    await self.app(scope, receive, send)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/starlette/middleware/exceptions.py", line 49, in __call__
+    await self.app(scope, receive, send)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/starlette/routing.py", line 725, in app
+    await self.lifespan(scope, receive, send)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/starlette/routing.py", line 694, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+  File "/usr/lib/python3.14/contextlib.py", line 221, in __aexit__
+    await anext(self.gen)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/fastapi/routing.py", line 216, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+  File "/usr/lib/python3.14/contextlib.py", line 221, in __aexit__
+    await anext(self.gen)
+  File "/home/oleg/room-monitor/collector/main.py", line 43, in lifespan
+    mqtt_stop()
+  File "/home/oleg/room-monitor/collector/mqtt_publisher.py", line 43, in stop
+    _client.disconnect()
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 1892, in disconnect
+    return self._send_disconnect(reasoncode, properties)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 3610, in _send_disconnect
+    return self._packet_queue(command, packet, 0, 0)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 3791, in _packet_queue
+    return self.loop_write()
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 2121, in loop_write
+    rc = self._packet_write()
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 3226, in _packet_write
+    self._do_on_disconnect(
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 4383, in _do_on_disconnect
+    on_disconnect(
+  File "/home/oleg/room-monitor/collector/mqtt_publisher.py", line 22, in _on_disconnect
+    logger.warning("MQTT disconnected (rc=%d), will auto-reconnect", rc)
+Message: 'MQTT disconnected (rc=%d), will auto-reconnect'
+Arguments: (ReasonCode(Disconnect, 'Normal disconnection'),)
+2026-06-10 15:27:12,717 [sensify.mqtt] INFO: MQTT stopped
+2026-06-10 15:27:12,717 [sensify.main] INFO: Bye.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [211239]
+INFO:     Started server process [728]
+INFO:     Waiting for application startup.
+2026-06-10 15:36:59,843 [sensify.main] INFO: Sensify collector starting …
+2026-06-10 15:36:59,870 [sensify.mqtt] INFO: MQTT loop_start() called
+2026-06-10 15:36:59,874 [sensify.udp] INFO: UDP listener bound to 0.0.0.0:5005
+2026-06-10 15:36:59,875 [sensify.udp] INFO: UDP listener started on 0.0.0.0:5005
+2026-06-10 15:36:59,878 [sensify.mqtt] INFO: MQTT connected to 127.0.0.1:1883
+2026-06-10 15:37:01,454 [httpx] INFO: HTTP Request: GET https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/getWebhookInfo "HTTP/1.1 200 OK"
+2026-06-10 15:37:01,464 [sensify.telegram_bot] INFO: Webhook healthy (url=https://desktop-l3gkj27.tail7ed80f.ts.net/webhook, pending=0)
+2026-06-10 15:37:01,464 [sensify.main] INFO: Collector ready ✓
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     100.108.89.110:39800 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:39806 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:54310 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:54326 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:51556 - "GET /dashboard/ HTTP/1.1" 200 OK
+INFO:     100.108.89.110:51560 - "GET /dashboard/style.css HTTP/1.1" 200 OK
+INFO:     100.108.89.110:51570 - "GET /dashboard/app.js HTTP/1.1" 200 OK
+INFO:     100.108.89.110:51594 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:51582 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:51530 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:51524 - "GET /api/status HTTP/1.1" 200 OK
+--- Logging error ---
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/logging/__init__.py", line 1151, in emit
+    msg = self.format(record)
+  File "/usr/lib/python3.14/logging/__init__.py", line 999, in format
+    return fmt.format(record)
+           ~~~~~~~~~~^^^^^^^^
+  File "/usr/lib/python3.14/logging/__init__.py", line 712, in format
+    record.message = record.getMessage()
+                     ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/logging/__init__.py", line 400, in getMessage
+    msg = msg % self.args
+          ~~~~^~~~~~~~~~~
+TypeError: %d format: a real number is required, not ReasonCode
+Call stack:
+  File "/usr/lib/python3.14/threading.py", line 1044, in _bootstrap
+    self._bootstrap_inner()
+  File "/usr/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+  File "/usr/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 4523, in _thread_main
+    self.loop_forever(retry_first_connection=True)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 2297, in loop_forever
+    rc = self._loop(timeout)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 1686, in _loop
+    rc = self.loop_read()
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 2102, in loop_read
+    return self._loop_rc_handle(rc)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 3047, in _loop_rc_handle
+    self._do_on_disconnect(packet_from_broker=False, v1_rc=rc)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 4383, in _do_on_disconnect
+    on_disconnect(
+  File "/home/oleg/room-monitor/collector/mqtt_publisher.py", line 22, in _on_disconnect
+    logger.warning("MQTT disconnected (rc=%d), will auto-reconnect", rc)
+Message: 'MQTT disconnected (rc=%d), will auto-reconnect'
+Arguments: (ReasonCode(Disconnect, 'Unspecified error'),)
+INFO:     Shutting down
+INFO:     Started server process [698]
+INFO:     Waiting for application startup.
+2026-06-10 15:42:44,521 [sensify.main] INFO: Sensify collector starting …
+2026-06-10 15:42:44,536 [sensify.mqtt] INFO: MQTT loop_start() called
+2026-06-10 15:42:44,542 [sensify.udp] INFO: UDP listener bound to 0.0.0.0:5005
+2026-06-10 15:42:44,544 [sensify.udp] INFO: UDP listener started on 0.0.0.0:5005
+2026-06-10 15:42:44,547 [sensify.mqtt] INFO: MQTT connected to 127.0.0.1:1883
+2026-06-10 15:42:45,287 [httpx] INFO: HTTP Request: GET https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/getWebhookInfo "HTTP/1.1 200 OK"
+2026-06-10 15:42:45,293 [sensify.telegram_bot] INFO: Webhook healthy (url=https://desktop-l3gkj27.tail7ed80f.ts.net/webhook, pending=3)
+2026-06-10 15:42:45,294 [sensify.main] INFO: Collector ready ✓
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     100.108.89.110:55060 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:55052 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:57026 - "GET /dashboard/ HTTP/1.1" 200 OK
+INFO:     100.108.89.110:57040 - "GET /dashboard/style.css HTTP/1.1" 200 OK
+INFO:     100.108.89.110:57048 - "GET /dashboard/app.js HTTP/1.1" 200 OK
+INFO:     100.108.89.110:57066 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:57060 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:55840 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:55830 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:55856 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:55850 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:47290 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:47278 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:47316 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:47304 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:56028 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:56038 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:56066 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:56052 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:56084 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:56078 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:39638 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:39634 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:39650 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:39674 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:39680 - "GET /api/events?limit=50&room_id=kitchen HTTP/1.1" 200 OK
+INFO:     100.108.89.110:39658 - "GET /api/events?limit=50&room_id=kitchen HTTP/1.1" 200 OK
+INFO:     100.108.89.110:54116 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:54132 - "GET /api/events?limit=50&room_id=kitchen HTTP/1.1" 200 OK
+INFO:     100.108.89.110:54140 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:54150 - "GET /api/events?limit=50&room_id=office HTTP/1.1" 200 OK
+INFO:     100.108.89.110:47702 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:47704 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.92.49.28:48126 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:39266 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:39272 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:39276 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:54222 - "GET / HTTP/1.1" 307 Temporary Redirect
+--- Logging error ---
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/logging/__init__.py", line 1151, in emit
+    msg = self.format(record)
+  File "/usr/lib/python3.14/logging/__init__.py", line 999, in format
+    return fmt.format(record)
+           ~~~~~~~~~~^^^^^^^^
+  File "/usr/lib/python3.14/logging/__init__.py", line 712, in format
+    record.message = record.getMessage()
+                     ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/logging/__init__.py", line 400, in getMessage
+    msg = msg % self.args
+          ~~~~^~~~~~~~~~~
+TypeError: %d format: a real number is required, not ReasonCode
+Call stack:
+  File "/usr/lib/python3.14/threading.py", line 1044, in _bootstrap
+    self._bootstrap_inner()
+  File "/usr/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+  File "/usr/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 4523, in _thread_main
+    self.loop_forever(retry_first_connection=True)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 2297, in loop_forever
+    rc = self._loop(timeout)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 1686, in _loop
+    rc = self.loop_read()
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 2102, in loop_read
+    return self._loop_rc_handle(rc)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 3047, in _loop_rc_handle
+    self._do_on_disconnect(packet_from_broker=False, v1_rc=rc)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 4383, in _do_on_disconnect
+    on_disconnect(
+  File "/home/oleg/room-monitor/collector/mqtt_publisher.py", line 22, in _on_disconnect
+    logger.warning("MQTT disconnected (rc=%d), will auto-reconnect", rc)
+Message: 'MQTT disconnected (rc=%d), will auto-reconnect'
+Arguments: (ReasonCode(Disconnect, 'Unspecified error'),)
+INFO:     Shutting down
+INFO:     Started server process [734]
+INFO:     Waiting for application startup.
+2026-06-10 15:48:25,429 [sensify.main] INFO: Sensify collector starting …
+2026-06-10 15:48:25,442 [sensify.mqtt] INFO: MQTT loop_start() called
+2026-06-10 15:48:25,451 [sensify.udp] INFO: UDP listener bound to 0.0.0.0:5005
+2026-06-10 15:48:25,455 [sensify.udp] INFO: UDP listener started on 0.0.0.0:5005
+2026-06-10 15:48:25,454 [sensify.mqtt] INFO: MQTT connected to 127.0.0.1:1883
+2026-06-10 15:48:26,122 [httpx] INFO: HTTP Request: GET https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/getWebhookInfo "HTTP/1.1 200 OK"
+2026-06-10 15:48:26,132 [sensify.telegram_bot] INFO: Webhook healthy (url=https://desktop-l3gkj27.tail7ed80f.ts.net/webhook, pending=4)
+2026-06-10 15:48:26,136 [sensify.main] INFO: Collector ready ✓
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     100.108.89.110:53656 - "GET /dashboard/ HTTP/1.1" 200 OK
+INFO:     100.108.89.110:53664 - "GET /dashboard/app.js HTTP/1.1" 200 OK
+INFO:     100.108.89.110:53674 - "GET /dashboard/style.css HTTP/1.1" 200 OK
+INFO:     100.108.89.110:53694 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:53680 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:38470 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:38472 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:58080 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:58090 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:46346 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:46356 - "GET /dashboard/ HTTP/1.1" 200 OK
+INFO:     100.108.89.110:46366 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:46372 - "GET /dashboard/ HTTP/1.1" 200 OK
+INFO:     100.108.89.110:48766 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:48770 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:35954 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:35968 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:45132 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:56806 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:56822 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:36706 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:36710 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:47128 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:47142 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:43620 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:43634 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:36996 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:37006 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:43490 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:43502 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:49518 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:49526 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:60010 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:60014 - "GET /dashboard/ HTTP/1.1" 200 OK
+INFO:     100.108.89.110:46734 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:46740 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:48876 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:48878 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:57428 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:57438 - "GET /api/status HTTP/1.1" 200 OK
+--- Logging error ---
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/logging/__init__.py", line 1151, in emit
+    msg = self.format(record)
+  File "/usr/lib/python3.14/logging/__init__.py", line 999, in format
+    return fmt.format(record)
+           ~~~~~~~~~~^^^^^^^^
+  File "/usr/lib/python3.14/logging/__init__.py", line 712, in format
+    record.message = record.getMessage()
+                     ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/logging/__init__.py", line 400, in getMessage
+    msg = msg % self.args
+          ~~~~^~~~~~~~~~~
+TypeError: %d format: a real number is required, not ReasonCode
+Call stack:
+  File "/usr/lib/python3.14/threading.py", line 1044, in _bootstrap
+    self._bootstrap_inner()
+  File "/usr/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+  File "/usr/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 4523, in _thread_main
+    self.loop_forever(retry_first_connection=True)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 2297, in loop_forever
+    rc = self._loop(timeout)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 1686, in _loop
+    rc = self.loop_read()
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 2102, in loop_read
+    return self._loop_rc_handle(rc)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 3047, in _loop_rc_handle
+    self._do_on_disconnect(packet_from_broker=False, v1_rc=rc)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 4383, in _do_on_disconnect
+    on_disconnect(
+  File "/home/oleg/room-monitor/collector/mqtt_publisher.py", line 22, in _on_disconnect
+    logger.warning("MQTT disconnected (rc=%d), will auto-reconnect", rc)
+Message: 'MQTT disconnected (rc=%d), will auto-reconnect'
+Arguments: (ReasonCode(Disconnect, 'Unspecified error'),)
+INFO:     Started server process [765]
+INFO:     Waiting for application startup.
+2026-06-10 16:50:15,974 [sensify.main] INFO: Sensify collector starting …
+2026-06-10 16:50:15,988 [sensify.mqtt] INFO: MQTT loop_start() called
+2026-06-10 16:50:15,992 [sensify.udp] INFO: UDP listener bound to 0.0.0.0:5005
+2026-06-10 16:50:15,994 [sensify.udp] INFO: UDP listener started on 0.0.0.0:5005
+2026-06-10 16:50:15,998 [sensify.mqtt] INFO: MQTT connected to 127.0.0.1:1883
+2026-06-10 16:50:16,626 [httpx] INFO: HTTP Request: GET https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/getWebhookInfo "HTTP/1.1 200 OK"
+2026-06-10 16:50:16,632 [sensify.telegram_bot] INFO: Webhook healthy (url=https://desktop-l3gkj27.tail7ed80f.ts.net/webhook, pending=4)
+2026-06-10 16:50:16,633 [sensify.main] INFO: Collector ready ✓
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     100.108.89.110:53122 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:53134 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:60100 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:60110 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:34706 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:34718 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:51192 - "GET /dashboard/ HTTP/1.1" 200 OK
+INFO:     100.108.89.110:51200 - "GET /dashboard/style.css HTTP/1.1" 200 OK
+INFO:     100.108.89.110:51210 - "GET /dashboard/app.js HTTP/1.1" 200 OK
+INFO:     100.108.89.110:51222 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:51218 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:51224 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:51236 - "GET /api/events?limit=50&room_id=bedroom HTTP/1.1" 200 OK
+INFO:     100.108.89.110:36452 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:36462 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:52972 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:52974 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:43288 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:43294 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:56654 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:56656 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:34658 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:49422 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:49430 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:52988 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:53004 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:53014 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.92.49.28:59070 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.92.49.28:0 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.92.49.28:0 - "GET /dashboard/ HTTP/1.1" 200 OK
+INFO:     100.108.89.110:52776 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:52786 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.92.49.28:0 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.92.49.28:0 - "GET /dashboard/ HTTP/1.1" 200 OK
+INFO:     100.108.89.110:36788 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:52714 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:52726 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:52738 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:52752 - "GET /dashboard/ HTTP/1.1" 200 OK
+INFO:     100.108.89.110:52762 - "GET /dashboard/style.css HTTP/1.1" 200 OK
+INFO:     100.108.89.110:52770 - "GET /dashboard/app.js HTTP/1.1" 200 OK
+INFO:     100.108.89.110:52800 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:52784 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:42850 - "GET /dashboard/ HTTP/1.1" 200 OK
+INFO:     100.108.89.110:42854 - "GET /dashboard/app.js HTTP/1.1" 200 OK
+INFO:     100.108.89.110:42870 - "GET /dashboard/style.css HTTP/1.1" 200 OK
+INFO:     100.108.89.110:42888 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:42876 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:45806 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:45816 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:39542 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:39548 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:50068 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:50080 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.92.49.28:0 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:46290 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:46292 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:48006 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:48020 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:39336 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:39342 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:46788 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:46790 - "GET /api/status HTTP/1.1" 200 OK
+2026-06-10 17:07:37,110 [httpx] INFO: HTTP Request: POST https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/sendChatAction "HTTP/1.1 200 OK"
+2026-06-10 17:07:37,394 [httpx] INFO: HTTP Request: POST https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/sendMessage "HTTP/1.1 200 OK"
+INFO:     91.108.5.137:0 - "POST /webhook/telegram HTTP/1.1" 200 OK
+2026-06-10 17:07:37,723 [httpx] INFO: HTTP Request: POST https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/sendChatAction "HTTP/1.1 200 OK"
+2026-06-10 17:07:37,997 [httpx] INFO: HTTP Request: POST https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/sendMessage "HTTP/1.1 200 OK"
+INFO:     91.108.5.137:0 - "POST /webhook/telegram HTTP/1.1" 200 OK
+2026-06-10 17:07:38,334 [httpx] INFO: HTTP Request: POST https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/sendChatAction "HTTP/1.1 200 OK"
+2026-06-10 17:07:38,594 [httpx] INFO: HTTP Request: POST https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/sendMessage "HTTP/1.1 200 OK"
+INFO:     91.108.5.137:0 - "POST /webhook/telegram HTTP/1.1" 200 OK
+2026-06-10 17:07:38,915 [httpx] INFO: HTTP Request: POST https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/sendChatAction "HTTP/1.1 200 OK"
+2026-06-10 17:07:39,185 [httpx] INFO: HTTP Request: POST https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/sendMessage "HTTP/1.1 200 OK"
+INFO:     91.108.5.137:0 - "POST /webhook/telegram HTTP/1.1" 200 OK
+INFO:     100.108.89.110:35680 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:35686 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:35700 - "GET /api/auth/validate-sso HTTP/1.1" 404 Not Found
+2026-06-10 17:09:00,727 [httpx] INFO: HTTP Request: POST https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/sendChatAction "HTTP/1.1 200 OK"
+2026-06-10 17:09:01,034 [httpx] INFO: HTTP Request: POST https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/sendMessage "HTTP/1.1 200 OK"
+INFO:     91.108.5.137:0 - "POST /webhook/telegram HTTP/1.1" 200 OK
+INFO:     100.108.89.110:34516 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:34530 - "GET /api/status HTTP/1.1" 200 OK
+2026-06-10 17:09:07,594 [httpx] INFO: HTTP Request: POST https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/sendChatAction "HTTP/1.1 200 OK"
+2026-06-10 17:09:07,966 [httpx] INFO: HTTP Request: POST https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/sendMessage "HTTP/1.1 200 OK"
+INFO:     91.108.5.137:0 - "POST /webhook/telegram HTTP/1.1" 200 OK
+2026-06-10 17:09:14,648 [httpx] INFO: HTTP Request: POST https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/sendChatAction "HTTP/1.1 200 OK"
+2026-06-10 17:09:14,953 [httpx] INFO: HTTP Request: POST https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/sendMessage "HTTP/1.1 200 OK"
+INFO:     91.108.5.137:0 - "POST /webhook/telegram HTTP/1.1" 200 OK
+INFO:     100.108.89.110:33884 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:33894 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:37478 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:37488 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:52848 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:52858 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:36006 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:36018 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:47898 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:47902 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:41262 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:41266 - "GET /api/status HTTP/1.1" 200 OK
+--- Logging error ---
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/logging/__init__.py", line 1151, in emit
+    msg = self.format(record)
+  File "/usr/lib/python3.14/logging/__init__.py", line 999, in format
+    return fmt.format(record)
+           ~~~~~~~~~~^^^^^^^^
+  File "/usr/lib/python3.14/logging/__init__.py", line 712, in format
+    record.message = record.getMessage()
+                     ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/logging/__init__.py", line 400, in getMessage
+    msg = msg % self.args
+          ~~~~^~~~~~~~~~~
+TypeError: %d format: a real number is required, not ReasonCode
+Call stack:
+  File "/usr/lib/python3.14/threading.py", line 1044, in _bootstrap
+    self._bootstrap_inner()
+  File "/usr/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+  File "/usr/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 4523, in _thread_main
+    self.loop_forever(retry_first_connection=True)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 2297, in loop_forever
+    rc = self._loop(timeout)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 1686, in _loop
+    rc = self.loop_read()
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 2102, in loop_read
+    return self._loop_rc_handle(rc)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 3047, in _loop_rc_handle
+    self._do_on_disconnect(packet_from_broker=False, v1_rc=rc)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 4383, in _do_on_disconnect
+    on_disconnect(
+  File "/home/oleg/room-monitor/collector/mqtt_publisher.py", line 22, in _on_disconnect
+    logger.warning("MQTT disconnected (rc=%d), will auto-reconnect", rc)
+Message: 'MQTT disconnected (rc=%d), will auto-reconnect'
+Arguments: (ReasonCode(Disconnect, 'Unspecified error'),)
+INFO:     Started server process [767]
+INFO:     Waiting for application startup.
+2026-06-10 17:20:56,929 [sensify.main] INFO: Sensify collector starting …
+2026-06-10 17:20:56,942 [sensify.mqtt] INFO: MQTT loop_start() called
+2026-06-10 17:20:56,948 [sensify.udp] INFO: UDP listener bound to 0.0.0.0:5005
+2026-06-10 17:20:56,949 [sensify.udp] INFO: UDP listener started on 0.0.0.0:5005
+2026-06-10 17:20:56,960 [sensify.mqtt] INFO: MQTT connected to 127.0.0.1:1883
+2026-06-10 17:20:57,603 [httpx] INFO: HTTP Request: GET https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/getWebhookInfo "HTTP/1.1 200 OK"
+2026-06-10 17:20:57,611 [sensify.telegram_bot] INFO: Webhook healthy (url=https://desktop-l3gkj27.tail7ed80f.ts.net/webhook, pending=0)
+2026-06-10 17:20:57,612 [sensify.main] INFO: Collector ready ✓
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+--- Logging error ---
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/logging/__init__.py", line 1151, in emit
+    msg = self.format(record)
+  File "/usr/lib/python3.14/logging/__init__.py", line 999, in format
+    return fmt.format(record)
+           ~~~~~~~~~~^^^^^^^^
+  File "/usr/lib/python3.14/logging/__init__.py", line 712, in format
+    record.message = record.getMessage()
+                     ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/logging/__init__.py", line 400, in getMessage
+    msg = msg % self.args
+          ~~~~^~~~~~~~~~~
+TypeError: %d format: a real number is required, not ReasonCode
+Call stack:
+  File "/usr/lib/python3.14/threading.py", line 1044, in _bootstrap
+    self._bootstrap_inner()
+  File "/usr/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+  File "/usr/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 4523, in _thread_main
+    self.loop_forever(retry_first_connection=True)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 2297, in loop_forever
+    rc = self._loop(timeout)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 1686, in _loop
+    rc = self.loop_read()
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 2102, in loop_read
+    return self._loop_rc_handle(rc)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 3047, in _loop_rc_handle
+    self._do_on_disconnect(packet_from_broker=False, v1_rc=rc)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 4383, in _do_on_disconnect
+    on_disconnect(
+  File "/home/oleg/room-monitor/collector/mqtt_publisher.py", line 22, in _on_disconnect
+    logger.warning("MQTT disconnected (rc=%d), will auto-reconnect", rc)
+Message: 'MQTT disconnected (rc=%d), will auto-reconnect'
+Arguments: (ReasonCode(Disconnect, 'Unspecified error'),)
+INFO:     Started server process [757]
+INFO:     Waiting for application startup.
+2026-06-10 17:45:15,353 [sensify.main] INFO: Sensify collector starting …
+2026-06-10 17:45:15,368 [sensify.mqtt] INFO: MQTT loop_start() called
+2026-06-10 17:45:15,372 [sensify.udp] INFO: UDP listener bound to 0.0.0.0:5005
+2026-06-10 17:45:15,373 [sensify.udp] INFO: UDP listener started on 0.0.0.0:5005
+2026-06-10 17:45:15,383 [sensify.mqtt] INFO: MQTT connected to 127.0.0.1:1883
+2026-06-10 17:45:16,007 [httpx] INFO: HTTP Request: GET https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/getWebhookInfo "HTTP/1.1 200 OK"
+2026-06-10 17:45:16,013 [sensify.telegram_bot] INFO: Webhook healthy (url=https://desktop-l3gkj27.tail7ed80f.ts.net/webhook, pending=2)
+2026-06-10 17:45:16,013 [sensify.main] INFO: Collector ready ✓
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     100.108.89.110:34866 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:34870 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:45082 - "GET /dashboard/ HTTP/1.1" 200 OK
+INFO:     100.108.89.110:45096 - "GET /dashboard/style.css HTTP/1.1" 200 OK
+INFO:     100.108.89.110:45098 - "GET /dashboard/app.js HTTP/1.1" 200 OK
+INFO:     100.108.89.110:45116 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:45104 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:45134 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:45128 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:41736 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:41726 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:41756 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:41744 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:56964 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:56950 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:56968 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:56966 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:53122 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:53128 - "GET /api/events?limit=50&room_id=kitchen HTTP/1.1" 200 OK
+INFO:     100.108.89.110:53142 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:53146 - "GET /api/events?limit=50&room_id=kitchen HTTP/1.1" 200 OK
+INFO:     100.108.89.110:53150 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:53158 - "GET /api/events?limit=50&room_id=kitchen HTTP/1.1" 200 OK
+INFO:     100.108.89.110:53170 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:53182 - "GET /api/events?limit=50&room_id=office HTTP/1.1" 200 OK
+INFO:     100.108.89.110:55482 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:55488 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:55498 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:55502 - "GET /api/events?limit=50&room_id=office HTTP/1.1" 200 OK
+INFO:     100.108.89.110:55512 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:55516 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:55524 - "GET /api/events?limit=50&room_id=kitchen HTTP/1.1" 200 OK
+INFO:     100.108.89.110:55530 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:55540 - "GET /api/events?limit=50&room_id=kitchen HTTP/1.1" 200 OK
+INFO:     100.108.89.110:47576 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:47578 - "GET /api/events?limit=50&room_id=kitchen HTTP/1.1" 200 OK
+INFO:     100.108.89.110:47590 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:47586 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:47612 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:47600 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:44322 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:44320 - "GET /api/status HTTP/1.1" 200 OK
+--- Logging error ---
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/logging/__init__.py", line 1151, in emit
+    msg = self.format(record)
+  File "/usr/lib/python3.14/logging/__init__.py", line 999, in format
+    return fmt.format(record)
+           ~~~~~~~~~~^^^^^^^^
+  File "/usr/lib/python3.14/logging/__init__.py", line 712, in format
+    record.message = record.getMessage()
+                     ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/logging/__init__.py", line 400, in getMessage
+    msg = msg % self.args
+          ~~~~^~~~~~~~~~~
+TypeError: %d format: a real number is required, not ReasonCode
+Call stack:
+  File "/usr/lib/python3.14/threading.py", line 1044, in _bootstrap
+    self._bootstrap_inner()
+  File "/usr/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+  File "/usr/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 4523, in _thread_main
+    self.loop_forever(retry_first_connection=True)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 2297, in loop_forever
+    rc = self._loop(timeout)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 1686, in _loop
+    rc = self.loop_read()
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 2102, in loop_read
+    return self._loop_rc_handle(rc)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 3047, in _loop_rc_handle
+    self._do_on_disconnect(packet_from_broker=False, v1_rc=rc)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 4383, in _do_on_disconnect
+    on_disconnect(
+  File "/home/oleg/room-monitor/collector/mqtt_publisher.py", line 22, in _on_disconnect
+    logger.warning("MQTT disconnected (rc=%d), will auto-reconnect", rc)
+Message: 'MQTT disconnected (rc=%d), will auto-reconnect'
+Arguments: (ReasonCode(Disconnect, 'Unspecified error'),)
+INFO:     Started server process [682]
+INFO:     Waiting for application startup.
+2026-06-10 17:50:23,714 [sensify.main] INFO: Sensify collector starting …
+2026-06-10 17:50:23,728 [sensify.mqtt] INFO: MQTT loop_start() called
+2026-06-10 17:50:23,734 [sensify.udp] INFO: UDP listener bound to 0.0.0.0:5005
+2026-06-10 17:50:23,735 [sensify.udp] INFO: UDP listener started on 0.0.0.0:5005
+2026-06-10 17:50:23,744 [sensify.mqtt] INFO: MQTT connected to 127.0.0.1:1883
+2026-06-10 17:50:24,600 [httpx] INFO: HTTP Request: GET https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/getWebhookInfo "HTTP/1.1 200 OK"
+2026-06-10 17:50:24,607 [sensify.telegram_bot] INFO: Webhook healthy (url=https://desktop-l3gkj27.tail7ed80f.ts.net/webhook, pending=3)
+2026-06-10 17:50:24,610 [sensify.main] INFO: Collector ready ✓
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-06-10 17:50:46,114 [httpx] INFO: HTTP Request: POST https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/sendChatAction "HTTP/1.1 200 OK"
+2026-06-10 17:50:46,576 [httpx] INFO: HTTP Request: POST https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/sendMessage "HTTP/1.1 200 OK"
+INFO:     91.108.5.137:0 - "POST /webhook/telegram HTTP/1.1" 200 OK
+2026-06-10 17:50:47,056 [httpx] INFO: HTTP Request: POST https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/sendChatAction "HTTP/1.1 200 OK"
+2026-06-10 17:50:47,562 [httpx] INFO: HTTP Request: POST https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/sendMessage "HTTP/1.1 200 OK"
+INFO:     91.108.5.137:0 - "POST /webhook/telegram HTTP/1.1" 200 OK
+2026-06-10 17:50:47,957 [httpx] INFO: HTTP Request: POST https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/sendChatAction "HTTP/1.1 200 OK"
+2026-06-10 17:50:48,273 [httpx] INFO: HTTP Request: POST https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/sendMessage "HTTP/1.1 200 OK"
+INFO:     91.108.5.137:0 - "POST /webhook/telegram HTTP/1.1" 200 OK
+INFO:     100.108.89.110:45968 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:45982 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:45984 - "GET /dashboard/ HTTP/1.1" 200 OK
+INFO:     100.108.89.110:45994 - "GET /dashboard/style.css HTTP/1.1" 200 OK
+INFO:     100.108.89.110:46000 - "GET /dashboard/app.js HTTP/1.1" 200 OK
+INFO:     100.108.89.110:46018 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:46002 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:46050 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:46034 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:46070 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:46060 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:53048 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:53034 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:53078 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:53062 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:43760 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:43766 - "GET /api/events?limit=50&room_id=bedroom HTTP/1.1" 200 OK
+INFO:     100.108.89.110:43774 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:43778 - "GET /api/events?limit=50&room_id=bedroom HTTP/1.1" 200 OK
+INFO:     100.108.89.110:49110 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:49124 - "GET /api/status HTTP/1.1" 200 OK
+--- Logging error ---
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/logging/__init__.py", line 1151, in emit
+    msg = self.format(record)
+  File "/usr/lib/python3.14/logging/__init__.py", line 999, in format
+    return fmt.format(record)
+           ~~~~~~~~~~^^^^^^^^
+  File "/usr/lib/python3.14/logging/__init__.py", line 712, in format
+    record.message = record.getMessage()
+                     ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/logging/__init__.py", line 400, in getMessage
+    msg = msg % self.args
+          ~~~~^~~~~~~~~~~
+TypeError: %d format: a real number is required, not ReasonCode
+Call stack:
+  File "/usr/lib/python3.14/threading.py", line 1044, in _bootstrap
+    self._bootstrap_inner()
+  File "/usr/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+  File "/usr/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 4523, in _thread_main
+    self.loop_forever(retry_first_connection=True)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 2297, in loop_forever
+    rc = self._loop(timeout)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 1686, in _loop
+    rc = self.loop_read()
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 2102, in loop_read
+    return self._loop_rc_handle(rc)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 3047, in _loop_rc_handle
+    self._do_on_disconnect(packet_from_broker=False, v1_rc=rc)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 4383, in _do_on_disconnect
+    on_disconnect(
+  File "/home/oleg/room-monitor/collector/mqtt_publisher.py", line 22, in _on_disconnect
+    logger.warning("MQTT disconnected (rc=%d), will auto-reconnect", rc)
+Message: 'MQTT disconnected (rc=%d), will auto-reconnect'
+Arguments: (ReasonCode(Disconnect, 'Unspecified error'),)
+INFO:     Started server process [734]
+INFO:     Waiting for application startup.
+2026-06-10 20:24:58,019 [sensify.main] INFO: Sensify collector starting …
+2026-06-10 20:24:58,037 [sensify.mqtt] INFO: MQTT loop_start() called
+2026-06-10 20:24:58,041 [sensify.mqtt] INFO: MQTT connected to 127.0.0.1:1883
+2026-06-10 20:24:58,043 [sensify.udp] INFO: UDP listener bound to 0.0.0.0:5005
+2026-06-10 20:24:58,044 [sensify.udp] INFO: UDP listener started on 0.0.0.0:5005
+2026-06-10 20:24:59,595 [httpx] INFO: HTTP Request: GET https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/getWebhookInfo "HTTP/1.1 200 OK"
+2026-06-10 20:24:59,632 [sensify.telegram_bot] INFO: Webhook healthy (url=https://desktop-l3gkj27.tail7ed80f.ts.net/webhook, pending=1)
+2026-06-10 20:24:59,633 [sensify.main] INFO: Collector ready ✓
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started server process [736]
+INFO:     Waiting for application startup.
+2026-06-10 20:29:52,226 [sensify.main] INFO: Sensify collector starting …
+2026-06-10 20:29:52,239 [sensify.mqtt] INFO: MQTT loop_start() called
+2026-06-10 20:29:52,246 [sensify.udp] INFO: UDP listener bound to 0.0.0.0:5005
+2026-06-10 20:29:52,249 [sensify.udp] INFO: UDP listener started on 0.0.0.0:5005
+2026-06-10 20:29:52,252 [sensify.mqtt] INFO: MQTT connected to 127.0.0.1:1883
+2026-06-10 20:29:52,883 [httpx] INFO: HTTP Request: GET https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/getWebhookInfo "HTTP/1.1 200 OK"
+2026-06-10 20:29:52,888 [sensify.telegram_bot] INFO: Webhook healthy (url=https://desktop-l3gkj27.tail7ed80f.ts.net/webhook, pending=1)
+2026-06-10 20:29:52,888 [sensify.main] INFO: Collector ready ✓
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     100.108.89.110:50524 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:46794 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:55556 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:55564 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:34564 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:34580 - "GET /api/status HTTP/1.1" 200 OK
+--- Logging error ---
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/logging/__init__.py", line 1151, in emit
+    msg = self.format(record)
+  File "/usr/lib/python3.14/logging/__init__.py", line 999, in format
+    return fmt.format(record)
+           ~~~~~~~~~~^^^^^^^^
+  File "/usr/lib/python3.14/logging/__init__.py", line 712, in format
+    record.message = record.getMessage()
+                     ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/logging/__init__.py", line 400, in getMessage
+    msg = msg % self.args
+          ~~~~^~~~~~~~~~~
+TypeError: %d format: a real number is required, not ReasonCode
+Call stack:
+  File "/usr/lib/python3.14/threading.py", line 1044, in _bootstrap
+    self._bootstrap_inner()
+  File "/usr/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+  File "/usr/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 4523, in _thread_main
+    self.loop_forever(retry_first_connection=True)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 2297, in loop_forever
+    rc = self._loop(timeout)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 1686, in _loop
+    rc = self.loop_read()
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 2102, in loop_read
+    return self._loop_rc_handle(rc)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 3047, in _loop_rc_handle
+    self._do_on_disconnect(packet_from_broker=False, v1_rc=rc)
+  File "/home/oleg/room-monitor/.venv/lib/python3.14/site-packages/paho/mqtt/client.py", line 4383, in _do_on_disconnect
+    on_disconnect(
+  File "/home/oleg/room-monitor/collector/mqtt_publisher.py", line 22, in _on_disconnect
+    logger.warning("MQTT disconnected (rc=%d), will auto-reconnect", rc)
+Message: 'MQTT disconnected (rc=%d), will auto-reconnect'
+Arguments: (ReasonCode(Disconnect, 'Unspecified error'),)
+INFO:     Started server process [730]
+INFO:     Waiting for application startup.
+2026-06-10 20:33:07,349 [sensify.main] INFO: Sensify collector starting …
+2026-06-10 20:33:07,361 [sensify.mqtt] INFO: MQTT loop_start() called
+2026-06-10 20:33:07,365 [sensify.udp] INFO: UDP listener bound to 0.0.0.0:5005
+2026-06-10 20:33:07,366 [sensify.udp] INFO: UDP listener started on 0.0.0.0:5005
+2026-06-10 20:33:07,371 [sensify.mqtt] INFO: MQTT connected to 127.0.0.1:1883
+2026-06-10 20:33:08,011 [httpx] INFO: HTTP Request: GET https://api.telegram.org/bot8819666833:AAHwPS8kmIGEtoOzLQ2pwJ80zEtcceP-2sU/getWebhookInfo "HTTP/1.1 200 OK"
+2026-06-10 20:33:08,021 [sensify.telegram_bot] INFO: Webhook healthy (url=https://desktop-l3gkj27.tail7ed80f.ts.net/webhook, pending=1)
+2026-06-10 20:33:08,021 [sensify.main] INFO: Collector ready ✓
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     100.108.89.110:55918 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:55924 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:33630 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:33632 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:35694 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:39034 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:39046 - "GET /dashboard/ HTTP/1.1" 200 OK
+INFO:     100.108.89.110:46258 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:46260 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.92.49.28:0 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:42484 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:44550 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:44560 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.92.49.28:0 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:33740 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:33750 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:49158 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:49164 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:37918 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:37932 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:41526 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:41540 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:43324 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:43330 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:49216 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:49230 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:43760 - "GET /dashboard/ HTTP/1.1" 200 OK
+INFO:     100.108.89.110:43770 - "GET /dashboard/style.css HTTP/1.1" 200 OK
+INFO:     100.108.89.110:43786 - "GET /dashboard/app.js HTTP/1.1" 200 OK
+INFO:     100.108.89.110:43812 - "GET /apple-touch-icon-precomposed.png HTTP/1.1" 404 Not Found
+INFO:     100.108.89.110:43822 - "GET /apple-touch-icon.png HTTP/1.1" 404 Not Found
+INFO:     100.108.89.110:43836 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     100.108.89.110:43796 - "GET /api/events?limit=50 HTTP/1.1" 200 OK
+INFO:     100.108.89.110:43792 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:43838 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:43844 - "GET /api/events?limit=50&room_id=kitchen HTTP/1.1" 200 OK
+INFO:     100.108.89.110:43860 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:43870 - "GET /api/events?limit=50&room_id=kitchen HTTP/1.1" 200 OK
+INFO:     100.108.89.110:39274 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:39290 - "GET /api/events?limit=50&room_id=kitchen HTTP/1.1" 200 OK
+INFO:     100.108.89.110:39302 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:39306 - "GET /api/events?limit=50&room_id=kitchen HTTP/1.1" 200 OK
+INFO:     100.108.89.110:47836 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:47852 - "GET /api/events?limit=50&room_id=kitchen HTTP/1.1" 200 OK
+INFO:     100.108.89.110:47868 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:47878 - "GET /api/events?limit=50&room_id=kitchen HTTP/1.1" 200 OK
+INFO:     100.108.89.110:39132 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:39138 - "GET /api/events?limit=50&room_id=kitchen HTTP/1.1" 200 OK
+INFO:     100.108.89.110:35130 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:35140 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.92.49.28:0 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     100.108.89.110:38676 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.108.89.110:38688 - "GET /api/status HTTP/1.1" 200 OK

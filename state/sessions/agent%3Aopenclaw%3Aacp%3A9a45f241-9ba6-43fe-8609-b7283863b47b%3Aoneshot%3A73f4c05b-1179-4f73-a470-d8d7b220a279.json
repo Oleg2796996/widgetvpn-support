@@ -1,0 +1,255 @@
+{
+  "schema": "acpx.session.v1",
+  "acpx_record_id": "agent:openclaw:acp:9a45f241-9ba6-43fe-8609-b7283863b47b:oneshot:73f4c05b-1179-4f73-a470-d8d7b220a279",
+  "acp_session_id": "2fd21399-f5cb-40a7-a2c1-928e06b03dfe",
+  "agent_command": "openclaw acp",
+  "cwd": "/home/oleg/.openclaw/workspace",
+  "name": "agent:openclaw:acp:9a45f241-9ba6-43fe-8609-b7283863b47b",
+  "created_at": "2026-05-28T05:39:11.913Z",
+  "last_used_at": "2026-05-28T05:39:37.642Z",
+  "last_seq": 0,
+  "last_request_id": "64789ae0-5f0d-49ed-ab42-30ece6ed1630",
+  "event_log": {
+    "active_path": "/home/oleg/.acpx/sessions/agent%3Aopenclaw%3Aacp%3A9a45f241-9ba6-43fe-8609-b7283863b47b%3Aoneshot%3A73f4c05b-1179-4f73-a470-d8d7b220a279.stream.ndjson",
+    "segment_count": 5,
+    "max_segment_bytes": 67108864,
+    "max_segments": 5,
+    "last_write_error": null
+  },
+  "closed": true,
+  "closed_at": "2026-05-28T05:39:37.773Z",
+  "pid": 13984,
+  "agent_started_at": "2026-05-28T05:39:23.735Z",
+  "last_prompt_at": "2026-05-28T05:39:35.238Z",
+  "protocol_version": 1,
+  "agent_capabilities": {
+    "loadSession": true,
+    "promptCapabilities": {
+      "image": true,
+      "audio": false,
+      "embeddedContext": true
+    },
+    "mcpCapabilities": {
+      "http": false,
+      "sse": false
+    },
+    "sessionCapabilities": {
+      "list": {},
+      "resume": {},
+      "close": {}
+    }
+  },
+  "title": "[Working directory: ~/.openclaw/workspace] [Thu 2026-05-28…",
+  "messages": [
+    {
+      "User": {
+        "id": "ba325ac0-34ad-437b-9bf4-dac3c648ca08",
+        "content": [
+          {
+            "Text": "[Thu 2026-05-28 08:38 GMT+3] Inspect the CatTrack workspace and summarize the main files involved in localization/UI wiring. Keep it factual and brief."
+          }
+        ]
+      }
+    },
+    {
+      "Agent": {
+        "content": [
+          {
+            "Text": "ACP error (ACP_SESSION_INIT_FAILED): ACP metadata is missing for agent:main:acp:2fd21399-f5cb-40a7-a2c1-928e06b03dfe. Recreate this ACP session with /acp spawn and rebind the thread.\nnext: If this session is stale, recreate it with `/acp spawn` and rebind the thread."
+          }
+        ],
+        "tool_results": {}
+      }
+    }
+  ],
+  "updated_at": "2026-05-28T05:39:36.598Z",
+  "cumulative_token_usage": {},
+  "request_token_usage": {},
+  "acpx": {
+    "current_mode_id": "off",
+    "desired_config_options": {
+      "thought_level": "off"
+    },
+    "available_commands": [
+      "help",
+      "commands",
+      "status",
+      "context",
+      "whoami",
+      "id",
+      "subagents",
+      "config",
+      "debug",
+      "usage",
+      "stop",
+      "restart",
+      "activation",
+      "send",
+      "reset",
+      "new",
+      "think",
+      "verbose",
+      "trace",
+      "reasoning",
+      "elevated",
+      "model",
+      "queue",
+      "bash",
+      "compact"
+    ],
+    "config_options": [
+      {
+        "currentValue": "off",
+        "options": [
+          {
+            "name": "Off",
+            "value": "off"
+          },
+          {
+            "name": "Minimal",
+            "value": "minimal"
+          },
+          {
+            "name": "Low",
+            "value": "low"
+          },
+          {
+            "name": "Medium",
+            "value": "medium"
+          },
+          {
+            "name": "High",
+            "value": "high"
+          }
+        ],
+        "type": "select",
+        "category": "thought_level",
+        "description": "Controls how much deliberate reasoning OpenClaw requests from the Gateway model.",
+        "id": "thought_level",
+        "name": "Thought level"
+      },
+      {
+        "currentValue": "off",
+        "options": [
+          {
+            "name": "Off",
+            "value": "off"
+          },
+          {
+            "name": "On",
+            "value": "on"
+          }
+        ],
+        "type": "select",
+        "description": "Controls whether OpenAI sessions use the Gateway fast-mode profile.",
+        "id": "fast_mode",
+        "name": "Fast mode"
+      },
+      {
+        "currentValue": "off",
+        "options": [
+          {
+            "name": "Off",
+            "value": "off"
+          },
+          {
+            "name": "On",
+            "value": "on"
+          },
+          {
+            "name": "Full",
+            "value": "full"
+          }
+        ],
+        "type": "select",
+        "description": "Controls how much tool progress and output detail OpenClaw keeps enabled for the session.",
+        "id": "verbose_level",
+        "name": "Tool verbosity"
+      },
+      {
+        "currentValue": "off",
+        "options": [
+          {
+            "name": "Off",
+            "value": "off"
+          },
+          {
+            "name": "On",
+            "value": "on"
+          }
+        ],
+        "type": "select",
+        "description": "Controls whether plugin-owned trace lines are shown for the session.",
+        "id": "trace_level",
+        "name": "Plugin trace"
+      },
+      {
+        "currentValue": "off",
+        "options": [
+          {
+            "name": "Off",
+            "value": "off"
+          },
+          {
+            "name": "On",
+            "value": "on"
+          },
+          {
+            "name": "Stream",
+            "value": "stream"
+          }
+        ],
+        "type": "select",
+        "description": "Controls whether reasoning-capable models emit reasoning text for the session.",
+        "id": "reasoning_level",
+        "name": "Reasoning stream"
+      },
+      {
+        "currentValue": "off",
+        "options": [
+          {
+            "name": "Off",
+            "value": "off"
+          },
+          {
+            "name": "Tokens",
+            "value": "tokens"
+          },
+          {
+            "name": "Full",
+            "value": "full"
+          }
+        ],
+        "type": "select",
+        "description": "Controls how much usage information OpenClaw attaches to responses for the session.",
+        "id": "response_usage",
+        "name": "Usage detail"
+      },
+      {
+        "currentValue": "off",
+        "options": [
+          {
+            "name": "Off",
+            "value": "off"
+          },
+          {
+            "name": "On",
+            "value": "on"
+          },
+          {
+            "name": "Ask",
+            "value": "ask"
+          },
+          {
+            "name": "Full",
+            "value": "full"
+          }
+        ],
+        "type": "select",
+        "description": "Controls how aggressively the session allows elevated execution behavior.",
+        "id": "elevated_level",
+        "name": "Elevated actions"
+      }
+    ]
+  }
+}

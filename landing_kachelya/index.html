@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ПОХУДЕЙ МЕНЯ КачЭля!!!</title>
+  <style>
+    :root{
+      --bg:#0f1221; --card:#171a2e; --text:#f4f6ff; --muted:#b7bdd9;
+      --accent:#ff5ea8; --accent2:#6ee7ff; --line:rgba(255,255,255,.10);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,94,168,.18), transparent 30%),
+        radial-gradient(circle at top right, rgba(110,231,255,.16), transparent 28%),
+        linear-gradient(180deg, #0b0e18, var(--bg));
+      color:var(--text);
+    }
+    .wrap{max-width:1100px; margin:0 auto; padding:32px 20px 56px}
+    .nav{display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:36px}
+    .brand{font-weight:800; letter-spacing:.3px}
+    .pill{padding:10px 14px; border:1px solid var(--line); border-radius:999px; color:var(--muted); text-decoration:none}
+    .hero{display:grid; grid-template-columns:1.15fr .85fr; gap:24px; align-items:stretch}
+    .panel{background:rgba(23,26,46,.82); backdrop-filter: blur(10px); border:1px solid var(--line); border-radius:28px; padding:28px}
+    h1{font-size:clamp(40px, 7vw, 74px); line-height:.95; margin:0 0 16px}
+    .lead{font-size:clamp(18px, 2vw, 22px); color:var(--muted); line-height:1.6; max-width:38rem}
+    .actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 18px; border-radius:16px; text-decoration:none; font-weight:700}
+    .btn.primary{background:linear-gradient(90deg, var(--accent), #ff8a5b); color:#111}
+    .btn.secondary{border:1px solid var(--line); color:var(--text); background:rgba(255,255,255,.03)}
+    .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px}
+    .stat{background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:20px; padding:16px}
+    .stat b{display:block; font-size:24px; margin-bottom:4px}
+    .stat span{color:var(--muted); font-size:14px}
+    .side{display:flex; flex-direction:column; gap:16px}
+    .quote{font-size:20px; line-height:1.5; margin:0}
+    .list{display:grid; gap:12px; margin-top:10px}
+    .item{display:flex; gap:12px; align-items:flex-start; padding:14px; border-radius:18px; border:1px solid var(--line); background:rgba(255,255,255,.03)}
+    .dot{width:10px; height:10px; margin-top:8px; border-radius:50%; background:linear-gradient(90deg, var(--accent2), var(--accent))}
+    .section{margin-top:24px}
+    .section h2{margin:0 0 12px; font-size:24px}
+    .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
+    .card{padding:18px; border-radius:20px; border:1px solid var(--line); background:rgba(255,255,255,.03)}
+    .card h3{margin:0 0 6px; font-size:18px}
+    .card p{margin:0; color:var(--muted); line-height:1.55}
+    .footer{margin-top:26px; color:var(--muted); font-size:14px}
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .stats{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand">КачЭля 🤸‍♀️🏋️‍♀️🧘‍♀️</div>
+      <a class="pill" href="https://t.me/+vz7jxtMaThNhMTNi" target="_blank" rel="noreferrer">Открыть Telegram</a>
+    </div>
+
+    <div class="hero">
+      <div class="panel">
+        <h1>ПОХУДЕЙ МЕНЯ<br/>КачЭля!!!</h1>
+        <p class="lead">Личный путь к форме без скуки и занудства: мотивация, советы тренера, маленькие шаги каждый день и заметный прогресс без надрыва.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://t.me/+vz7jxtMaThNhMTNi" target="_blank" rel="noreferrer">Присоединиться к каналу</a>
+          <a class="btn secondary" href="#about">Что внутри</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>37</b><span>подписчиков и живая атмосфера</span></div>
+          <div class="stat"><b>24/7</b><span>поддержка мотивации и ритма</span></div>
+          <div class="stat"><b>0</b><span>пафоса, только движение вперёд</span></div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="panel">
+          <p class="quote">«Баба-Ягодка решила привести себя в форму — и мы не мешаем, а помогаем.»</p>
+        </div>
+        <div class="panel">
+          <h2 style="margin:0 0 10px;font-size:22px">Что внутри</h2>
+          <div class="list">
+            <div class="item"><div class="dot"></div><div><b>Пошаговый процесс</b><div style="color:var(--muted)">От первых шагов до стабильной привычки.</div></div></div>
+            <div class="item"><div class="dot"></div><div><b>Советы супер‑тренера</b><div style="color:var(--muted)">Коротко, понятно и по делу.</div></div></div>
+            <div class="item"><div class="dot"></div><div><b>Живой формат</b><div style="color:var(--muted)">Без уныния, с юмором и драйвом.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section panel" id="about">
+      <h2>Кому подойдёт</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Если хочешь начать, но откладываешь</h3>
+          <p>Тут проще стартовать: маленькие действия, понятные шаги и никакого давления.</p>
+        </div>
+        <div class="card">
+          <h3>Если нужен понятный маршрут</h3>
+          <p>Собираем полезное в один живой канал: мотивация, движение, регулярность и прогресс.</p>
+        </div>
+        <div class="card">
+          <h3>Если любишь без лишнего официоза</h3>
+          <p>Тон страницы и канала бодрый, человеческий и местами дерзкий — чтобы не засыпать.</p>
+        </div>
+        <div class="card">
+          <h3>Если важна поддержка</h3>
+          <p>Канал работает как мягкий пинок в нужную сторону: «включился — и уже лучше».</p>
+        </div>
+      </div>
+      <div class="actions" style="margin-top:18px">
+        <a class="btn primary" href="https://t.me/+vz7jxtMaThNhMTNi" target="_blank" rel="noreferrer">Вступить и начать</a>
+      </div>
+    </div>
+
+    <div class="footer">Сайт‑черновик по мотивам Telegram‑канала. Можно развивать дальше: добавить отзывы, фото прогресса, FAQ и форму заявки.</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+"System" = "Системный";
+"Russian" = "Русский";
+"English" = "Английский";
+"French" = "Французский";
+"Language" = "Язык";
+"Language changes after tapping OK." = "Смена языка применяется после нажатия ОК.";
+"Cancel" = "Отмена";
+"OK" = "ОК";
+"Hello" = "Привет";
+"This is a language switch demo." = "Это демо переключения языка.";
+"Change language" = "Сменить язык";
+"Demo" = "Демо";
+"Current language" = "Текущий язык";

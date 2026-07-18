@@ -1,0 +1,18 @@
+[Unit]
+Description=Chat Stats Dashboard Pipeline (ingest → build → generate)
+After=network.target
+
+[Service]
+Type=oneshot
+User=oleg
+Group=oleg
+WorkingDirectory=/home/oleg/.openclaw/workspace/chat_stats_dashboard
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStartPre=/bin/sh -c 'python3 -u /home/oleg/.openclaw/workspace/chat_stats_dashboard/ingest_incoming_telegram.py 2>&1 | tee -a /home/oleg/.openclaw/workspace/chat_stats_dashboard/ingest.log'
+ExecStartPre=/bin/sh -c 'python3 -u /home/oleg/.openclaw/workspace/chat_stats_dashboard/build_message_log.py 2>&1 | tee -a /home/oleg/.openclaw/workspace/chat_stats_dashboard/build.log'
+ExecStartPre=/bin/sh -c 'python3 -u /home/oleg/.openclaw/workspace/chat_stats_dashboard/generate_stats.py 2>&1 | tee -a /home/oleg/.openclaw/workspace/chat_stats_dashboard/generate.log'
+ExecStart=/bin/true
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

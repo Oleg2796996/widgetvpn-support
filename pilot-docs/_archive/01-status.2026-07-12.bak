@@ -1,0 +1,112 @@
+# 01 — Статус пилота на 2026-07-12 22:35 MSK
+
+## TL;DR
+
+Система «Лесная сказка» **развёрнута с нуля на новой VPS (12.07.2026)**, end-to-end работает:
+- ESP32 Captive Portal v6.1 — платы можно подключать через телефон
+- Sensify Glass dashboard — `https://desktop-l3gkj27.tail7ed80f.ts.net/dashboard/`
+- Админ dashboard `/skazka/` — `https://desktop-l3gkj27.tail7ed80f.ts.net/skazka/`
+- Telegram-бот @WorkerControlSAI_bot — polling на новой VPS
+- БД чистая, готова к проду
+
+**БД:** 0 stays, 0 cleanings, 0 houses, 0 workers — чистый slate для пилота.
+
+## ✅ Готовые компоненты
+
+### 1. ESP32 + LD2410 (Sensify Glass)
+
+| Что | Где | Статус |
+|---|---|---|
+| Golden Build v6.1.0-captive-portal | `/home/oleg/projects/ld2410-lesnaya/` (tag `v6.1.0-captive-portal`) | ✅ active |
+| Прошивка .bin SHA-256 | `bb03cef88313eec1a60a85200592ea9ab51f78cf480bbdbd38012b917b409ddc` | ✅ |
+| Wiring | GPIO 18=RX, GPIO 17=TX @ 256000 baud | ✅ |
+| Captive Portal | AP `SensWifiSetup`, `192.168.4.1`, форма ssid/pass/room/ingest | ✅ |
+| WiFi SDK fix | `WiFi.persistent(false)` + `WiFi.disconnect(true, true)` | ✅ |
+| LD2410C factory reset + engineering mode | boot-time | ✅ |
+| Confidence | `max(motion_energy, static_energy)` | ✅ |
+
+### 2. HP Sensify API + Glass
+
+| Что | Где | Статус |
+|---|---|---|
+| FastAPI `collector/main.py` | systemd user unit `sensify.service` на :8000 | ✅ active |
+| `/api/ingest` endpoint | Pydantic + extra=allow | ✅ active |
+| `/api/dashboard/rooms` | список комнат | ✅ active |
+| `/api/dashboard/summary` | фильтр по room_id (encodeURIComponent) | ✅ active |
+| `/api/dashboard/timeseries` | графики энергии | ✅ active |
+| Tailscale Funnel | 6 правил (включая `/skazka/`) | ✅ active |
+
+### 3. VPS (Frankfurt, 2.27.1.2:2091) — переустановлен 12.07.2026
+
+| Что | Где | Статус |
+|---|---|---|
+| `lesnaya-api.service` | systemd unit, port 8010, host 0.0.0.0 | ✅ active |
+| `lesnaya-worker-bot.service` | systemd unit, polling @WorkerControlSAI | ✅ active |
+| Telegram bot token | `/home/openclaw/lesnaya-skazka-bot/secrets/telegram-bot.env` (chmod 600) | ✅ |
+| БД `sensify.db` | 143 KB, чистая | ✅ |
+| SSH key auth | `id_ed25519_vps` ed25519 без passphrase | ✅ |
+| Tailscale IP | `100.108.89.110` (mesh к HP `100.92.49.28`) | ✅ |
+| UFW firewall | 2091/tcp, 80/tcp, 443/tcp разрешены | ✅ |
+
+### 4. SSH-туннель HP ↔ VPS
+
+| Что | Где | Статус |
+|---|---|---|
+| `/home/oleg/skazka-api-tunnel.sh` | persistent SSH forward HP:8010 → VPS:8010 | ✅ active |
+| Cron watchdog | каждые 2 мин проверяет `ss -tln sport = :8010` | ✅ active |
+
+### 5. Команды бота (что умеет)
+
+**Работник** (`is_active=True`):
+- `/start` — регистрация по invite-коду
+- `/checkin` — заселить гостя (выбор домика → кол-во гостей → подтверждение)
+- `/checkout` — выселить (выбор домика → подтверждение)
+- `/clean` — задачи на уборку, принять, завершить
+- `/my` — статистика за неделю + заработок
+
+**Админ** (`is_admin=True`, дополнительно):
+- `/admin_houses` — панель домов
+- `/pending` — зависшие операции
+- `/addworker` — добавить работника
+- `/add_admin` — добавить админа
+
+### 6. Дашборды
+
+- **Glass (Sensify):** `https://desktop-l3gkj27.tail7ed80f.ts.net/dashboard/?room=Домик%201` — для владельца/админа, графики presence/distance/energy
+- **Admin Skazka:** `https://desktop-l3gkj27.tail7ed80f.ts.net/skazka/` — для админа, KPI + open tasks + recent events
+
+### 7. UI fix (12.07.2026)
+
+`skazka_api.py:331` — если `cleaning_session.end_ts != None`, label меняется с `("pending", ...)` на `("info", "▶ уборка завершена")`. Больше нет misleading "pending" для завершённых уборок.
+
+## ⏳ Что нужно доделать для пилота
+
+| Задача | Что | Зависит |
+|---|---|---|
+| Прошить обе платы | `pio run -t upload` на Домик 1 + Домик 2 | Олег, монтажник |
+| Настроить WiFi через Captive Portal | Подключить плату, ввести SSID/пароль | "кто-то дома" |
+| Добавить houses через `/admin_houses` или прямой SQL | 2 строки: Домик 1, Домик 2 | Олег |
+| Добавить workers через `/addworker` | Мария, Иван, etc. | Олег |
+| Полевой тест | Реальный гость: заселение → уборка → выселение | Все |
+
+## 🚨 Известные проблемы
+
+1. **`/tasks/open` task #11 status=claimed** — должен быть `open` после выселения (известный bug, чинить в следующих sprint)
+2. **`/tasks/open` возвращает `house_name: None`** — house lookup не сработал (нужно подтянуть `house.name`)
+3. **Нет `/api/houses` endpoint** — нужен для dropdowns в UI
+
+## История развёртывания (12.07.2026)
+
+| Время | Что |
+|---|---|
+| 12:30 | Load avg 594 на старой VPS (cortexmesh-dashboard.service watchdog loop) |
+| 18:00 | Олег переустановил VPS (root login `xT8tF6iT5pbN`) |
+| 18:05-18:30 | openclaw, SSH 2091, UFW, Tailscale, rsync с HP |
+| 18:30-18:38 | venv + зависимости + reconstructed database.py/config.py + DB init |
+| 18:38-18:41 | secrets + .env + systemd-юниты → active |
+| 18:50 | SSH-туннель HP:8010 → VPS:8010 |
+| 19:10 | Перезапуск worker_bot, почистили __pycache__ |
+| 19:25 | Tailscale Funnel /skazka → end-to-end OK |
+| 19:26 | Чистка houses+workers |
+| 19:30 | UI fix для cleaning_start_ts |
+| 22:30 | Ревизия документации — оставлены только актуальные файлы |

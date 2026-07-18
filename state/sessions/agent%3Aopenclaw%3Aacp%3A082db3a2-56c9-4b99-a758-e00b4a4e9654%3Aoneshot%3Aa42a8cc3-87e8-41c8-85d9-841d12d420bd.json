@@ -1,0 +1,205 @@
+{
+  "schema": "acpx.session.v1",
+  "acpx_record_id": "agent:openclaw:acp:082db3a2-56c9-4b99-a758-e00b4a4e9654:oneshot:a42a8cc3-87e8-41c8-85d9-841d12d420bd",
+  "acp_session_id": "75ffdf53-c685-46a2-9e73-0fae59e837c5",
+  "agent_command": "openclaw acp",
+  "cwd": "/home/oleg/.openclaw/workspace",
+  "name": "agent:openclaw:acp:082db3a2-56c9-4b99-a758-e00b4a4e9654",
+  "created_at": "2026-05-28T05:45:27.255Z",
+  "last_used_at": "2026-05-28T05:45:27.255Z",
+  "last_seq": 0,
+  "event_log": {
+    "active_path": "/home/oleg/.acpx/sessions/agent%3Aopenclaw%3Aacp%3A082db3a2-56c9-4b99-a758-e00b4a4e9654%3Aoneshot%3Aa42a8cc3-87e8-41c8-85d9-841d12d420bd.stream.ndjson",
+    "segment_count": 5,
+    "max_segment_bytes": 67108864,
+    "max_segments": 5,
+    "last_write_error": null
+  },
+  "closed": true,
+  "closed_at": "2026-05-28T05:45:29.859Z",
+  "pid": 14044,
+  "agent_started_at": "2026-05-28T05:45:18.028Z",
+  "protocol_version": 1,
+  "agent_capabilities": {
+    "loadSession": true,
+    "promptCapabilities": {
+      "image": true,
+      "audio": false,
+      "embeddedContext": true
+    },
+    "mcpCapabilities": {
+      "http": false,
+      "sse": false
+    },
+    "sessionCapabilities": {
+      "list": {},
+      "resume": {},
+      "close": {}
+    }
+  },
+  "title": null,
+  "messages": [],
+  "updated_at": "2026-05-28T05:45:27.255Z",
+  "cumulative_token_usage": {},
+  "request_token_usage": {},
+  "acpx": {
+    "config_options": [
+      {
+        "type": "select",
+        "id": "thought_level",
+        "name": "Thought level",
+        "category": "thought_level",
+        "description": "Controls how much deliberate reasoning OpenClaw requests from the Gateway model.",
+        "currentValue": "adaptive",
+        "options": [
+          {
+            "value": "off",
+            "name": "Off"
+          },
+          {
+            "value": "minimal",
+            "name": "Minimal"
+          },
+          {
+            "value": "low",
+            "name": "Low"
+          },
+          {
+            "value": "medium",
+            "name": "Medium"
+          },
+          {
+            "value": "high",
+            "name": "High"
+          },
+          {
+            "value": "adaptive",
+            "name": "Adaptive"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "fast_mode",
+        "name": "Fast mode",
+        "description": "Controls whether OpenAI sessions use the Gateway fast-mode profile.",
+        "currentValue": "off",
+        "options": [
+          {
+            "value": "off",
+            "name": "Off"
+          },
+          {
+            "value": "on",
+            "name": "On"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "verbose_level",
+        "name": "Tool verbosity",
+        "description": "Controls how much tool progress and output detail OpenClaw keeps enabled for the session.",
+        "currentValue": "off",
+        "options": [
+          {
+            "value": "off",
+            "name": "Off"
+          },
+          {
+            "value": "on",
+            "name": "On"
+          },
+          {
+            "value": "full",
+            "name": "Full"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "trace_level",
+        "name": "Plugin trace",
+        "description": "Controls whether plugin-owned trace lines are shown for the session.",
+        "currentValue": "off",
+        "options": [
+          {
+            "value": "off",
+            "name": "Off"
+          },
+          {
+            "value": "on",
+            "name": "On"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "reasoning_level",
+        "name": "Reasoning stream",
+        "description": "Controls whether reasoning-capable models emit reasoning text for the session.",
+        "currentValue": "off",
+        "options": [
+          {
+            "value": "off",
+            "name": "Off"
+          },
+          {
+            "value": "on",
+            "name": "On"
+          },
+          {
+            "value": "stream",
+            "name": "Stream"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "response_usage",
+        "name": "Usage detail",
+        "description": "Controls how much usage information OpenClaw attaches to responses for the session.",
+        "currentValue": "off",
+        "options": [
+          {
+            "value": "off",
+            "name": "Off"
+          },
+          {
+            "value": "tokens",
+            "name": "Tokens"
+          },
+          {
+            "value": "full",
+            "name": "Full"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "elevated_level",
+        "name": "Elevated actions",
+        "description": "Controls how aggressively the session allows elevated execution behavior.",
+        "currentValue": "off",
+        "options": [
+          {
+            "value": "off",
+            "name": "Off"
+          },
+          {
+            "value": "on",
+            "name": "On"
+          },
+          {
+            "value": "ask",
+            "name": "Ask"
+          },
+          {
+            "value": "full",
+            "name": "Full"
+          }
+        ]
+      }
+    ]
+  }
+}

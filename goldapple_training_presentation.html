@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Золотое Яблоко — презентация для обучения сотрудников</title>
+<style>
+  :root{
+    --bg:#0e0f12;
+    --panel:#151821;
+    --panel2:#1c2030;
+    --text:#f4f1ea;
+    --muted:#b8b1a4;
+    --gold:#d8b25c;
+    --gold2:#f3d48a;
+    --green:#64d2a6;
+    --line:rgba(255,255,255,.10);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:
+      radial-gradient(circle at top left, rgba(216,178,92,.12), transparent 30%),
+      radial-gradient(circle at bottom right, rgba(100,210,166,.10), transparent 28%),
+      linear-gradient(180deg,#0a0b0d, #10131a 45%, #0b0c10);
+    color:var(--text);
+  }
+  .deck{max-width:1440px;margin:0 auto;padding:24px 18px 50px}
+  .slide{
+    min-height:calc(100vh - 74px);
+    border:1px solid var(--line);
+    border-radius:28px;
+    background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.015));
+    box-shadow:0 18px 60px rgba(0,0,0,.35);
+    padding:38px 40px;
+    margin:0 0 22px;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .slide::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      linear-gradient(135deg, rgba(216,178,92,.06), transparent 30%),
+      linear-gradient(315deg, rgba(100,210,166,.05), transparent 26%);
+    pointer-events:none;
+  }
+  .topline{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:18px; margin-bottom:22px; position:relative; z-index:1;
+  }
+  .kicker{font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold2); opacity:.9}
+  h1,h2{margin:0; line-height:1.02}
+  h1{font-size:64px; max-width:10ch}
+  h2{font-size:38px; max-width:16ch}
+  .lead{font-size:24px; line-height:1.35; color:#f2efe6; max-width:58ch; margin:16px 0 0}
+  .sub{font-size:15px;color:var(--muted); line-height:1.5; max-width:70ch}
+  .grid{display:grid; gap:16px; position:relative; z-index:1}
+  .grid.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:18px 18px 16px;
+  }
+  .card h3{margin:0 0 8px;font-size:18px}
+  .card p,.card li{color:#e8e1d3;line-height:1.55;font-size:15px}
+  .card ul{margin:0;padding-left:18px}
+  .pillrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .pill{
+    border:1px solid rgba(216,178,92,.35);
+    color:#fff7e7;
+    background:rgba(216,178,92,.09);
+    border-radius:999px;
+    padding:9px 12px;
+    font-size:13px;
+  }
+  .bigstat{
+    font-size:54px;font-weight:800;color:var(--gold2);line-height:1
+  }
+  .biglabel{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.16em;margin-top:8px}
+  .quote{
+    font-size:30px;line-height:1.25;font-weight:700;
+    color:#fff8eb; max-width:22ch;
+  }
+  .footer{
+    position:relative; z-index:1;
+    display:flex;justify-content:space-between;gap:16px;align-items:flex-end;margin-top:18px;
+    border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px;
+  }
+  .sources{font-size:12px; line-height:1.5; color:var(--muted)}
+  .accent{color:var(--gold2)}
+  .accent2{color:var(--green)}
+  .two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+  .roadmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .step{padding:16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .step .n{font-size:24px;font-weight:800;color:var(--gold2)}
+  .step .t{font-size:15px;font-weight:700;margin-top:6px}
+  .step .d{font-size:13px;color:var(--muted);line-height:1.45;margin-top:6px}
+  .small{font-size:13px;color:var(--muted)}
+  .note{font-size:12px;color:var(--muted);opacity:.9}
+  .divider{height:1px;background:var(--line);margin:18px 0}
+  @media (max-width: 900px){
+    .slide{padding:26px 20px}
+    h1{font-size:44px}
+    h2{font-size:30px}
+    .lead{font-size:19px}
+    .grid.cols2,.grid.cols3,.two-col,.roadmap{grid-template-columns:1fr}
+  }
+  @media print{
+    body{background:#fff;color:#000}
+    .deck{max-width:none;padding:0}
+    .slide{min-height:100vh;break-after:page;border:none;border-radius:0;box-shadow:none;background:#fff;color:#000}
+    .card{background:#fafafa}
+    .lead,.sub,.card p,.card li,.footer,.small,.note,.sources{color:#222}
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <section class="slide">
+    <div class="topline">
+      <div>
+        <div class="kicker">Training deck • Gold Apple</div>
+        <h1>Золотое Яблоко</h1>
+        <p class="lead">Презентация для обучения сотрудников: что представляет собой компания, какой сервис обещает клиенту и как это превращается в ежедневную работу команды.</p>
+      </div>
+      <div style="text-align:right;min-width:220px">
+        <div class="bigstat">1996</div>
+        <div class="biglabel">год основания</div>
+        <div class="divider"></div>
+        <div class="bigstat">6</div>
+        <div class="biglabel">стран присутствия по публичным данным</div>
+      </div>
+    </div>
+    <div class="grid cols3">
+      <div class="card"><h3>Позиционирование</h3><p>Beauty-ритейлер, e-commerce и омниканальный сервис с сильным цифровым опытом.</p></div>
+      <div class="card"><h3>Ассортимент</h3><p>Косметика, парфюмерия, уход, товары для дома, подарки, техника и private label FOR ME.</p></div>
+      <div class="card"><h3>Обещание клиенту</h3><p>Выбор, скорость, удобство, стиль и экспертный сервис в магазине и онлайн.</p></div>
+    </div>
+    <div class="footer">
+      <div>Подготовлено по открытым данным сайта, карьерных страниц и справочных публикаций.</div>
+      <div>Источник фактов: goldapple.ru • job.goldapple.ru • career.habr.com • Wikipedia</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="topline">
+      <div>
+        <div class="kicker">1. Бренд и масштаб</div>
+        <h2>Что такое «Золотое Яблоко»</h2>
+        <p class="lead">Это не просто магазин косметики. Это крупный beauty-ритейлер с сильным онлайн-каналом, собственным приложением и международным развитием.</p>
+      </div>
+      <div class="quote">«Мы вышли за бьюти-рамки»</div>
+    </div>
+    <div class="grid cols2">
+      <div class="card">
+        <h3>Факты</h3>
+        <ul>
+          <li>Основано в 1996 году.</li>
+          <li>Штаб-квартира — Екатеринбург.</li>
+          <li>Работает в России, Казахстане, Беларуси, ОАЭ, Катаре и Саудовской Аравии.</li>
+          <li>По открытым данным — одна из крупнейших beauty-сетей и e-commerce-платформ в сегменте.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Почему это важно сотруднику</h3>
+        <ul>
+          <li>Мы работаем с высоким ожиданием клиента.</li>
+          <li>Качество сервиса — часть бренда, а не «дополнение».</li>
+          <li>Каждый контакт влияет на восприятие компании.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer"><div>Опора: Wikipedia + public career pages.</div><div>Ключевая мысль: бренд = опыт, а не только товар.</div></div>
+  </section>
+
+  <section class="slide">
+    <div class="topline">
+      <div>
+        <div class="kicker">2. Что видит клиент</div>
+        <h2>Ценность для покупателя</h2>
+        <p class="lead">Клиент приходит за выбором, удобством и быстрым решением своей задачи — от подарка до ежедневного ухода.</p>
+      </div>
+      <div class="pillrow">
+        <div class="pill">Эксклюзивные бренды</div>
+        <div class="pill">Скидки и акции</div>
+        <div class="pill">Экспресс-доставка</div>
+        <div class="pill">Подарочные карты</div>
+      </div>
+    </div>
+    <div class="grid cols2">
+      <div class="card">
+        <h3>Сильные стороны предложения</h3>
+        <ul>
+          <li>Большой ассортимент и узнаваемые бренды.</li>
+          <li>Эксклюзивные позиции и собственный бренд FOR ME.</li>
+          <li>Удобный сайт и приложение.</li>
+          <li>Доставка по стране, в ряде городов — экспресс за 2–3 часа.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Что клиент ожидает от сотрудника</h3>
+        <ul>
+          <li>Быстрой ориентации в каталоге.</li>
+          <li>Умения подобрать альтернативу.</li>
+          <li>Доброжелательности и уверенности.</li>
+          <li>Честного ответа, если чего-то нет в наличии.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer"><div>Главная логика: «меньше трения — больше удовольствия».</div><div>Онлайн и офлайн должны давать один уровень сервиса.</div></div>
+  </section>
+
+  <section class="slide">
+    <div class="topline">
+      <div>
+        <div class="kicker">3. Каналы и омниканал</div>
+        <h2>Как устроен клиентский путь</h2>
+        <p class="lead">Магазин, сайт, приложение, доставка и подарочные карты работают как одна система.</p>
+      </div>
+    </div>
+    <div class="roadmap">
+      <div class="step"><div class="n">01</div><div class="t">Поиск</div><div class="d">Клиент ищет товар, сравнивает цены, читает отзывы и смотрит наличие.</div></div>
+      <div class="step"><div class="n">02</div><div class="t">Выбор</div><div class="d">Ассортимент, рекомендации и подбор подарка — критичная точка контакта.</div></div>
+      <div class="step"><div class="n">03</div><div class="t">Покупка</div><div class="d">Сайт, приложение, касса, самовывоз или доставка должны быть бесшовными.</div></div>
+      <div class="step"><div class="n">04</div><div class="t">Повтор</div><div class="d">Хороший опыт превращает клиента в постоянного покупателя и адвоката бренда.</div></div>
+    </div>
+    <div class="grid cols3" style="margin-top:16px">
+      <div class="card"><h3>Сайт</h3><p>Каталог, акции, условия доставки, FAQ, карточки товаров, сертификаты.</p></div>
+      <div class="card"><h3>Приложение</h3><p>Быстрый доступ к акциям, бонусам, заказам и экспресс-доставке.</p></div>
+      <div class="card"><h3>Офлайн-магазин</h3><p>Консультация, визуальный мерчандайзинг, тестирование и эмоциональный опыт.</p></div>
+    </div>
+    <div class="footer"><div>Канал не важен сам по себе — важна целостность опыта.</div><div>Один бренд • один стандарт</div></div>
+  </section>
+
+  <section class="slide">
+    <div class="topline">
+      <div>
+        <div class="kicker">4. Сервис-стандарт</div>
+        <h2>Что важно в работе сотрудника</h2>
+      </div>
+      <div class="quote">Скорость + эмпатия + знание продукта</div>
+    </div>
+    <div class="grid cols2">
+      <div class="card">
+        <h3>Базовые правила</h3>
+        <ul>
+          <li>Приветствовать первым и быстро считывать запрос.</li>
+          <li>Говорить просто, без лишнего жаргона.</li>
+          <li>Не спорить с клиентом, а помогать выбрать решение.</li>
+          <li>Не обещать того, что нельзя выполнить.</li>
+          <li>Если есть проблема — брать ответственность и эскалировать.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Как звучит хороший сервис</h3>
+        <ul>
+          <li>«Давайте подберу альтернативу»</li>
+          <li>«Сейчас проверю наличие»</li>
+          <li>«Покажу похожие варианты по вашему запросу»</li>
+          <li>«Подскажу, как оформить доставку/самовывоз»</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer"><div>Задача сотрудника — убрать напряжение и сделать выбор лёгким.</div><div>Никакой суеты, только уверенный и тёплый контакт.</div></div>
+  </section>
+
+  <section class="slide">
+    <div class="topline">
+      <div>
+        <div class="kicker">5. Цифровой сервис</div>
+        <h2>Онлайн-опыт, который надо поддерживать</h2>
+        <p class="lead">По открытым данным, у Gold Apple сильный e-commerce: сайт, мобильное приложение, доставка и бонусная экосистема.</p>
+      </div>
+    </div>
+    <div class="grid cols3">
+      <div class="card"><h3>Что важно знать</h3><p>Экспресс-доставка в ряде городов, условия доставки и самовывоза, подарочные сертификаты, FAQ.</p></div>
+      <div class="card"><h3>Что делать сотруднику</h3><p>Помогать клиенту ориентироваться в каналах, статусах заказа и способах получения.</p></div>
+      <div class="card"><h3>Что не делать</h3><p>Не направлять клиента «разбираться самому», если можно быстро подсказать решение.</p></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>Практика</h3>
+      <p>Если товар есть онлайн, но нет в магазине: предложите заказ через сайт/приложение, альтернативу из наличия или другой способ получения. Если возник сбой — зафиксируйте и передайте на ответственный канал.</p>
+    </div>
+    <div class="footer"><div>Сильный онлайн = меньше потерь на каждом этапе покупки.</div><div>Сервис должен быть одинаково качественным в любом канале.</div></div>
+  </section>
+
+  <section class="slide">
+    <div class="topline">
+      <div>
+        <div class="kicker">6. Культура компании</div>
+        <h2>Что говорят о команде</h2>
+      </div>
+      <div class="quote">Технологии, рост, высокий темп</div>
+    </div>
+    <div class="grid cols2">
+      <div class="card">
+        <h3>Публичный образ работодателя</h3>
+        <ul>
+          <li>Инхаус-команда более чем из 450 специалистов по данным карьерной страницы.</li>
+          <li>Сильный акцент на e-commerce, системах и высоконагруженных сервисах.</li>
+          <li>Обучение, развитие и возможность работать в масштабной международной компании.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Что это значит для обучения</h3>
+        <ul>
+          <li>Нужны ясные процессы и единые стандарты.</li>
+          <li>Новичку важно быстро войти в контекст бренда.</li>
+          <li>Команда должна говорить на одном языке сервиса.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer"><div>Источник: career.habr.com/companies/goldapple</div><div>Команда = скорость + качество + системность</div></div>
+  </section>
+
+  <section class="slide">
+    <div class="topline">
+      <div>
+        <div class="kicker">7. Сложные ситуации</div>
+        <h2>Как отвечать в проблемных сценариях</h2>
+      </div>
+    </div>
+    <div class="grid cols2">
+      <div class="card">
+        <h3>Если товара нет</h3>
+        <ul>
+          <li>Сразу скажите, что есть альтернатива.</li>
+          <li>Проверьте наличие в другом канале.</li>
+          <li>Предложите похожий продукт по задаче клиента.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Если клиент недоволен</h3>
+        <ul>
+          <li>Сначала выслушать.</li>
+          <li>Потом уточнить фактами.</li>
+          <li>Не спорить, а решать.</li>
+          <li>Если не можете решить сами — передать дальше быстро.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>Формула ответа</h3>
+      <p><span class="accent">Понял запрос</span> → <span class="accent2">Проверил варианты</span> → <span class="accent">Предложил решение</span> → <span class="accent2">Довёл до результата</span>.</p>
+    </div>
+    <div class="footer"><div>В сложной ситуации клиент запоминает не проблему, а реакцию сотрудника.</div><div>Скорость ответа часто важнее идеального текста.</div></div>
+  </section>
+
+  <section class="slide">
+    <div class="topline">
+      <div>
+        <div class="kicker">8. Итог</div>
+        <h2>Главная идея обучения</h2>
+        <p class="lead">Сотрудник «Золотого Яблока» — это проводник между широким ассортиментом, цифровым удобством и живым человеческим сервисом.</p>
+      </div>
+    </div>
+    <div class="grid cols2">
+      <div class="card">
+        <h3>Три тезиса, которые надо помнить</h3>
+        <ul>
+          <li>Мы продаём не только товар, но и удобный опыт.</li>
+          <li>Сервис должен быть быстрым, уверенным и дружелюбным.</li>
+          <li>Онлайн и офлайн — это один бренд и один стандарт.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Финальная формула</h3>
+        <p style="font-size:22px;font-weight:800;line-height:1.35;color:#fff7e7">Большой выбор + быстрая помощь + уважение к клиенту = сильный бренд.</p>
+      </div>
+    </div>
+    <div class="sources">
+      <strong>Источники:</strong><br>
+      goldapple.ru • goldapple.ru/app • goldapple.ru/offer/express-delivery • goldapple.ru/offer/delivery-conditions • goldapple.ru/cards • job.goldapple.ru • career.habr.com/companies/goldapple • en.wikipedia.org/wiki/Gold_Apple_(company)
+    </div>
+    <div class="footer"><div>Можно быстро превратить это в PPTX/Google Slides, если надо.</div><div>Версия: v1</div></div>
+  </section>
+
+</div>
+</body>
+</html>
