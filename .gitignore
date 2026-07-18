@@ -2,6 +2,40 @@
 secrets/
 secrets.env
 secrets/*.env
-secrets/*.txtCatTrackTemp/
+secrets/*.txt
+
+# Embedded git repos (не коммитятся правильно)
+CatTrackTemp/
 EntropyPack/
 WidgetVPN/
+LanguageSwitchDemo/
+cattrack-support/
+matilda-dashboard-vercel/
+
+# Node modules
+node_modules/
+
+# Build artifacts
+__pycache__/
+build/
+out/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Aider state
+.aider.chat.history.md
+.aider.input.history
+.aider.tags.cache.v4/
+
+# OpenClaw internal state
+.openclaw/
+state/
+
+# Misc
+EOF
+NUL
+test_write.txt
+pnpm-lock.yaml
+package.json
